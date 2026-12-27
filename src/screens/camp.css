@@ -515,7 +515,7 @@
 .is-camp .vow-moon, .is-camp .vow-moon svg { display: block; width: 48px; height: 48px; }
 .is-camp .vow-copy { display: grid; gap: 2px; }
 .is-camp .vow-copy strong { font: 800 15px/1.4 var(--ui-font); }
-.is-camp .vow-copy > span { color: var(--ui-muted); font: 500 13px/1.5 var(--ui-font); text-wrap: pretty; }
+.is-camp .vow-copy > span { color: var(--ui-muted); font: 500 13px/1.5 var(--ui-font); text-wrap: balance; }
 .is-camp .vow-step[aria-pressed='true'] { border-color: var(--ui-amber); background: #4a402c80; }
 .is-camp .vow-step:disabled { cursor: default; }
 .is-camp .vow-step:disabled :is(strong, .vow-copy > span) { color: var(--ui-faint); }
