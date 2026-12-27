@@ -43,7 +43,10 @@ try{
   await page.getByRole('button',{name:'일시정지',exact:true}).click();
   await page.getByRole('button',{name:'전투 계속하기'}).waitFor();
   assert.equal(await page.evaluate(()=>typeof window.__ASH_QA__),'undefined');
-  for(const name of ['companion-ash-v1.webp','mushroom-v1.webp','forest-props-v1.webp','forest-outpost-v1.webp','forest-ground-v1.webp','hero-ash-motion-v1.webp','hound-motion-v1.webp','giant-motion-v1.webp','hero-ember-motion-v1.webp','hero-grove-motion-v1.webp','ash-sovereign-motion-v1.webp'])assert.ok(assets.includes(name),name);
+  for(const name of ['companion-ash-v1.webp','mushroom-v1.webp','forest-props-v1.webp','forest-outpost-v1.webp','forest-ground-v1.webp','hero-ash-motion-v1.webp','hound-motion-v1.webp','giant-motion-v1.webp','ash-sovereign-motion-v1.webp'])assert.ok(assets.includes(name),name);
+  // A first visit leaves out the companions it cannot play yet.
+  const later=['hero-ember-motion-v1.webp','hero-grove-motion-v1.webp'];
+  for(const name of later)assert.ok(!assets.includes(name),`${name} must wait until the companion joins`);
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.fonts.check('700 24px "Ash Interface"','잿빛의 숲')),'self-hosted Korean title face loaded');
   // Model an existing save at the bookmarked entry, then come back to the game.
@@ -62,7 +65,8 @@ try{
     assert.equal(await page.evaluate(()=>localStorage.getItem('ash-profile-v1')),saved,'entry must preserve saved progression and loadout');
     assert.equal(await page.evaluate(()=>typeof window.__ASH_QA__),'undefined');
     await page.waitForFunction(()=>document.body.dataset.art==='ready');
-  await page.getByRole('button',{name:'숲에 들어가기'}).click();
+    for(const name of later)assert.ok(assets.includes(name),name);
+    await page.getByRole('button',{name:'숲에 들어가기'}).click();
     await page.getByRole('button',{name:'일시정지',exact:true}).click();
     await page.getByRole('button',{name:'전투 계속하기'}).waitFor();
     assert.ok((await page.locator('#hero-name').textContent()).includes('불씨술사'));
