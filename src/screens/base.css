@@ -203,7 +203,6 @@ button, select, input { font-family: var(--ui-font); }
   --ink: #f3ead5;
   --muted: #bac7b9;
   --line: #bdc4a52b;
-  --gold: #e9bd78;
   color: var(--ink);
   background: #253d2d;
   font-synthesis: none;

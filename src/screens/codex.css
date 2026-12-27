@@ -88,7 +88,6 @@
 .panel:is(.is-camp,.is-codex) {
   --ink: var(--ui-ink);
   --muted: var(--ui-muted);
-  --gold: var(--ui-amber);
   --line: var(--ui-rim);
   width: min(1480px,100%);
   height: 100%;
@@ -143,7 +142,6 @@
 .panel:not(.is-camp):not(.is-codex):not(.phase-upgrade):not(.phase-relic) {
   --ink: var(--ui-ink);
   --muted: var(--ui-muted);
-  --gold: var(--ui-amber);
   --line: var(--ui-rim);
   background: linear-gradient(145deg,#233747,#111f2d 70%);
   color: var(--ui-ink);
