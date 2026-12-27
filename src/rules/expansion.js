@@ -93,8 +93,32 @@ export const RELICS = {
     color: '#e4a7c9',
     description: '살아남은 피격 뒤 가시 파동으로 주변 적을 밀어내요.',
     change: '반경 110 · 피해 35 · 재사용 6초'
+  },
+  pipe: {
+    name: '사냥꾼의 피리',
+    icon: 'magnet',
+    color: '#f0a070',
+    description: '공격을 준비하는 적이 단단해져요. 그 공격은 다른 적에게 더 강하게 들어가요.',
+    change: '적이 적에게 주는 피해 ×2 · 준비 중인 적이 받는 피해 70% 감소'
+  },
+  needle: {
+    name: '빈틈 바늘',
+    icon: 'sword',
+    color: '#f2d78f',
+    description: '빈틈이 난 적을 더 강하게 공격해요. 유인하거나 끊은 빈틈은 더 오래 이어져요.',
+    change: '빈틈 피해 ×1.75 → ×2.2 · 유인하거나 끊은 빈틈 +0.8초'
+  },
+  shade: {
+    name: '남겨 둔 그림자',
+    icon: 'fleet',
+    color: '#b9b4e6',
+    description: '돌파를 시작한 자리에 그림자가 남아 적의 공격을 끌어요.',
+    change: '돌파 후 2초 · 군주에게는 통하지 않아요'
   }
 };
+// What a relic asks of the player. Every objective offers one of each.
+const RELIC_ROLES = { endure: ['dew', 'briar'], lure: ['pipe', 'needle', 'shade'] };
+export const relicRole = key => Object.keys(RELIC_ROLES).find(role => RELIC_ROLES[role].includes(key)) ?? 'weapon';
 export function relicContext(game, key) {
   const weapon = { coal: 'ember', sail: 'ember', fang: 'sword', bell: 'orbit' }[key];
   if (weapon && !game.ranks[weapon]) return { kind: 'future', label: '무기 필요', detail: `${{sword:'검을',ember:'불씨를',orbit:'룬을'}[weapon]} 얻은 뒤 효과가 적용돼요.` };
@@ -105,9 +129,13 @@ export function relicContext(game, key) {
     bell: '현재 룬이 일반 적을 늦춰요. 군주의 공격 속도는 변하지 않아요.',
     sail: '불씨를 쓰며 계속 이동할 때 발사 준비가 빨라져요.',
     dew: '경험치를 모으며 회복해요. 최대 체력일 때 회복을 쌓아두지는 않아요.',
-    briar: '살아남은 피격 뒤 가까운 적에게 반격해요. 피격을 막아주지는 않아요.'
+    briar: '살아남은 피격 뒤 가까운 적에게 반격해요. 피격을 막아주지는 않아요.',
+    pipe: '위험이 늘지만 유인할수록 강해져요.',
+    needle: '금빛 고리가 있는 적을 노리세요.',
+    shade: '돌파로 적이 공격할 자리를 정해요.'
   };
-  return { kind: weapon ? 'ready' : 'utility', label: weapon ? '현재 무기와 연결' : key === 'dew' ? '수집으로 회복' : '피격 후 반격', detail: details[key] };
+  const labels = { dew: '수집으로 회복', briar: '피격 후 반격', pipe: '유인', needle: '빈틈', shade: '돌파와 유인' };
+  return { kind: weapon ? 'ready' : 'utility', label: labels[key] ?? '현재 무기와 연결', detail: details[key] };
 }
 // Describes this build, not the base catalog entry. Acquisition previews compare
 // before/after; equipped gear and results describe the effect already active.

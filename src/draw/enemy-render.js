@@ -38,7 +38,8 @@ export function drawEnemyGround(ctx, game) {
     const hunt = huntRule(enemy);
     if (enemy.hunt && enemy.hunt.age < hunt.windup) {
       ctx.save(); ctx.translate(enemy.hunt.x, enemy.hunt.y); ctx.rotate(enemy.hunt.angle);
-      ctx.strokeStyle = '#c6a5741c'; ctx.lineWidth = hunt.width; ctx.lineCap = 'butt';
+      // Where lunges overlap and follow each other, the lane speaks a little louder.
+      ctx.strokeStyle = enemy.hunt.echo ? '#ee9a6a4d' : game.night?.resolve ? '#dcab7036' : '#c6a5741c'; ctx.lineWidth = hunt.width; ctx.lineCap = 'butt';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(hunt.length, 0); ctx.stroke(); ctx.restore();
     }
     if (enemy.slam && !enemy.slam.hit) {

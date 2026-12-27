@@ -6,7 +6,7 @@ import { UPGRADE_META, weaponName } from '../rules/game.js';
 import { WOUNDS } from '../rules/impact.js';
 import { CHALLENGES, KEEPSAKES } from '../rules/journey.js';
 import { NIGHTS, nightFor } from '../rules/nights.js';
-import { masteryProgress, masteryCount } from '../rules/progression.js';
+import { masteryProgress, masteryCount, VOWS, vowDepth } from '../rules/progression.js';
 import { SIGNATURES } from '../rules/signature.js';
 import { portrait, campMission, storageNotice } from './camp.js';
 import { codexEntries, inheritanceHint } from './codex.js';
@@ -20,12 +20,14 @@ const count = n => Math.round(n).toLocaleString('ko-KR');
 const sum = record => Object.values(record).reduce((total, n) => total + n, 0);
 
 // Present only the deltas returned by recordRun, never everything already owned.
+const vowStep = id => ({id: `moon${vowDepth(id)}`, title: VOWS[id].name, detail: VOWS[id].change, action: '이 서약으로 준비', preparation: 'vow', vow: id});
 export function resultTakeaway(game, profile, rewards = {}) {
   const discoveries = rewards.discoveries ?? {};
   const entries = codexEntries(profile);
   const counts = [
     {label: '새 발견', value: ['branches', 'evolutions', 'relics'].reduce((n, key) => n + (discoveries[key]?.length ?? 0), 0)},
     {label: '동료 합류', value: rewards.unlocked?.length ?? 0},
+    {label: '새 서약', value: Number(!!rewards.vow)},
     {label: '기념품 해금', value: rewards.challenges?.length ?? 0},
     {label: '숙련 인장', value: rewards.mastery?.length ?? 0}
   ].filter(row => row.value);
@@ -36,8 +38,11 @@ export function resultTakeaway(game, profile, rewards = {}) {
   const id = keepsake ? `keepsake:${keepsake}` :
     rewards.unlocked?.[0] ? `companion:${rewards.unlocked[0]}` : discovery;
   const entry = entries.find(e => e.id === id);
+  const vow = rewards.vow && vowStep(rewards.vow);
   let feature;
-  if (entry) {
+  if (vow && !keepsake && !rewards.unlocked?.length) {
+    feature = {...vow, label: '새로운 서약이 열렸어요'};
+  } else if (entry) {
     feature = {
       id, title: entry.name, detail: entry.change || entry.description,
       label: keepsake ? '다음 출발에 가져갈 수 있어요' : id.startsWith('companion:') ? '새로운 시작 무기가 열렸어요' : game.outcome === 'defeat' ? '쓰러져도 이 발견은 남아요' : '이번 발견을 도감에 남겼어요',
@@ -51,7 +56,7 @@ export function resultTakeaway(game, profile, rewards = {}) {
       action: '숙련 기록 살펴보기', preparation: 'journal'};
   } else {
     const mission = campMission(profile);
-    feature = {...mission, detail: mission.detail, action: '목표와 발견 방법 보기'};
+    feature = mission.vow ? {...vowStep(mission.vow), label: mission.label} : {...mission, action: '목표와 발견 방법 보기'};
   }
   const dominant = Object.entries(game.damageTaken).sort((a, b) => b[1] - a[1])[0];
   const tip = game.outcome === 'defeat' && dominant?.[1] > 0 ? WOUNDS[dominant[0]].tip : null;
@@ -78,17 +83,18 @@ export function resultTakeaway(game, profile, rewards = {}) {
     const entry = entries.find(e => e.id === id);
     return {id, title:entry.name, kind:entry.kind, detail:id.startsWith('branch:') ? inheritanceHint(profile,id.slice(7)) : entry.change};
   });
+  if (vow) items.unshift({...vow, kind: '새 서약'});
   if (rewards.mastery?.length) items.push({id:`mastery:${game.characterId}`,kind:'숙련 인장',
     title: names[3].join(' · '), preparation:'journal',
     detail: masteryCount(profile,game.characterId) === 3 ? '숙련 완료 · 다음 출발부터 성장 다시 뽑기 2회' : `숙련 ${masteryCount(profile,game.characterId)}/3 · 인장 3개로 다시 뽑기 +1회`});
   feature.note = feature.id?.startsWith('branch:') ? inheritanceHint(profile,feature.id.slice(7)) :
     feature.preparation === 'journal' ? `획득 인장 · ${names[3].join(' · ')}` : '';
-  const remaining = items.filter(item => feature.preparation === 'journal' ? !item.preparation : item.id !== feature.id);
+  const remaining = items.filter(item => feature.preparation === 'journal' ? item.preparation !== 'journal' : item.id !== feature.id);
   return {counts, feature, tip, cause, earned, remaining};
 }
 
 const resultAction = item => item.preparation
-  ? `data-result-preparation="${item.preparation}"${item.keepsake ? ` data-result-keepsake="${item.keepsake}"` : ''}`
+  ? `data-result-preparation="${item.preparation}"${item.keepsake ? ` data-result-keepsake="${item.keepsake}"` : ''}${item.vow ? ` data-result-vow="${item.vow}"` : ''}`
   : `data-result-entry="${item.id}"`;
 const rewardArt = id => id?.startsWith('companion:') ? portrait(id.split(':')[1]) : collectionArt(id) || icon('book');
 
@@ -114,7 +120,7 @@ const earnedReward = item => markup`
     <button class="earned-reward" ${resultAction(item)}>
       <span class="earned-reward-art" aria-hidden="true">${rewardArt(item.id)}</span>
       <span class="earned-reward-copy"><small>${item.kind}</small><strong>${item.title}</strong><span>${item.detail}</span></span>
-      <span class="earned-reward-link">${item.preparation ? '기록' : '도감'} <span aria-hidden="true">›</span></span>
+      <span class="earned-reward-link">${item.vow ? '준비' : item.preparation ? '기록' : '도감'} <span aria-hidden="true">›</span></span>
     </button>
   </li>`;
 
@@ -197,7 +203,7 @@ function resultDetails(game, profile, rewards, storageWarning) {
   return markup`
     ${storageNotice(storageWarning)}
     ${resultOverview(game, profile, rewards)}
-    ${when(game.outcome === 'victory' && game.vow === 'mist', () => `<p class="vow-victory">짙은 안개 격파 · ${hero.name}의 도전 기록 ${profile.characters[hero.id].vowWins}회</p>`)}
+    ${when(game.outcome === 'victory' && game.vow !== 'none', () => `<p class="vow-victory">${VOWS[game.vow].name} 격파 · ${hero.name}의 도전 기록 ${profile.characters[hero.id].vowWins}회</p>`)}
     ${damageShare(game)}
     ${nextExperimentCard(game, profile)}
     <details class="run-notes"><summary>이번 판의 장비와 성장 기록</summary>${buildSummary(game)}</details>

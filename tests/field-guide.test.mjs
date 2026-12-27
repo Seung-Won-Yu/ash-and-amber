@@ -233,6 +233,8 @@ test('display preferences are isolated from progress and tolerate unavailable st
 test('journal and departure resolve the same discovery after the first rewards', () => {
   const profile=createProfile();
   Object.assign(profile,{bestTime:80,totalKills:250,altarRuns:1,wins:1,buildDiscoveries:['sweep','wildfire'],relicDiscoveries:['dew']});
+  assert.equal(campMission(profile).vow,'mist'); // A darker night comes before the last blanks of the codex.
+  Object.assign(profile,{depth:4});profile.characters.ash.deepest=4;
   const mission=campMission(profile);
   assert.equal(mission.id,'branch:duelist');
   assert.ok(nextGoal(profile).startsWith(mission.title));

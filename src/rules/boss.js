@@ -33,14 +33,14 @@ export function bossAttackLabel(boss, thornsActive = false) {
   // Recovery of the caster does not make its travelling projectiles safe.
   if ((!boss.pattern || boss.pattern.age >= BOSS.windup) && thornsActive &&
     !(boss.pattern?.kind === 'charge' && boss.pattern.age < BOSS.windup + BOSS.chargeDuration)) return '가시 잔류 · 탄 사이로 이동하세요';
-  if (!boss.pattern) return boss.hp <= boss.maxHp / 2 ? '격노 · 다음 공격 대비' : '다음 공격 대비';
+  if (!boss.pattern) return boss.enraged || boss.hp <= boss.maxHp / 2 ? '격노 · 다음 공격 대비' : '다음 공격 대비';
   if (boss.pattern.kind === 'quake' && boss.pattern.age < strikeEnd(boss.pattern)) return '내려찍기 예고 · 원 밖으로 이동하세요';
   if (boss.pattern.age >= BOSS.windup) return boss.pattern.kind === 'charge'
     ? boss.pattern.age < strikeEnd(boss.pattern) ? '돌진 중 · 경로에서 벗어나세요' : '돌진 후 빈틈 · 지금 공격하세요'
     : '공격 후 빈틈';
   return boss.pattern.kind === 'charge' ? '돌진 예고 · 선 옆으로 피하세요' : '가시 예고 · 탄 사이로 이동하세요';
 }
-// Below half health the sovereign borrows the manners of the night it rules:
+// Below half health, or from the start under the crown, the sovereign borrows the manners of the night it rules:
 // it charges twice, leaves spores where it ran, or brings the ground down.
 export function nextPattern(game, boss) {
   const rite = boss.enraged ? game.night?.sovereign : null;
@@ -58,7 +58,7 @@ export function updateBoss(game, boss, dt, hurt, effect, strike) {
   const dx = p.x - boss.x,
     dy = p.y - boss.y,
     distance = Math.hypot(dx, dy) || 1;
-  if (!boss.enraged && boss.hp <= boss.maxHp / 2) {
+  if (!boss.enraged && (boss.hp <= boss.maxHp / 2 || game.night?.crown)) {
     boss.enraged = true;
     if (game.night?.sovereign) game.events.push('boss-rite');
   }
@@ -142,7 +142,7 @@ export function updateBoss(game, boss, dt, hurt, effect, strike) {
     boss.pattern = null;
     // A sidestep opens a short attack window, then a fresh, fully warned aim.
     // The longer rest belongs to the end of the whole charge/thorn pair.
-    boss.attackClock = pattern.kind === 'charge' ? 0 : BOSS.cooldown * (boss.enraged ? .7 : 1);
+    boss.attackClock = pattern.kind === 'charge' ? 0 : BOSS.cooldown * (game.night?.crown ? .4 : boss.enraged ? .7 : 1);
   }
 }
 export function updateThorns(game, dt, hurt) {

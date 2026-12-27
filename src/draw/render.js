@@ -2,7 +2,7 @@ import { reduceMotion } from '../preferences.js';
 import { drawBurst } from './burst-art.js';
 import { SIGNATURES } from '../rules/signature.js';
 import { impactPose, companionActionPose, hurtFeedback, companionFacing, combatKick, contactKick } from '../rules/impact.js';
-import { sporeRule } from '../rules/enemies.js';
+import { SHADE, sporeRule } from '../rules/enemies.js';
 import { enemyMotion } from './motion.js';
 import { drawEnemyGround, drawEnemyWarnings, drawOpening } from './enemy-render.js';
 import { openLeft } from '../rules/openings.js';
@@ -202,6 +202,21 @@ export function createRenderer(canvas, art, preferences = {motion: 'system', dam
     actor(ctx, game.characterId, companionFrame(game, reduced.matches), p.x, p.y, { flip: facing < 0, flash: p.hurt > .16, pose });
     ctx.globalAlpha = 1;
   }
+  // The figure a breakthrough leaves behind: the companion's own stance, pale and
+  // unlit from below, inside a ring that closes as the forest stops believing it.
+  function drawShade(game) {
+    const shade = game.shade;
+    if (!shade || game.time >= shade.until) return;
+    const left = shade.until - game.time, fade = Math.min(1, left / .35, reduced.matches ? 1 : (game.time - shade.from) / .12);
+    ctx.save();
+    ctx.globalAlpha = fade; ctx.strokeStyle = '#d9d4ff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.ellipse(shade.x, shade.y + 1, 26, 12, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left / SHADE.seconds); ctx.stroke();
+    for (const [flash, strength] of [[false, .6], [true, .42]]) {
+      ctx.globalAlpha = strength * fade;
+      actor(ctx, game.characterId, 0, shade.x, shade.y, { flip: shade.facing < 0, flash });
+    }
+    ctx.restore();
+  }
   // Everything that gives light, in the same camera as the world.
   function gatherLight(game, sky, scenery, camera, view) {
     const p = game.player, near = (o, reach) => Math.abs(o.x - p.x) < view.w / 2 + reach && Math.abs(o.y - p.y) < view.h / 2 + reach;
@@ -218,6 +233,7 @@ export function createRenderer(canvas, art, preferences = {motion: 'system', dam
     for (const e of game.encounters) if (['available', 'active'].includes(e.state) && near(e, 200)) light.add(e.kind === 'altar' ? 'moss' : 'blood', e.x, e.y - 16, 190, .75);
     // Damage areas warm the floor beneath actors; their edges are drawn later.
     for (const s of game.spores) light.add('moss', s.x, s.y, sporeRule(s).radius * 1.35, .4);
+    if (game.shade?.until > game.time) light.add('rune', game.shade.x, game.shade.y - 24, 180, .9);
     let glows = 0; // A felled pack can leave dozens open; a dozen of them light the ground.
     for (const e of game.enemies) {
       if (e.wisp) light.add('lantern', e.x, e.y - 26, 170, .95 * flicker(e.id, .12));
@@ -353,6 +369,7 @@ export function createRenderer(canvas, art, preferences = {motion: 'system', dam
       }
       ctx.globalAlpha = 1;
     }
+    drawShade(game);
     const actors = game.enemies.filter(a => visible(a)).sort((a, b) => a.y - b.y);
     const distance = a => (a.x - p.x) ** 2 + (a.y - p.y) ** 2;
     // Ordinary arrivals step out of the dark instead of appearing on the spot.

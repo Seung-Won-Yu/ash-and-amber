@@ -715,11 +715,11 @@ test('reroll focuses a genuinely changed candidate while preserving ready evolut
 test('fresh lobby codex shows collection goals without writing records and Escape restores preparation', async ({page}) => {
   const raw=await page.evaluate(()=>localStorage.getItem('ash-profile-v1'));
   await expect(page.locator('[data-keepsake="bookmark"]')).toBeDisabled();
-  await expect(page.locator('.codex-door')).toContainText('1 / 22');
+  await expect(page.locator('.codex-door')).toContainText('1 / 25');
   await expect(page.locator('.codex-door')).toHaveAttribute('title',/전투 발견 3개를 모으면/);
   await page.locator('[data-open-codex]').focus();await page.keyboard.press('Enter');
   await expect(page.getByRole('heading',{name:'숲의 도감',exact:true})).toBeVisible();
-  await expect(page.locator('.codex-card')).toHaveCount(22);
+  await expect(page.locator('.codex-card')).toHaveCount(25);
   await expect(page.locator('.codex-card.is-found')).toHaveCount(1);
   await page.locator('[data-codex-filter="weapons"]').click();
   await expect(page.locator('.codex-card')).toHaveCount(9);
@@ -785,7 +785,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
     });
     expect(internal).toEqual({outer:0,outerOverflow:0,panelOverflow:0,scrolled:true,fits:true,documentFits:true});
     await page.locator('[data-codex-filter="relics"]').click();
-    await expect(page.locator('.codex-card')).toHaveCount(6);
+    await expect(page.locator('.codex-card')).toHaveCount(9);
     await page.locator('[data-codex-entry="relic:dew"]').click();
     await expect(page.locator('.codex-detail')).toContainText('경험치 30 수집마다 체력 3 회복');
     if(viewport.width<=680) {
@@ -3244,6 +3244,30 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await expect.poll(async()=>(await snapshot(page)).boss.pattern?.kind).toBe('quake');
     const warned=await snapshot(page);expect(warned.damageTaken.quake).toBe(0);expect(warned.boss.pattern.spots).toHaveLength(3);
     await page.screenshot({path:`test-results/captures/quake-${viewport.width}.png`});expect(await overflow(page)).toEqual({x:0,y:0});
+  });
+  test(`a breakthrough leaves a shade that the forest strikes instead at ${viewport.width}`,async({page})=>{
+    await page.setViewportSize(viewport);if(viewport.width===740)await page.emulateMedia({reducedMotion:'reduce'});
+    await scenario(page,'shade');
+    await expect.poll(async()=>(await snapshot(page)).hunts.length).toBeGreaterThan(1);
+    await page.screenshot({path:`test-results/captures/shade-${viewport.width}.png`});
+    await expect.poll(async()=>(await snapshot(page)).lured.kills).toBeGreaterThan(2);
+    const after=await snapshot(page);expect(after.damageTaken.hunt+after.damageTaken.slam).toBe(0);expect(await overflow(page)).toEqual({x:0,y:0});
+  });
+  test(`the path of vows opens where the player stands and a new night is one press away at ${viewport.width}`,async({page})=>{
+    await page.setViewportSize(viewport);
+    const row={runs:3,wins:3,vowWins:2,deepest:2,bestKills:900,bestTime:300,branches:['sweep','duelist'],evolved:true};
+    await page.evaluate(row=>localStorage.setItem('ash-profile-v1',JSON.stringify({version:1,runs:9,wins:6,depth:3,vow:'pack',bestTime:300,totalKills:9000,altarRuns:4,buildDiscoveries:['sweep','duelist','wildfire'],discoveries:['dawn'],relicDiscoveries:['dew'],characters:{ash:row}})),row);await reload(page);
+    await expect(page.locator('.camp-mission')).toContainText('메아리치는 밤');
+    await page.locator('.camp-mission').click();
+    await expect(page.locator('[data-vow="pack"]')).toBeFocused();await expect(page.locator('[data-vow="pack"]')).toBeInViewport({ratio:.9});
+    await expect(page.locator('[data-vow]')).toHaveCount(5);await expect(page.locator('[data-vow]:disabled')).toHaveCount(1);
+    await expect(page.locator('[data-vow="crown"]')).toContainText('메아리치는 밤에서 군주를 쓰러뜨리면');
+    await page.screenshot({path:`test-results/captures/vows-${viewport.width}.png`});
+    await page.locator('[data-vow="echo"]').click();expect((await snapshot(page)).vow).toBe('echo');
+    await reload(page);expect((await snapshot(page)).vow).toBe('echo');expect(await overflow(page)).toEqual({x:0,y:0});
+    await page.locator('[data-preparation-tab="vow"]').click();await page.locator('[data-vow="pack"]').click();
+    await scenario(page,'victory');await page.locator('[data-result-vow="echo"]').first().click();
+    await expect(page.locator('[data-vow="echo"]')).toHaveAttribute('aria-pressed','true');expect((await snapshot(page)).profile.vow).toBe('echo');
   });
   test(`a lantern mushroom announces itself and freezes with the rest of the forest at ${viewport.width}`,async({page})=>{
     await page.setViewportSize(viewport);await scenario(page,'wisp');

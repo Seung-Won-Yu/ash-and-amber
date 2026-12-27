@@ -1,4 +1,4 @@
-import { activeThreats } from './enemies.js';
+import { activeThreats, restOf } from './enemies.js';
 import { encounterDirection } from './encounters.js';
 // The same rules drive collision and warning geometry through huntRule/sporeRule.
 export const CHAMPIONS = [
@@ -12,10 +12,10 @@ export function updateChampionBloom(game, enemy, dt) {
   if (enemy.champion !== 'bloom') return false;
   enemy.bloomClock -= dt;
   // Spores left by the fallen are not its own and never keep it waiting.
-  if (enemy.bloomClock <= 0 && !game.spores.some(s => s.royal) && Math.hypot(enemy.x - game.player.x, enemy.y - game.player.y) < 360 && activeThreats(game) < 3) {
+  if (enemy.bloomClock <= 0 && !game.spores.some(s => s.royal) && Math.hypot(enemy.x - game.player.x, enemy.y - game.player.y) < 360 && activeThreats(game) < game.night.threats) {
     const angle = Math.atan2(game.player.y - enemy.y, game.player.x - enemy.x) + Math.PI / 2;
     for (const offset of [-140, 0, 140]) game.spores.push({ x: game.player.x + Math.cos(angle) * offset, y: game.player.y + Math.sin(angle) * offset, age: 0, royal: true });
-    enemy.bloomClock = 5; enemy.bloomUntil = game.time + 1.6;
+    enemy.bloomClock = restOf(game, enemy, 5); enemy.bloomUntil = game.time + 1.6;
     enemy.knockX = enemy.knockY = 0;
     game.events.push('warning');
   }

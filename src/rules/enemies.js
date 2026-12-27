@@ -1,5 +1,5 @@
 import { CHAMPION_HUNT, CHAMPION_SPORE } from './champions.js';
-import { OPENING, sweeps } from './openings.js';
+import { openUp, sweeps } from './openings.js';
 export const huntRule = enemy => enemy.champion === 'fang' ? CHAMPION_HUNT : HOUND;
 export const SPORE = { radius: 32, windup: .7, active: 1.6, damage: 6, limit: 4, interval: .6 };
 // On the night of spores the ground stays closed longer; the warning is unchanged.
@@ -9,7 +9,30 @@ export const HOUND = { windup: .8, duration: .4, recovery: 1.1, cooldown: 4.2, l
 export const GIANT = { radius: 62, windup: 1.15, recovery: 1.5, cooldown: 4.4, damage: 18 };
 // A champion's slam: wider and quicker to come down than an ordinary giant's.
 export const SLAM = { radius: 76, windup: .95, recovery: 1.4, cooldown: 3.2, damage: 24 };
+// With the shade relic a breakthrough leaves a figure behind, and everything but
+// the sovereign aims at it. The player decides where the next blows will land.
+export const SHADE = { seconds: 2, reach: 260, start: .12 };
+export const quarry = (game, enemy) => game.shade && game.time < game.shade.until && Math.hypot(enemy.x - game.shade.x, enemy.y - game.shade.y) < SHADE.reach ? game.shade : game.player;
+export function leaveShade(game) {
+  if (!game.relics.includes('shade')) return;
+  const { x, y, facing } = game.player;
+  game.shade = { x, y, facing, from: game.time, until: game.time + SHADE.seconds };
+  // Whoever is near and idle takes the bait at once, one after another.
+  let wait = SHADE.start;
+  for (const enemy of game.enemies) {
+    if (enemy.hp <= 0 || enemy.boss || enemy.hunt || enemy.slam || Math.hypot(enemy.x - x, enemy.y - y) > SHADE.reach) continue;
+    if (enemy.type === 1) enemy.huntClock = Math.min(enemy.huntClock, wait); else if (enemy.type === 2) enemy.attackClock = Math.min(enemy.attackClock, wait); else continue;
+    wait += SHADE.start;
+  }
+}
 export const slamRule = enemy => enemy.elite ? SLAM : GIANT;
+// On an echoing night an attack that has landed is aimed once more, at where the
+// player stands now. The warning is drawn again, already part of the way through.
+export const ECHO = .3;
+const echoes = (game, enemy, attack) => game.night.echo && (!enemy.elite || game.night.crown) && !attack.echo && enemy.hp > 0;
+export const echoSlam = (game, enemy) => echoes(game, enemy, enemy.slam) ? { ...enemy.slam, x: quarry(game, enemy).x, y: quarry(game, enemy).y, age: enemy.slam.windup * ECHO, hit: false, echo: true } : null;
+// Champions rest less under the crown.
+export const restOf = (game, enemy, seconds) => game.night.crown && enemy.elite ? seconds * .5 : seconds;
 export const WAVES = [
   { until: 30, name: '숲의 가장자리', mushroom: 1, hound: 0 },
   { until: 90, name: '사냥개의 발소리', mushroom: .7, hound: .3 },
@@ -67,14 +90,15 @@ export function prowl(enemy, dx, dy, d, dt) {
   const lean = Math.max(-1, Math.min(1, (d - PROWL.ring) / 55)), turn = Math.sqrt(1 - lean * lean) * (enemy.id % 2 ? 1 : -1);
   return { x: dx / d * lean - dy / d * turn, y: dy / d * lean + dx / d * turn };
 }
+const aimHunt = (game, enemy, target = quarry(game, enemy)) => ({ x: enemy.x, y: enemy.y, angle: Math.atan2(target.y-enemy.y,target.x-enemy.x), age: 0, hit: false, tally: { ids: [], fallen: 0 } });
 export function updateHound(game, enemy, dt, hurt, strike) {
   if (enemy.type !== 1 || enemy.elite && enemy.champion !== 'fang') return false;
   const rule = huntRule(enemy);
   enemy.huntClock -= dt;
   if (!enemy.hunt && enemy.huntClock <= 0) {
-    const d = Math.hypot(enemy.x-game.player.x,enemy.y-game.player.y);
-    if (d > 55 && d < 240 && activeThreats(game) < 3 && hunters(game) < Math.max(rule.limit, game.night.hunts)) {
-      enemy.hunt = { x: enemy.x, y: enemy.y, angle: Math.atan2(game.player.y-enemy.y,game.player.x-enemy.x), age: 0, hit: false, tally: { ids: [], fallen: 0 } };
+    const target = quarry(game, enemy), d = Math.hypot(enemy.x-target.x,enemy.y-target.y);
+    if (d > 55 && d < 240 && activeThreats(game) < game.night.threats && hunters(game) < game.night.hunts) {
+      enemy.hunt = aimHunt(game, enemy);
       enemy.knockX = enemy.knockY = 0;
       teachEnemy(game, 'hound');
     }
@@ -98,8 +122,10 @@ export function updateHound(game, enemy, dt, hurt, strike) {
     }
   }
   if (to > from) strike?.(enemy, enemy.champion ? 'fang' : 'hunt', { x: c, y: s }, other => sweeps(hunt, hunt.angle, from, to, rule.width / 2, other), hunt.tally);
-  if (hunt.age >= rule.windup + rule.duration + rule.recovery) {
-    enemy.hunt=null; enemy.huntClock=rule.cooldown; enemy.prowl=PROWL.seconds;
+  if (hunt.age >= rule.windup + rule.duration && echoes(game, enemy, hunt)) {
+    enemy.hunt = { ...aimHunt(game, enemy), age: rule.windup * ECHO, echo: true };
+  } else if (hunt.age >= rule.windup + rule.duration + rule.recovery) {
+    enemy.hunt=null; enemy.huntClock=restOf(game, enemy, rule.cooldown); enemy.prowl=PROWL.seconds;
   }
   return true;
 }
@@ -108,12 +134,16 @@ export function updateHound(game, enemy, dt, hurt, strike) {
 // Champions and the sovereign retain their own attack contracts.
 export const preparing = enemy => !enemy.elite && !enemy.champion && !enemy.boss &&
   (enemy.type === 1 ? !!enemy.hunt && enemy.hunt.age < HOUND.windup : enemy.type === 2 && !!enemy.slam && !enemy.slam.hit && enemy.slam.age < GIANT.windup);
+// On the deeper nights, or to the hunter's pipe, a creature sees its attack through:
+// weapons barely slow it while it aims. Step aside, bait it, or break through it.
+export const RESOLVE = .3;
+export const resolveOf = (game, enemy) => (game.night.resolve || game.relics.includes('pipe')) && preparing(enemy) ? RESOLVE : 1;
 export function interruptWindup(game, enemy) {
   if (enemy.hp <= 0 || !preparing(enemy)) return false;
   enemy.hunt = enemy.slam = null;
   if (enemy.type === 1) enemy.huntClock = HOUND.cooldown; else enemy.attackClock = GIANT.cooldown;
   enemy.interruptedUntil = game.time + .35;
-  enemy.openUntil = game.time + OPENING.cut;
+  openUp(game, enemy, 'cut');
   enemy.hit = Math.max(enemy.hit, .18);
   return true;
 }

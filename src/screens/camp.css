@@ -18,7 +18,6 @@
 .mastery-seals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mastery-seals article { display: flex; flex-direction: column; gap: 8px; padding: 12px; color: var(--ui-muted); font-size: 12px; }
 .mastery-seals .complete { color: #efd69f; }
-.vow-options button { position: relative; text-align: left; display: flex; flex-direction: column; }
 .vow-victory { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #e9bd781f; color: #ffe0a5; font: 650 14px/1.6 var(--ui-font); }
 @media (max-width: 680px) {
   :is(.mastery-board, .journey-board, .camp-records) summary span { display: block; margin: 4px 0 0 16px; }
@@ -139,9 +138,6 @@
 .inheritance-card:disabled { cursor: default; }
 .camp-controls .keepsake-card:first-child small { display: none; }
 .camp-controls .keepsake-card:disabled .collection-illustration { color: var(--paper-note); opacity: .65; }
-.camp-controls .vow-options button { gap: 4px; padding: 13px; }
-.camp-controls .vow-options strong { color: var(--ui-ink); font-size: 14px; }
-.camp-controls .vow-options :is(span,small) { font-size: 12px; line-height: 1.6; }
 .camp-controls .experiment-plan :is(small,strong,p) { color: var(--paper-note); }
 .camp-departure { flex-shrink: 0; grid-template-columns: minmax(0,1fr); }
 .is-camp > .storage-note { flex-shrink: 0; margin: 8px 0 0; grid-column: 1 / -1; border: 1px solid #ad7952; }
@@ -279,9 +275,6 @@
 .is-camp .keepsake-comparison { display: flex; flex-wrap: wrap; gap: 3px 7px; }
 .is-camp .keepsake-comparison .is-gain { color: var(--ui-cold); }
 .is-camp .keepsake-comparison .is-cost { color: #e3b193; }
-.is-camp .vow-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-.is-camp .vow-options button[aria-pressed='true'] { background: #75603a40; border-color: var(--ui-amber); }
-.is-camp .vow-options :is(span,small) { color: var(--ui-muted); }
 .is-camp .camp-journal :is(h2,strong,summary) { color: var(--ui-ink); }
 .is-camp:has(.camp-journal:not([hidden])) .camp-journal { grid-row: 2 / 4; }
 .is-camp:has(.camp-journal:not([hidden])) .camp-stage {
@@ -304,7 +297,6 @@
   .is-camp .camp-mastery-link, .is-camp .camp-stage-note { display: none; }
   .is-camp :is(.camp-controls,.camp-journal) { grid-row: 4; }
   .is-camp .inheritance-grid, .is-camp .keepsake-grid { grid-template-columns: 1fr; }
-  .is-camp .vow-options { grid-template-columns: 1fr; }
   .is-camp .camp-departure .primary span { display: none; }
   .is-camp:has(.camp-journal:not([hidden])) .camp-journal { grid-row: 3 / 5; }
   .is-camp:has(.camp-journal:not([hidden])) .camp-stage { display: none; }
@@ -321,7 +313,7 @@
   .is-camp .companion-roster .companion-art { width: 19px; }
   .is-camp .companion-copy > span { display: none; }
   .is-camp :is(.camp-controls,.camp-journal) { grid-column: 2; grid-row: 2; }
-  .is-camp .inheritance-grid, .is-camp .keepsake-grid, .is-camp .vow-options { grid-template-columns: 1fr; }
+  .is-camp .inheritance-grid, .is-camp .keepsake-grid { grid-template-columns: 1fr; }
   .is-camp .camp-mission { flex: 1; }
   .is-camp .camp-mission small { display: none; }
   .is-camp .camp-departure > div { flex: 1.1; min-width: 0; }
@@ -470,7 +462,7 @@
   scrollbar-color: #91a7b855 transparent;
   padding: 14px 16px;
 }
-.is-camp :is(.inheritance-grid, .keepsake-grid, .vow-options) { gap: 12px; }
+.is-camp :is(.inheritance-grid, .keepsake-grid) { gap: 12px; }
 .is-camp :is(.inheritance-card, .keepsake-card) {
   min-height: 80px;
   gap: 12px;
@@ -495,13 +487,54 @@
 }
 .is-camp .companion-guide { color: var(--ui-muted); margin-top: 12px; border: 0; }
 .is-camp .companion-guide summary { padding-block: 7px; color: var(--ui-muted); min-height: 44px; font: 650 13px/1.5 var(--ui-font); }
-.is-camp .vow-options button {
-  box-shadow: none;
-  min-height: 80px;
+/* One moon growing darker down the page: the nights are steps, not five equal cards. */
+.is-camp .vow-options { display: grid; }
+.is-camp .vow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 8px 36px 8px 10px;
+  border: 1px solid transparent;
   border-radius: 12px;
-  border-color: #a9c4d526;
-  background: #1b2d3c80;
+  background: none;
+  color: var(--ui-ink);
+  text-align: left;
+  cursor: pointer;
 }
+.is-camp .vow-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: calc(50% + 24px);
+  height: calc(100% - 46px);
+  border-left: 2px solid #a9c4d540;
+}
+.is-camp .vow-moon, .is-camp .vow-moon svg { display: block; width: 48px; height: 48px; }
+.is-camp .vow-copy { display: grid; gap: 2px; }
+.is-camp .vow-copy strong { font: 800 15px/1.4 var(--ui-font); }
+.is-camp .vow-copy > span { color: var(--ui-muted); font: 500 13px/1.5 var(--ui-font); text-wrap: pretty; }
+.is-camp .vow-step[aria-pressed='true'] { border-color: var(--ui-amber); background: #4a402c80; }
+.is-camp .vow-step:disabled { cursor: default; }
+.is-camp .vow-step:disabled :is(strong, .vow-copy > span) { color: var(--ui-faint); }
+.is-camp .vow-step:disabled .vow-moon { opacity: .3; }
+.is-camp .vow-step .selection-mark { top: 50%; right: 14px; translate: 0 -50%; }
+/* A wide, shallow panel lays the same path sideways. */
+.is-camp .vow-selection { container-type: inline-size; }
+@container (min-width: 640px) {
+  .is-camp .vow-options { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .is-camp .vow-step { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; min-height: 0; padding: 2px 10px 6px; }
+  .is-camp .vow-step:not(:last-child)::before { left: 50px; right: -4px; top: 18px; height: 0; border-left: 0; border-top: 2px solid #a9c4d540; }
+  .is-camp .vow-moon, .is-camp .vow-moon svg { width: 34px; height: 34px; }
+  .is-camp .vow-copy { gap: 0; }
+  .is-camp .vow-copy strong { font-size: 14px; }
+  .is-camp .vow-copy > span { font-size: 12px; line-height: 1.45; }
+  .is-camp .vow-step .selection-mark { top: 6px; right: 8px; translate: none; }
+  .is-camp .vow-selection .record-line { margin: 2px 11px 0; }
+}
+@media (hover: hover) { .is-camp .vow-step:not(:disabled, [aria-pressed='true']):hover { background: #a9c4d514; } }
 .is-camp .camp-departure {
   grid-column: 2;
   grid-row: 3;
@@ -599,7 +632,7 @@
   .is-camp .preparation-links small { font-size: 11px; }
   .is-camp .preparation-links strong { font-size: 13px; }
   .is-camp .preparation-editor { padding: 10px 14px; }
-  .is-camp :is(.inheritance-grid, .keepsake-grid, .vow-options) { gap: 8px; }
+  .is-camp :is(.inheritance-grid, .keepsake-grid) { gap: 8px; }
   .is-camp :is(.inheritance-card, .keepsake-card) { min-height: 68px; padding: 8px 12px; }
   .is-camp .camp-departure {
     grid-column: 1;

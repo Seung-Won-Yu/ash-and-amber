@@ -5,7 +5,8 @@ import { GIANT, HOUND } from '../rules/enemies.js';
 import { CHAMPION_HUNT } from '../rules/champions.js';
 import { combatPacing } from '../rules/pacing.js';
 import { experimentProgress } from '../rules/experiments.js';
-import { runPreparation } from '../rules/progression.js';
+import { deepenNight } from '../rules/nights.js';
+import { runPreparation, vowStats } from '../rules/progression.js';
 import { goalProgress } from '../rules/goals.js';
 import { SPECIALIZATIONS } from '../rules/expansion.js';
 import { openChest } from '../rules/encounters.js';
@@ -39,7 +40,7 @@ export function stageScene(name, previous, profile, notice = () => {}) {
     for(const [x,y] of character==='grove'?[[70,0],[125,0],[180,0]]:character==='ember'?[[180,55],[260,85],[300,100]]:[[180,0],[260,25],[300,-30]]) {
       const enemy=spawnEnemy(game,0,false,{x,y});Object.assign(enemy,{speed:0,damage:0,hp:50000,maxHp:50000});
     }
-  } else if (['lure', 'openings', 'quake', 'wisp'].includes(name)) {
+  } else if (['lure', 'shade', 'openings', 'quake', 'wisp'].includes(name)) {
     game.time = 100; game.nextElite = 999; game.xpNeed = 99999;
     if (name === 'lure') {
       // The club is about to land where the player stood a moment ago.
@@ -47,6 +48,14 @@ export function stageScene(name, previous, profile, notice = () => {}) {
       const giant = spawnEnemy(game, 2, false, { x: 0, y: -84 });
       Object.assign(giant, { speed: 0, slam: { x: 0, y: 0, age: GIANT.windup - .35, hit: false, radius: GIANT.radius, windup: GIANT.windup, recovery: GIANT.recovery } });
       for (let i = 0; i < 9; i++) spawnEnemy(game, i % 4 === 3 ? 1 : 0, false, { x: Math.cos(i * 2.4) * (12 + i * 5), y: Math.sin(i * 2.4) * (10 + i * 4) }).speed = 0;
+    } else if (name === 'shade') {
+      // A breakthrough just left the crowd, and the hunters believe the figure behind.
+      game.relics = ['shade']; game.night = deepenNight(game.night, vowStats('pack'));
+      game.swordClock = game.emberClock = game.pulseClock = 3; // Hold the blade so the forest shows its own.
+      for (const [x, y] of [[-190, -36], [-150, 92], [186, -96]]) spawnEnemy(game, 1, false, { x, y });
+      spawnEnemy(game, 2, false, { x: 40, y: -120 });
+      for (let i = 0; i < 9; i++) spawnEnemy(game, 0, false, { x: Math.cos(i * 2.4) * (40 + i * 6), y: Math.sin(i * 2.4) * (30 + i * 5) }).speed = 8;
+      updateGame(game, 1 / 60, { x: 0, y: 0, burst: { x: 1, y: .35 } });
     } else if (name === 'openings') {
       const giant = spawnEnemy(game, 2, false, { x: 92, y: 6 }), hound = spawnEnemy(game, 1, false, { x: -88, y: 34 }), fang = spawnEnemy(game, 1, true, { x: 20, y: -120 });
       giant.slam = { x: 40, y: 10, age: GIANT.windup + .1, hit: true, radius: GIANT.radius, windup: GIANT.windup, recovery: GIANT.recovery };

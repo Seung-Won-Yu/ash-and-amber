@@ -2,7 +2,7 @@ import { BARK } from '../src/rules/openings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, startGame, stats, spawnEnemy, updateGame, chooseUpgrade, draftUpgrades } from '../src/rules/game.js';
-import { SPECIALIZATIONS, RELICS, relicContext } from '../src/rules/expansion.js';
+import { SPECIALIZATIONS, RELICS, relicContext, relicRole } from '../src/rules/expansion.js';
 const playing = () => {
   const g = createGame(42);
   startGame(g);
@@ -203,7 +203,7 @@ test('briar retaliates once per cooldown and never resurrects lethal contact', (
       assert.equal(g.damageDealt.relic, 35 * BARK);
     }
   }
-  assert.equal(Object.keys(RELICS).length, 6);
+  assert.equal(Object.keys(RELICS).length, 9);
   assert.deepEqual(createGame().relics, []);
 });
 import { updateEncounters, openChest, closeChest, chooseCurse, chooseRelic, curseActive, prepareEncounterRewards, inspectEncounter, closeEncounterPreview } from '../src/rules/encounters.js';
@@ -363,14 +363,14 @@ test('event reward preserves pending XP and ordinary upgrades resume after the r
   assert.equal(g.relics.length,1);
 });
 
-test('both objectives reserve distinct promised offers with a general-purpose option', () => {
+test('both objectives reserve distinct promised offers, each with one to endure and one to lure', () => {
   for (const character of ['ash','ember','grove']) for (let seed=1;seed<=40;seed++) {
     const g=createGame(seed,character);startGame(g);g.time=135;updateEncounters(g,0);
     const [altar,chest]=g.encounters;
     assert.equal(altar.rewards.length,3);assert.equal(chest.rewards.length,3);
     assert.equal(new Set([...altar.rewards,...chest.rewards]).size,6);
     assert.ok(altar.rewards.some(key=>relicContext(g,key).kind==='ready'));
-    for (const event of g.encounters) assert.ok(event.rewards.some(key=>['dew','briar'].includes(key)));
+    for (const event of g.encounters) for (const role of ['endure','lure']) assert.ok(event.rewards.some(key=>relicRole(key)===role));
     const promised=[...chest.rewards];
     g.ranks.ember=3;g.ranks.orbit=3;g.ranks.wildfire=1;
     assert.deepEqual(prepareEncounterRewards(g,chest),promised);

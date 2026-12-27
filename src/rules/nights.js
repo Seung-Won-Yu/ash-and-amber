@@ -4,10 +4,10 @@
 // sovereign and the fruit stay fixed so a run keeps its shape.
 import { CHAMPIONS } from './champions.js';
 import { ENCOUNTERS } from './encounters.js';
-import { WAVES } from './enemies.js';
+import { HOUND, WAVES } from './enemies.js';
 import { SWARMS } from './swarms.js';
 
-const HOUND = 1, GIANT = 2; // enemy types; mushrooms are the default
+const HOUND_TYPE = 1, GIANT_TYPE = 2, HOUND_LIMIT = HOUND.limit; // enemy types; mushrooms are the default
 export const NIGHTS = {
   moon: {
     name: '달밤', line: '숲의 적이 고르게 나와요.',
@@ -19,11 +19,11 @@ export const NIGHTS = {
     arrival: '사냥개 무리가 달려와요 · 옆으로 피하거나 돌파로 끊으세요',
     // Five small, quick packs instead of four crowds.
     swarms: [
-      { at: 24, count: 6, speed: 84, type: HOUND, hp: 14 },
-      { at: 84, count: 9, speed: 88, type: HOUND, hp: 19 },
-      { at: 106, count: 9, speed: 90, type: HOUND, hp: 21, march: true },
-      { at: 150, count: 13, speed: 94, type: HOUND, hp: 24, march: true },
-      { at: 208, count: 17, speed: 98, type: HOUND, hp: 28, march: true }
+      { at: 24, count: 6, speed: 84, type: HOUND_TYPE, hp: 14 },
+      { at: 84, count: 9, speed: 88, type: HOUND_TYPE, hp: 19 },
+      { at: 106, count: 9, speed: 90, type: HOUND_TYPE, hp: 21, march: true },
+      { at: 150, count: 13, speed: 94, type: HOUND_TYPE, hp: 24, march: true },
+      { at: 208, count: 17, speed: 98, type: HOUND_TYPE, hp: 28, march: true }
     ],
     waves: [
       { until: 24, name: '숲의 가장자리', mushroom: 1, hound: 0 },
@@ -63,10 +63,10 @@ export const NIGHTS = {
     arrival: '거인들이 줄지어 다가와요 · 틈으로 지나가세요',
     // Few bodies, wide gaps and heavy steps; every one is worth the fight.
     swarms: [
-      { at: 34, count: 3, speed: 36, type: GIANT, hp: 40, march: true, pace: 78, step: 66 },
-      { at: 98, count: 4, speed: 38, type: GIANT, hp: 62, march: true, pace: 84, step: 66 },
-      { at: 164, count: 5, speed: 40, type: GIANT, hp: 88, march: true, pace: 90, step: 66 },
-      { at: 214, count: 6, speed: 42, type: GIANT, hp: 112, march: true, pace: 96, step: 66 }
+      { at: 34, count: 3, speed: 36, type: GIANT_TYPE, hp: 40, march: true, pace: 78, step: 66 },
+      { at: 98, count: 4, speed: 38, type: GIANT_TYPE, hp: 62, march: true, pace: 84, step: 66 },
+      { at: 164, count: 5, speed: 40, type: GIANT_TYPE, hp: 88, march: true, pace: 90, step: 66 },
+      { at: 214, count: 6, speed: 42, type: GIANT_TYPE, hp: 112, march: true, pace: 96, step: 66 }
     ],
     waves: [
       { until: 26, name: '숲의 가장자리', mushroom: 1, hound: 0 },
@@ -110,6 +110,23 @@ export function createNight(id, random) {
     // Lantern mushrooms cross the quieter minutes. The taught first run has none.
     wisps: known ? [78, 198].map(at => at + drift(5)) : [],
     events: Object.fromEntries(Object.keys(ENCOUNTERS).map(kind => [kind, night.events[kind] + drift(6)]))
+  };
+}
+// A vow deepens the night it is taken on: more creatures attack at the same
+// moment, their attacks echo, and the crown wakes the sovereign in a rage.
+export function deepenNight(night, { crowd = 0, echo = false, crown = false }) {
+  // Under the crown some mushrooms give their place to hunters, once the opening is over.
+  const waves = !crown ? night.waves : (night.waves ?? WAVES).map(wave => {
+    if (!wave.hound) return wave;
+    const spared = wave.mushroom * .2;
+    return { ...wave, mushroom: wave.mushroom - spared, hound: wave.hound + spared * .6 };
+  });
+  return {
+    ...night, waves, echo, crown, resolve: crowd > 0,
+    hunts: Math.max(HOUND_LIMIT, night.hunts) + crowd * 2,
+    slams: night.slams + crowd,
+    threats: 3 + crowd * 3,
+    sovereign: night.sovereign ?? (crown ? 'giant' : null)
   };
 }
 // The first run is always the taught one. After that every four finished runs

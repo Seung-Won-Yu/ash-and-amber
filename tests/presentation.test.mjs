@@ -395,9 +395,9 @@ test('champion anticipation remains readable until its actual dash starts', () =
 test('every non-companion codex entry has a distinct original illustration and an honest locked silhouette', () => {
   const profile = createProfile(), before = JSON.stringify(profile);
   const items = codexEntries(profile).filter(e => !e.art);
-  assert.equal(items.length, 19);
+  assert.equal(items.length, 22);
   const art = items.map(e => collectionArt(e.id));
-  assert.equal(new Set(art).size, 19);
+  assert.equal(new Set(art).size, 22);
   for (const entry of items) {
     assert.match(collectionArt(entry.id), /viewBox="0 0 96 96"/);
     assert.match(collectionArt(entry.id, true), /is-silhouette/);

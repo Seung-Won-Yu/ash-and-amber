@@ -5,7 +5,26 @@
 import { huntRule } from './enemies.js';
 import { BOSS, strikeEnd } from './boss.js';
 
-export const OPENING = { damage: 1.75, struck: 1.6, cut: 1.2 };
+export const OPENING = { damage: 1.75, struck: 1.6, cut: 1.2, runes: 1.4 };
+export const NEEDLE = { damage: 2.2, longer: .8 };
+const needled = game => game.relics.includes('needle');
+export const openingDamage = game => needled(game) ? NEEDLE.damage : OPENING.damage;
+// The player's own doing opens a creature: baited, cut short, or worn by runes.
+export function openUp(game, enemy, kind) {
+  enemy.openUntil = Math.max(enemy.openUntil ?? 0, game.time + OPENING[kind] + (needled(game) ? NEEDLE.longer : 0));
+}
+// Runes wear down whatever is too big to fall at once. It is why a rune is worth
+// carrying beside another weapon: it makes the moment the other one waits for.
+export const RUNE_WEAR = { touches: 5, rest: 4 };
+export function wearDown(game, enemy) {
+  if (enemy.hp <= 0 || !(enemy.type === 2 || enemy.elite || enemy.boss) || game.time < (enemy.wornUntil ?? 0) || openLeft(enemy, game.time) > 0) return;
+  enemy.worn = (enemy.worn ?? 0) + 1;
+  if (enemy.worn < RUNE_WEAR.touches) return;
+  enemy.worn = 0;
+  enemy.wornUntil = game.time + OPENING.runes + RUNE_WEAR.rest;
+  openUp(game, enemy, 'runes');
+  game.events.push('rune-open');
+}
 // Bark turns weapons aside until its wearer is open. It is why a slam is worth
 // waiting for, and why cutting blindly at a giant is slow work.
 export const BARK = .65;

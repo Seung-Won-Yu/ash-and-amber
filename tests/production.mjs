@@ -25,7 +25,7 @@ try{
   await page.locator('.camp-tabs [data-camp-section="journal"]').click();
   await page.locator('.camp-tabs [data-camp-section="prepare"]').click();
   await page.locator('[data-open-codex]').click();
-  assert.equal(await page.locator('[data-codex-entry]').count(),22);
+  assert.equal(await page.locator('[data-codex-entry]').count(),25);
   await page.locator('[data-codex-entry="keepsake:bookmark"]').click();
   assert.ok((await page.locator('.codex-detail').textContent()).includes('첫 60초 획득 경험치 +20%'));
   assert.ok(await page.evaluate(()=>{
@@ -70,5 +70,5 @@ try{
     assert.ok((await page.locator('#panel').textContent()).includes('첫빛의 책갈피'));
   }
   assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({base,savedProgress:'preserved',loadedAssets:[...new Set(assets)],qaGlobal:'absent',codexEntries:22,codexRecipes:'passed',lockedGrowth:'passed',startAndPause:'passed',failures,errors}));
+  console.log(JSON.stringify({base,savedProgress:'preserved',loadedAssets:[...new Set(assets)],qaGlobal:'absent',codexEntries:25,codexRecipes:'passed',lockedGrowth:'passed',startAndPause:'passed',failures,errors}));
 }finally{await browser?.close();server?.kill();}

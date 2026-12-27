@@ -1,5 +1,5 @@
 import { updateChampionBloom } from './champions.js';
-import { createNight } from './nights.js';
+import { createNight, deepenNight } from './nights.js';
 import { WISP, flee, updateWisps } from './wisps.js';
 import { BLADE_END, bladeFollowups, bladeGrowth } from './blade-chain.js';
 import { emberHops, emberGrowth, continueEmber } from './ember-chain.js';
@@ -8,17 +8,17 @@ import { BURST, createBurst, startBurst, advanceBurst, burstDistance, refundBurs
 import { createLandingCombo, queueLandingCombo, advanceLandingCombo, sweptOrbitHeads } from './landing-combo.js';
 import { createSignature, advanceSignature, chargeBlade, chargeRune, consumeSignature, canReleaseSignature, absorbDamage } from './signature.js';
 import { IMPACT_LIFE, ELITE_FINISH_LIFE, isEvolvedWeapon, recordPlayerImpact, recordBossDamage, noWounds } from './impact.js';
-import { slamRule, enemyTypeAt, leaveSpores, sporeRule, updateSpores, updateHound, prowl, PROWL, activeThreats, slammers, teachEnemy, preparing, interruptWindup } from './enemies.js';
+import { slamRule, echoSlam, restOf, quarry, leaveShade, resolveOf, enemyTypeAt, leaveSpores, sporeRule, updateSpores, updateHound, prowl, PROWL, activeThreats, slammers, teachEnemy, preparing, interruptWindup } from './enemies.js';
 import { updateEncounters, curseActive } from './encounters.js';
 import { SPECIALIZATIONS, SPECIALIZATION_RANK, SPECIALIZATION_LEVEL, specializationFor, specializationOffers, modifyBuildStats } from './expansion.js';
 import { BOSS, updateBoss, updateThorns } from './boss.js';
-import { OPENING, barkOf, blowDamage, openLeft } from './openings.js';
+import { barkOf, blowDamage, openLeft, openUp, openingDamage, wearDown } from './openings.js';
 import { getCharacter } from './characters.js';
 import { keepsakeStats, keepsakeXpMultiplier, KEEPSAKES } from './journey.js';
 import { healPlayer, updateField } from './field.js';
 import { EVOLUTION_BREATHER, spawnPlan } from './pacing.js';
 import { validExperiment } from './experiments.js';
-import { vowStats, validGoal, primaryBranches } from './progression.js';
+import { vowStats, validVow, validGoal, primaryBranches } from './progression.js';
 import { createSwarms, spawnOpening, updateSwarms, recordSwarmKill } from './swarms.js';
 export const RUN_SECONDS = 300;
 export const LIMITS = {
@@ -108,7 +108,7 @@ export const UPGRADE_META = {
     color: '#79d4bf',
     max: 5,
     kind: '주변 방어',
-    description: '몸 주위를 도는 룬이 접근하는 적을 공격해요.'
+    description: '몸 주위를 도는 룬이 접근하는 적을 공격해요. 거인·정예·군주는 다섯 번 맞으면 빈틈이 생겨요.'
   },
   fleet: {
     name: '가벼운 발걸음',
@@ -183,7 +183,7 @@ export function createGame(seed = 1, characterId = 'ash', keepsake = 'none', exp
   const inheritance = primaryBranches(character.id).includes(preparation.inheritance) ? preparation.inheritance : null;
   keepsake = Object.hasOwn(KEEPSAKES, keepsake) ? keepsake : 'none';
   return {
-    vow: preparation.vow === 'mist' ? 'mist' : 'none',
+    vow: validVow(preparation.vow),
     goal: validGoal(preparation.goal),
     rerolls: preparation.rerolls === 2 ? 2 : 1,
     rerollsUsed: 0,
@@ -193,7 +193,7 @@ export function createGame(seed = 1, characterId = 'ash', keepsake = 'none', exp
     signature: createSignature(),
     swarms: createSwarms(),
     nextWisp: 0,
-    night: createNight(preparation.night, seededRandom(seed ^ 0x51ed)),
+    night: deepenNight(createNight(preparation.night, seededRandom(seed ^ 0x51ed)), vowStats(preparation.vow)),
     weaponOfferCursor: 0,
     feedbackAt: {},
     combatImpact: null,
@@ -219,6 +219,7 @@ export function createGame(seed = 1, characterId = 'ash', keepsake = 'none', exp
     xpNeed: 8,
     growthResumeAt: 0,
     burst: createBurst(),
+    shade: null,
     kills: 0,
     eliteKills: 0,
     player: {
@@ -608,9 +609,11 @@ function hitEnemy(game, enemy, damage, source, nx = 0, ny = 0, periodic = false,
   if (enemy.hp <= 0 || enemy.boss && enemy.entrance > 0) return 0;
   const open = source !== 'lure' && openLeft(enemy, game.time) > 0;
   if (open) {
-    damage *= OPENING.damage;
+    damage *= openingDamage(game);
     if (!periodic) teachEnemy(game, 'opening');
   } else if (source !== 'lure' && !periodic) damage *= barkOf(enemy); // Fire burns through bark.
+  const resolve = source === 'lure' ? 1 : resolveOf(game, enemy);
+  damage *= resolve;
   if (source === 'sword' && game.relics.includes('fang')) damage *= enemy.elite || enemy.boss ? 1.4 : .9;
   if (!periodic && source === 'ember' && (game.ranks.wildfire || game.relics.includes('coal'))) {
     const burnDamage = game.ranks.wildfire ? (game.ranks.comet ? 22 : 12) * (game.relics.includes('coal') ? 1.5 : 1) : 8;
@@ -647,7 +650,7 @@ function hitEnemy(game, enemy, damage, source, nx = 0, ny = 0, periodic = false,
     x: enemy.x,
     y: enemy.y - enemy.size * .9 - 8,
     text: Math.round(damage),
-    tone: source === 'lure' ? '#ffb27a' : open ? '#fff6dc' : barkOf(enemy) < 1 && !periodic ? '#b3ab93' : source === 'orbit' ? '#8ee6d4' : '#ffe0a0',
+    tone: source === 'lure' ? '#ffb27a' : open ? '#fff6dc' : resolve < 1 || barkOf(enemy) < 1 && !periodic ? '#b3ab93' : source === 'orbit' ? '#8ee6d4' : '#ffe0a0',
     ...(open ? { open } : {}),
     life: .55
   });
@@ -724,10 +727,10 @@ function strikeCrowd(game, attacker, kind, push, reaches, tally = null, from = a
     teachEnemy(game, 'lure'); // Before the spores of the fallen ask for the same line.
     const dx = enemy.x - from.x, dy = enemy.y - from.y, d = Math.hypot(dx, dy) || 1;
     const nx = push?.x ?? dx / d, ny = push?.y ?? dy / d;
-    if (hitEnemy(game, enemy, blowDamage(kind, game.time), 'lure', nx * 2.4, ny * 2.4) <= 0) continue;
+    if (hitEnemy(game, enemy, blowDamage(kind, game.time) * (game.relics.includes('pipe') ? 2 : 1), 'lure', nx * 2.4, ny * 2.4) <= 0) continue;
     struck++;
     interruptWindup(game, enemy);
-    if (enemy.hp > 0) enemy.openUntil = game.time + OPENING.struck;
+    if (enemy.hp > 0) openUp(game, enemy, 'struck');
   }
   if (!struck) return;
   const fallen = game.kills - before;
@@ -1081,7 +1084,7 @@ function updateWeapons(game, dt, s, beforeOrbit) {
           d = Math.hypot(dx, dy) || 1;
         enemy.orbAt = game.time;
         if (hitEnemy(game, enemy, s.orbitDamage, 'orbit', dx / d * (game.ranks.bulwark ? 3.24 : 1.8), dy / d * (game.ranks.bulwark ? 3.24 : 1.8)) > 0) {
-          chargeRune(game);
+          chargeRune(game); wearDown(game, enemy);
           buildFeedback(game, 'rune-touch', { x: orb.x, y: orb.y, angle: Math.atan2(orb.y - p.y, orb.x - p.x) + Math.PI / 2,
             branch: specializationFor(game, 'orbit'), life: .14 }, .055);
         }
@@ -1165,15 +1168,15 @@ function recoil(game) {
     enemy.knockX = dx / d * (reach - d) * 12; enemy.knockY = dy / d * (reach - d) * 12;
   }
 }
-function updateSlam(game, enemy, dt, distance) {
+function updateSlam(game, enemy, dt) {
   if (enemy.champion && enemy.champion !== 'root' || !enemy.elite && enemy.type !== 2) return false;
-  const rule = slamRule(enemy);
+  const rule = slamRule(enemy), target = quarry(game, enemy), distance = Math.hypot(target.x - enemy.x, target.y - enemy.y);
   enemy.attackClock -= dt;
-  if (!enemy.slam && enemy.attackClock <= 0 && distance < (enemy.elite ? 220 : 150) && (enemy.elite || activeThreats(game) < 3 && slammers(game) < game.night.slams)) {
+  if (!enemy.slam && enemy.attackClock <= 0 && distance < (enemy.elite ? 220 : 150) && (enemy.elite || activeThreats(game) < game.night.threats && slammers(game) < game.night.slams)) {
     if (!enemy.elite) teachEnemy(game, 'giant');
     enemy.slam = {
-      x: game.player.x,
-      y: game.player.y,
+      x: target.x,
+      y: target.y,
       age: 0,
       hit: false
     };
@@ -1199,10 +1202,11 @@ function updateSlam(game, enemy, dt, distance) {
     });
     strikeCrowd(game, enemy, enemy.elite ? 'root' : 'slam', null, other => Math.hypot(other.x - slam.x, other.y - slam.y) <= rule.radius + other.radius * .7, null, slam);
     if (Math.hypot(game.player.x - slam.x, game.player.y - slam.y) <= rule.radius + 12) hurtPlayer(game, rule.damage, 'slam', slam);
+    enemy.slam = echoSlam(game, enemy) ?? slam;
   }
   if (slam.age >= rule.windup + rule.recovery) {
     enemy.slam = null;
-    enemy.attackClock = rule.cooldown;
+    enemy.attackClock = restOf(game, enemy, rule.cooldown);
   }
   return true;
 }
@@ -1220,7 +1224,7 @@ export function updateGame(game, dt, input = {
     game.signature.pending={x:x/length,y:y/length};
   }
   // A request made during the short contact stop remains a real queued action.
-  if (input.burst) startBurst(game,input.burst);
+  if (input.burst && startBurst(game,input.burst)) leaveShade(game);
   if (game.impactStop > 0) {
     const stopped = Math.min(dt, game.impactStop);
     game.impactStop -= stopped; dt -= stopped;
@@ -1292,7 +1296,7 @@ export function updateGame(game, dt, input = {
       if (game.phase === 'ended') return;
       continue;
     }
-    const attacking = e.interruptedUntil > game.time || updateChampionBloom(game, e, dt) || updateHound(game, e, dt, hurtPlayer, strike) || updateSlam(game, e, dt, d);
+    const attacking = e.interruptedUntil > game.time || updateChampionBloom(game, e, dt) || updateHound(game, e, dt, hurtPlayer, strike) || updateSlam(game, e, dt);
     if (game.phase === 'ended') return;
     const gx = Math.floor(e.x / 56),
       gy = Math.floor(e.y / 56);

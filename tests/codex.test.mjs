@@ -6,7 +6,7 @@ import { createGame } from '../src/rules/game.js';
 
 test('fresh codex records only the initial companion and never writes or grants discoveries', () => {
  const profile=createProfile(), before=JSON.stringify(profile), entries=codexEntries(profile);
- assert.equal(entries.length,22);assert.equal(new Set(entries.map(e=>e.id)).size,22);
+ assert.equal(entries.length,25);assert.equal(new Set(entries.map(e=>e.id)).size,25);
  assert.deepEqual(entries.filter(e=>e.found).map(e=>e.id),['companion:ash']);
  for(const entry of entries) {assert.ok(entry.hint);assert.ok(entry.description);assert.ok(entry.change);}
  assert.equal(JSON.stringify(profile),before);
@@ -27,7 +27,7 @@ test('real ended-run discoveries fill their pages on defeat and retain known evo
  for(const id of ['branch:sweep','evolution:dawn','relic:dew','keepsake:bookmark'])assert.ok(entries.find(e=>e.id===id).found);
 });
 test('a completed catalog has no phantom pages and invalid stored discovery IDs cannot count', () => {
- const profile=normalizeProfile({version:1,totalKills:200,bestTime:60,wins:1,altarRuns:1,discoveries:['dawn','comet','lunar','fake'],buildDiscoveries:['sweep','duelist','wildfire','detonation','bulwark','horizon'],relicDiscoveries:['coal','fang','bell','sail','dew','briar']});
- assert.equal(codexEntries(profile).filter(e=>e.found).length,22);
+ const profile=normalizeProfile({version:1,totalKills:200,bestTime:60,wins:1,altarRuns:1,discoveries:['dawn','comet','lunar','fake'],buildDiscoveries:['sweep','duelist','wildfire','detonation','bulwark','horizon'],relicDiscoveries:['coal','fang','bell','sail','dew','briar','pipe','needle','shade']});
+ assert.equal(codexEntries(profile).filter(e=>e.found).length,25);
  assert.equal(codexEntries(normalizeProfile({version:1,discoveries:['fake'],relicDiscoveries:['fake']})).filter(e=>e.found).length,1);
 });

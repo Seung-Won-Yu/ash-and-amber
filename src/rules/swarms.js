@@ -1,3 +1,4 @@
+import { vowStats } from './progression.js';
 // A breakable front gives movement a purpose: turn into the pack for XP or
 // take the open side. These enemies use the ordinary weapons/hit/loot rules.
 export const SWARMS = [
@@ -70,7 +71,7 @@ export function updateSwarms(game, dt, spawn, limit) {
     if (marching) enemy.march = {x:-Math.cos(angle),y:-Math.sin(angle),until:game.time+MARCH_SECONDS,speed:pace};
     enemy.swarm = at; enemy.bornAt = game.time;
     // One-hit fodder at rank two; a crowd rather than a wall of hit points.
-    enemy.hp = enemy.maxHp = (state.pending.hp ?? 12 + at * .055) * (game.vow === 'mist' ? 1.15 : 1);
+    enemy.hp = enemy.maxHp = (state.pending.hp ?? 12 + at * .055) * vowStats(game.vow).hp;
     enemy.speed = speed;
   }
   state.active = { id: at, total: count, kills: 0, until: game.time + SWARM_WINDOW, marching };

@@ -259,6 +259,8 @@ function focusCodexEntry(id) {
     }
   });
 }
+// The path is longer than a phone's panel; open it where the player stands.
+const showVow = () => $('panel').querySelector('[data-vow][aria-pressed="true"]').scrollIntoView({block: 'nearest'});
 function changePreparation(section) {
   if (game.phase !== 'ready' || !['inheritance','keepsake','vow'].includes(section)) return;
   rememberCamp();
@@ -269,6 +271,7 @@ function changePreparation(section) {
     $(tab.getAttribute('aria-controls')).hidden = !selected;
   }
   restoreCamp();
+  if (section === 'vow') showVow();
   focusCamp(`[data-preparation-tab="${section}"]`);
 }
 function bindPreparation() {
@@ -548,6 +551,7 @@ function syncPhase() {
     bindPreparation();
     bindAppTools();
     $('panel').querySelector('[data-open-entry]')?.addEventListener('click',event=>openCodexEntry(event.currentTarget.dataset.openEntry));
+    $('panel').querySelector('[data-open-vow]')?.addEventListener('click', () => { campSection = 'prepare'; preparation = 'vow'; camp('[data-vow][aria-pressed="true"]'); showVow(); });
     $('start-game')?.addEventListener('click', start);
     showDeparture();
     $('panel').querySelector('[data-open-codex]')?.addEventListener('click', () => {
@@ -629,12 +633,13 @@ function syncPhase() {
       reviewEntry(id, `[data-result-entry="${id}"]`);
     }));
     $('panel').querySelectorAll('[data-result-preparation]').forEach(button => button.addEventListener('click', event => {
-      const {resultPreparation: target, resultKeepsake: keepsake} = event.currentTarget.dataset;
+      const {resultPreparation: target, resultKeepsake: keepsake, resultVow: vow} = event.currentTarget.dataset;
       campSection = target === 'journal' ? 'journal' : 'prepare';
       if (target === 'keepsake') preparation = 'keepsake';
+      if (vow && canTakeVow(profile, vow)) { preparation = 'vow'; profile.vow = vow; persist(); }
       camp();
       requestAnimationFrame(() => {
-        const control = $('panel').querySelector(keepsake ? `[data-keepsake="${keepsake}"]` : '.camp-tabs [data-camp-section="journal"]');
+        const control = $('panel').querySelector(vow ? `[data-vow="${vow}"]` : keepsake ? `[data-keepsake="${keepsake}"]` : '.camp-tabs [data-camp-section="journal"]');
         control?.scrollIntoView({block: 'nearest'}); control?.focus({preventScroll: true});
       });
     }));

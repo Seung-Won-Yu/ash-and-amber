@@ -1,12 +1,12 @@
 // The lobby: who goes, what they take, and what earlier runs have left behind.
 import { CHARACTERS, getCharacter, isUnlocked, unlockProgress } from '../rules/characters.js';
-import { SPECIALIZATIONS, SPECIALIZATION_RANK, SPECIALIZATION_LEVEL } from '../rules/expansion.js';
+import { SPECIALIZATIONS, SPECIALIZATION_RANK, SPECIALIZATION_LEVEL, RELICS } from '../rules/expansion.js';
 import { experimentProgress } from '../rules/experiments.js';
 import { UPGRADE_META, EVOLUTIONS } from '../rules/game.js';
 import { goalMeta } from '../rules/goals.js';
 import { CHALLENGES, KEEPSAKES, challengeProgress, completedChallenges, canEquipKeepsake } from '../rules/journey.js';
 import { NIGHTS, nightFor, nightIds } from '../rules/nights.js';
-import { primaryBranches, validInheritance, masteryProgress, masteryCount, VOWS, canTakeVow, vowStats } from '../rules/progression.js';
+import { primaryBranches, validInheritance, masteryProgress, masteryCount, VOWS, vowIds, vowDepth, vowKey, openDepth, canTakeVow, vowStats } from '../rules/progression.js';
 import { SIGNATURES, signatureDescription } from '../rules/signature.js';
 import { appHeader, appNavigation } from './app-shell.js';
 import { codexEntries } from './codex.js';
@@ -41,6 +41,9 @@ export function campMission(profile) {
   if (companion) return {...entryMission(companion, '다음 해금'), title: `${companion.name} 합류`, detail: unlockProgress(profile, companion.id.split(':')[1])};
   const challenge = CHALLENGES.find(c => challengeProgress(profile, c) < c.target);
   if (challenge) return {id: `keepsake:${challenge.reward}`, title: KEEPSAKES[challenge.reward].name, detail: `${challenge.name} ${challengeProgress(profile, challenge)}/${challenge.target} · ${challenge.description}`, label: '다음 보상'};
+  // With companions and keepsakes earned, the next darker night leads.
+  const next = vowIds[openDepth(profile)], conquered = Math.max(...Object.values(profile.characters).map(row => row.deepest));
+  if (vowDepth(next) > conquered) return {id: `moon${vowDepth(next)}`, title: next === profile.vow ? `${VOWS[next].name} 격파` : VOWS[next].name, detail: VOWS[next].change, label: '다음 서약', preparation: 'vow', vow: next};
   const missing = entries.find(e => !e.found);
   return missing ? entryMission(missing, '도감 추천') : {id:`companion:${profile.selected}`,title:'동료의 숙련 인장',detail:'다른 동료로 전투법·진화·군주 격파에 도전하세요.',label:'다음 목표'};
 }
@@ -179,18 +182,16 @@ const keepsakeSelection = (game, profile) => markup`
 function vowCard(game, profile, id) {
   const vow = VOWS[id], open = canTakeVow(profile, id);
   return markup`
-    <button class="secondary" data-vow="${id}" aria-pressed="${game.vow === id}" ${open ? '' : 'disabled'}>
-      <strong>${vow.name}</strong>
-      <span>${vow.change}</span>
-      <small class="vow-growth">${experiencePreview(game, game.keepsake, id)}${game.keepsake === 'bookmark' ? ' · 책갈피 포함' : ''}</small>
-      ${open ? '' : '<small>군주를 한 번 쓰러뜨리면 열려요</small>'}
+    <button class="vow-step" data-vow="${id}" aria-pressed="${game.vow === id}" ${open ? '' : 'disabled'}>
+      <span class="vow-moon" aria-hidden="true">${collectionArt(`moon${vowDepth(id)}`)}</span>
+      <span class="vow-copy"><strong>${vow.name}</strong><span>${open ? vow.change : vowKey(id)}</span></span>
       ${game.vow === id ? CHOSEN : ''}
     </button>`;
 }
 const vowSelection = (game, profile) => markup`
   <section data-preparation-section="vow" class="vow-selection" aria-label="숲의 서약">
-    <div class="vow-options" role="group" aria-label="난이도">${each(Object.keys(VOWS), id => vowCard(game, profile, id))}</div>
-    ${line('도전 격파 기록은 동료별로 남아요. 경험치 보너스는 기념품과 합산해요.')}
+    <div class="vow-options" role="group" aria-label="난이도">${each(vowIds, id => vowCard(game, profile, id))}</div>
+    <p class="record-line vow-growth">앞의 밤에서 달라진 것도 이어져요 · ${experiencePreview(game)}</p>
   </section>`;
 
 function collectionTarget(game, profile) {
@@ -236,7 +237,7 @@ function preparation(game, profile, section, active) {
 }
 
 function masteryBoard(game, profile) {
-  const hero = getCharacter(game.characterId), { vowWins } = profile.characters[hero.id];
+  const hero = getCharacter(game.characterId), { vowWins, deepest } = profile.characters[hero.id];
   const seal = ({ name, current, target }) => `<article class="${current >= target ? 'complete' : ''}"><strong>${name}</strong><span>${current}/${target}</span></article>`;
   return markup`
     <details class="mastery-board" open>
@@ -244,7 +245,7 @@ function masteryBoard(game, profile) {
       ${line('이 동료로 달성한 기록이 남아요. 인장 3개를 모으면 이 동료의 다시 뽑기가 매 판 1회 늘어나요.')}
       <div class="mastery-seals">${each(masteryProgress(profile, hero.id), seal)}</div>
       ${line(`${UPGRADE_META[hero.weapon].name}의 두 전투법을 서로 다른 판에서 선택 · ${UPGRADE_META[hero.evolution].name} 진화 · 군주 격파`)}
-      ${when(vowWins, () => line(`짙은 안개 군주 격파 ${vowWins}회`))}
+      ${when(vowWins, () => line(`서약한 밤에 군주 격파 ${vowWins}회 · 가장 어려운 승리 ${VOWS[vowIds[deepest]].name}`))}
     </details>`;
 }
 
@@ -274,7 +275,7 @@ function challengeBoard(profile) {
 function pastRun(run) {
   return markup`
     <li>
-      <span>${getCharacter(run.character).name} · ${OUTCOMES[run.outcome]}${run.vow === 'mist' ? ' · 짙은 안개' : ''}</span>
+      <span>${getCharacter(run.character).name} · ${OUTCOMES[run.outcome]}${run.vow === 'none' ? '' : ` · ${vowStats(run.vow).name}`}</span>
       <span>${formatTime(run.time)} · ${run.kills} 처치</span>
     </li>`;
 }
@@ -289,7 +290,7 @@ function pastRuns(game, profile) {
     <details class="camp-records">
       <summary>지난 기록 <span>${profile.runs}회 도전 · ${profile.wins}회 군주 격파</span></summary>
       <p class="next-goal">${nextGoal(profile)}</p>
-      ${line(`전투법 발견 ${profile.buildDiscoveries.length}/6 · 유물 발견 ${profile.relicDiscoveries.length}/6`)}
+      ${line(`전투법 발견 ${profile.buildDiscoveries.length}/6 · 유물 발견 ${profile.relicDiscoveries.length}/${Object.keys(RELICS).length}`)}
       <p class="record-line" data-night-record>군주를 쓰러뜨린 밤 ${profile.nightWins.length}/${nightIds.length}${nights ? ` · ${nights}` : ''}</p>
       ${line(`${hero.name} · 최고 ${record.bestKills} 처치 · 최장 ${formatTime(record.bestTime)}${record.fastestWin === null ? '' : ` · 최단 격파 ${formatTime(record.fastestWin)}`}`)}
       <div class="discoveries">${each(Object.keys(EVOLUTIONS), evolution)}</div>
@@ -308,7 +309,7 @@ function departure(profile) {
   const mission = campMission(profile);
   return markup`
     <footer class="camp-departure">
-      <button class="camp-mission" data-open-entry="${mission.id}">
+      <button class="camp-mission" ${mission.vow ? 'data-open-vow' : `data-open-entry="${mission.id}"`}>
         <span>${mission.label}</span><strong>${mission.title}</strong><small>${mission.detail}</small>
       </button>
       <div>

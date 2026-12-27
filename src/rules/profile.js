@@ -3,7 +3,7 @@ import { canEquipKeepsake, completedChallenges, KEEPSAKES } from './journey.js';
 import { CHARACTERS, getCharacter, isUnlocked } from './characters.js';
 import { validNight, nightIds } from './nights.js';
 import { validExperiment } from './experiments.js';
-import { primaryBranches, validInheritance, masteryProgress, canTakeVow, validGoal, goalFound } from './progression.js';
+import { primaryBranches, validInheritance, masteryProgress, canTakeVow, openDepth, vowDepth, validVow, vowIds, DEEPEST, validGoal, goalFound } from './progression.js';
 export const PROFILE_KEY = 'ash-profile-v1';
 const evolutions = ['dawn', 'comet', 'lunar'];
 const integer = (value, max = 1e9) => Number.isFinite(value) ? Math.min(max, Math.max(0, Math.floor(value))) : 0;
@@ -11,6 +11,7 @@ const emptyRecord = () => ({
   branches: [],
   evolved: false,
   vowWins: 0,
+  deepest: 0,
   runs: 0,
   wins: 0,
   bestKills: 0,
@@ -32,6 +33,7 @@ export function createProfile() {
     bestKills: 0,
     bestTime: 0,
     wins: 0,
+    depth: 0,
     discoveries: [],
     buildDiscoveries: [],
     relicDiscoveries: [],
@@ -61,11 +63,14 @@ export function normalizeProfile(input) {
     row.branches = primaryBranches(key).filter(branch => Array.isArray(value.branches) && value.branches.includes(branch));
     row.evolved = value.evolved === true;
     row.vowWins = Math.min(row.wins, integer(value.vowWins));
+    row.deepest = row.wins ? Math.max(Number(row.vowWins > 0), integer(value.deepest, DEEPEST)) : 0;
     if (Number.isFinite(value.fastestWin) && value.fastestWin > 0) row.fastestWin = Math.min(300, value.fastestWin);
   }
   profile.selected = isUnlocked(profile, input.selected) ? getCharacter(input.selected).id : 'ash';
   for (const id of Object.keys(CHARACTERS)) profile.inheritances[id] = validInheritance(profile, id, input.inheritances?.[id]);
   profile.experiment = validExperiment(profile.selected, input.experiment);
+  // Saves from before the deeper nights open what their victories already earned.
+  profile.depth = openDepth({ wins: profile.wins, depth: Math.max(integer(input.depth), ...Object.values(profile.characters).map(row => row.deepest && row.deepest + 1)) });
   profile.vow = canTakeVow(profile, input.vow) ? input.vow : 'none';
   profile.goal = validGoal(input.goal);
   if (goalFound(profile, profile.goal)) profile.goal = null;
@@ -73,7 +78,7 @@ export function normalizeProfile(input) {
   if (profile.goal || profile.inheritances[profile.selected]) profile.experiment = null;
   if (Array.isArray(input.history)) profile.history = input.history.slice(0, 5).filter(row => row && typeof row === 'object' && Object.hasOwn(CHARACTERS, row.character)).map(row => ({
     character: getCharacter(row.character).id,
-    vow: row.vow === 'mist' ? 'mist' : 'none',
+    vow: validVow(row.vow),
     outcome: ['victory', 'survived', 'defeat'].includes(row.outcome) ? row.outcome : 'defeat',
     time: integer(row.time, 300),
     kills: integer(row.kills),
@@ -156,12 +161,15 @@ export function recordRun(input, game) {
   profile.bestKills = Math.max(profile.bestKills, kills);
   profile.bestTime = Math.max(profile.bestTime, time);
   profile.wins += Number(win);
+  const vow = validVow(game.vow), depth = profile.depth;
+  if (win) profile.depth = openDepth({ wins: profile.wins, depth: Math.max(depth, vowDepth(vow) + 1) });
   if (win) profile.nightWins = nightIds.filter(id => id === validNight(game.night?.id) || profile.nightWins.includes(id));
   if (game.encounters?.some(e => e.kind === 'altar' && e.state === 'completed')) profile.altarRuns++;
   const row = profile.characters[character];
   row.runs++;
   row.wins += Number(win);
-  row.vowWins += Number(win && game.vow === 'mist');
+  row.vowWins += Number(win && vow !== 'none');
+  if (win) row.deepest = Math.max(row.deepest, vowDepth(vow));
   row.branches = [...new Set([...row.branches, ...primaryBranches(character).filter(key => game.ranks[key] > 0)])];
   row.evolved ||= game.ranks[getCharacter(character).evolution] > 0;
   row.bestKills = Math.max(row.bestKills, kills);
@@ -176,7 +184,7 @@ export function recordRun(input, game) {
   if (goalFound(profile, profile.goal)) profile.goal = null;
   profile.history.unshift({
     keepsake: Object.hasOwn(KEEPSAKES, game.keepsake) ? game.keepsake : 'none',
-    vow: game.vow === 'mist' ? 'mist' : 'none',
+    vow,
     branches,
     relics,
     character,
@@ -192,6 +200,7 @@ export function recordRun(input, game) {
   return {
     profile,
     added: true,
+    vow: profile.depth > depth ? vowIds[profile.depth] : null,
     mastery: masteryProgress(profile, character).filter(s => s.current >= s.target && !previousMastery.includes(s.id)).map(s => s.id),
     discoveries: newDiscoveries,
     challenges: completedChallenges(profile).filter(c => !previousChallenges.includes(c.id)).map(c => c.id),

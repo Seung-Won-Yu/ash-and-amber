@@ -1,4 +1,4 @@
-import { RELICS, relicContext } from './expansion.js';
+import { RELICS, relicContext, relicRole } from './expansion.js';
 export const ENCOUNTER_DEADLINE = 225;
 export const encounterTimeLeft = game => Math.max(0, Math.ceil(ENCOUNTER_DEADLINE - game.time));
 export function encounterDeadline(game, event) {
@@ -61,11 +61,10 @@ export function prepareEncounterRewards(game, event) {
   const reserved = game.encounters.flatMap(other => other === event ? [] : other.rewards ?? []);
   const pool = Object.keys(RELICS).filter(key => !game.relics.includes(key) && !reserved.includes(key));
   const pick = keys => keys.length ? keys[Math.floor(game.rewardRng() * keys.length)] : null;
-  const utility = pick(pool.filter(key => ['dew', 'briar'].includes(key)));
-  const weapon = pick(pool.filter(key => !['dew', 'briar'].includes(key) && relicContext(game, key).kind !== 'future'));
-  const chosen = [utility, weapon].filter(Boolean);
-  // Leave the second general-purpose relic for the other objective when possible.
-  const remaining = pool.filter(key => !chosen.includes(key) && (pool.length <= 3 || !['dew', 'briar'].includes(key)));
+  const fits = key => relicContext(game, key).kind !== 'future';
+  const chosen = ['endure', 'lure', 'weapon'].map(role => pick(pool.filter(key => relicRole(key) === role && fits(key)))).filter(Boolean);
+  // With no relic left for the weapon in hand, any other one fills the last place.
+  const remaining = pool.filter(key => !chosen.includes(key));
   while (chosen.length < 3 && remaining.length) {
     const key = pick(remaining); chosen.push(key); remaining.splice(remaining.indexOf(key), 1);
   }
