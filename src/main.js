@@ -22,7 +22,7 @@ import { nearbyChest, openChest, closeChest, chooseCurse, chooseRelic, inspectEn
 import { createGame, startGame, updateGame, chooseUpgrade, rerollUpgrades, pauseGame, resumeGame, EVOLUTIONS } from './rules/game.js';
 import { createArt, createRenderer } from './draw/render.js';
 import { isUnlocked } from './rules/characters.js';
-import { loadProfile, saveProfile, recordRun } from './rules/profile.js';
+import { PROFILE_KEY, loadProfile, saveProfile, recordRun } from './rules/profile.js';
 import { nightFor } from './rules/nights.js';
 import { campScreen, CAMP_TITLES } from './screens/camp.js';
 import { codexScreen, CODEX_GROUPS, codexEntries } from './screens/codex.js';
@@ -60,8 +60,22 @@ const knock = createHaptics({ enabled: () => settings.preferences.haptics, devic
 let profile = loaded.profile,
   storageWarning = loaded.warning;
 function persist() {
-  if (loaded.canSave && !saveProfile(storage, profile)) storageWarning = '기록을 저장하지 못했어요. 이 창을 닫기 전까지 기록과 해금이 유지돼요.';
+  if (loaded.canSave) storageWarning = saveProfile(storage, profile) ? null : '기록을 저장하지 못했어요. 이 창을 닫기 전까지 기록과 해금이 유지돼요.';
 }
+// The game may be open in two tabs. What one saves the other takes up at once,
+// so neither writes an older journey over a newer one.
+addEventListener('storage', event => {
+  if (visualPreview || !loaded.canSave || event.key !== PROFILE_KEY && event.key !== null) return;
+  const saved = loadProfile(storage);
+  if (!saved.canSave) return;
+  profile = saved.profile;
+  if (game.phase !== 'ready') return;
+  departing = false;
+  rememberCamp();
+  game = setOut(++seed);
+  lastPhase = null;
+  syncPhase();
+});
 // Every departure carries the saved preparation and tonight's forest.
 const setOut = (runSeed, id = profile.selected) => createGame(runSeed, id, profile.keepsake, profile.experiment, { ...runPreparation(profile, id), night: nightFor(profile) });
 let game = setOut(Date.now()),
@@ -509,6 +523,7 @@ function keepRecord() {
   profile = next;
   game.resultRewards = { ...found, record: added && best };
   if (added) persist();
+  for (const id of found.unlocked) art.open(id).catch(() => {});
 }
 function syncPhase() {
   if(branchDialog?.open && game.phase !== 'upgrade') branchDialog.close();
@@ -727,7 +742,7 @@ for (const [type, device] of [['keydown', 'keys'], ['pointerdown', 'pointer']]) 
   document.body.dataset.input = device;
   if (!event.repeat) pressedAt = performance.now();
   // Browsers do not take a controller button as leave to play sound; this is.
-  if (settings.sound && audio.state() === 'suspended' && ['ready', 'playing', 'ended'].includes(game.phase)) settings.wakeSound();
+  if (settings.sound && audio.asleep() && ['ready', 'playing', 'ended'].includes(game.phase)) settings.wakeSound();
 }, true);
 addEventListener('gamepadconnected', () => { document.body.dataset.input = 'pad'; if (game.phase === 'playing') hud.notice('게임패드 연결 · A 돌파 · X 고유기 · Start 일시정지'); });
 // A controller that drops out mid-fight must not leave the hero standing alone.
@@ -801,7 +816,7 @@ document.addEventListener('visibilitychange', () => {
     resetInput();
     pause();
     stayInCamp();
-  } else if (['ready', 'ended'].includes(game.phase) && audio.state() === 'suspended') settings.wakeSound();
+  } else if (['ready', 'ended'].includes(game.phase) && audio.asleep()) settings.wakeSound();
 });
 $('open-chest').onclick = () => { if (openChest(game)) { resetInput(); lastPhase=null; syncPhase(); } };
 $('preview-rewards').onclick = () => { if (inspectEncounter(game)) { audio.suspend(); resetInput(); lastPhase=null; syncPhase(); } };
@@ -860,7 +875,8 @@ function lostTheWay(error) {
 // What a run needs later keeps arriving behind it, and tries again if a weak
 // connection drops it: the fight goes on without waiting.
 function bringTheRest() {
-  art.rest().then(() => {
+  // Staged scenes put any companion on the field; players only those they have met.
+  art.rest(id => window.__ASH_QA__ || isUnlocked(profile, id)).then(() => {
     document.body.dataset.art = 'ready';
     if (import.meta.env.DEV) stageRequestedScene();
   }, () => setTimeout(bringTheRest, 8000));

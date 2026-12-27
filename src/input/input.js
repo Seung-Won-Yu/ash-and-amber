@@ -59,7 +59,12 @@ export function createInput({ pad, field, active }) {
     reset, vector,
     // The controller reports where its stick is every frame, so nothing is held over.
     lean(x, y) { lean = { x, y }; },
-    hold(event) { if (!MOVES[event.code]) return false; held.add(event.code); return true; },
-    release(event) { held.delete(event.code); }
+    // A browser shortcut is not a step. A Mac also never reports a letter let go
+    // while Command is down, so letting Command go lets go of everything.
+    hold(event) {
+      if (!MOVES[event.code] || event.metaKey || event.ctrlKey || event.altKey) return false;
+      held.add(event.code); return true;
+    },
+    release(event) { if (event.key === 'Meta') held.clear(); else held.delete(event.code); }
   };
 }

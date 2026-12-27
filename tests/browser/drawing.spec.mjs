@@ -268,3 +268,13 @@ test('evolved attacks keep distinct flame cores and ornaments without simulation
   });
   for (const row of result) { expect(row.changed,row.key).toBe(true); expect(row.frozen,row.key).toBe(true); expect(row.pure,row.key).toBe(true); }
 });
+
+test('the field stays sharp when the window moves to a denser display', async ({ page, context }) => {
+  await scenario(page, 'combat');
+  const width = () => page.evaluate(() => document.querySelector('#world').width / document.querySelector('#world').clientWidth);
+  const { width: w, height: h } = page.viewportSize(), screen = await context.newCDPSession(page);
+  for (const deviceScaleFactor of [1, 2]) {
+    await screen.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor, mobile: false });
+    await expect.poll(width).toBeCloseTo(deviceScaleFactor, 1);
+  }
+});

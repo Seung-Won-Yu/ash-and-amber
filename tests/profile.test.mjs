@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, startGame, updateGame, spawnEnemy, stats, draftUpgrades, nextEvolution } from '../src/rules/game.js';
 import { CHARACTERS, isUnlocked } from '../src/rules/characters.js';
-import { createProfile, normalizeProfile, loadProfile, saveProfile, recordRun, PROFILE_KEY } from '../src/rules/profile.js';
+import { createProfile, normalizeProfile, loadProfile, saveProfile, recordRun, PROFILE_KEY, DAMAGED_KEY } from '../src/rules/profile.js';
 
 const result=(id,character='ash',time=60,kills=120)=>({...createGame(1,character),runId:id,phase:'ended',outcome:'defeat',time,kills});
 test('characters start with distinct weapons, HP and movement without a hidden sword',()=>{
@@ -53,7 +53,11 @@ test('storage loading migrates the old best record, and save errors leave memory
   assert.equal(saveProfile({setItem(){throw new Error('quota');}},profile),false);assert.equal(profile.runs,1);
 });
 test('invalid JSON can recover, unavailable storage and future formats are preserved',()=>{
-  const bad=loadProfile({getItem:()=>'{bad'});assert.equal(bad.canSave,true);assert.ok(bad.warning);
+  for(const raw of ['{bad','null','[]','{}','7','"ash"','{"version":0}']){
+    const values=new Map([[PROFILE_KEY,raw]]),storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)},bad=loadProfile(storage);
+    assert.equal(bad.canSave,true,raw);assert.ok(bad.warning,raw);assert.equal(values.get(DAMAGED_KEY),raw);
+    assert.ok(saveProfile(storage,bad.profile));assert.equal(loadProfile(storage).warning,null);assert.equal(values.get(DAMAGED_KEY),raw);
+  }
   const denied=loadProfile({getItem(){throw new Error('denied');}});assert.equal(denied.canSave,false);
   const future=loadProfile({getItem:key=>key===PROFILE_KEY?'{"version":99}':null});assert.equal(future.canSave,false);assert.ok(future.warning);
 });

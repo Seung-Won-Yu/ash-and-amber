@@ -9,6 +9,7 @@ import { openLeft } from '../rules/openings.js';
 import { ENCOUNTERS } from '../rules/encounters.js';
 import { orbitPositions } from '../rules/game.js';
 import { BOSS } from '../rules/boss.js';
+import { CHARACTERS } from '../rules/characters.js';
 import { recoveryTimeLeft, RECOVERY } from '../rules/field.js';
 import { evolutionFeedback, evolutionFrame } from './evolution-feedback.js';
 import { entranceFrame, tremble, drawRoar, drawEntrance } from './sovereign-entrance.js';
@@ -56,11 +57,12 @@ export function createArt(base, onArrive = () => {}) {
     open: hero => Promise.all(needs(hero).map(bring)),
     has: hero => needs(hero).every(key => here.has(key)),
     share: hero => needs(hero).filter(key => here.has(key)).length / needs(hero).length,
+    // Everything but the companions still to be met, who come once they join.
     // One at a time, so nothing competes with the companion the player picks.
     // One that fails does not keep the others waiting; asking again retries it.
-    async rest() {
+    async rest(met = () => true) {
       let lost = null;
-      for (const key of Object.keys(BATTLE_ART)) await bring(key).catch(error => { lost = error; });
+      for (const key of Object.keys(BATTLE_ART).filter(key => !(key in CHARACTERS) || met(key))) await bring(key).catch(error => { lost = error; });
       if (lost) throw lost;
       return art;
     }
@@ -250,7 +252,8 @@ export function createRenderer(canvas, art, preferences = {motion: 'system', dam
   }
   function render(game, now = 0) {
     watchPace(now);
-    if (width !== canvas.clientWidth || height !== canvas.clientHeight) resize();
+    // The screen's density changes without its size when a window moves to another display.
+    if (width !== canvas.clientWidth || height !== canvas.clientHeight || dpr !== Math.min(devicePixelRatio || 1, detail)) resize();
     const p = game.player;
     const hurt = hurtFeedback(game, reduced.matches);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -39,6 +39,8 @@ export function createAudio() {
   const lastLane = new Map();
   const lastEvent = new Map();
   let dangerUntil = 0, streak = 0, streakAt = -10;
+  // Safari has its own word for a sound cut off by a phone call.
+  const asleep = () => ['suspended', 'interrupted'].includes(context?.state);
   function unlock() {
     try {
       if (!context) {
@@ -48,7 +50,7 @@ export function createAudio() {
         music = createMusic(context, out);
         setLevels(levels);
       }
-      if (context.state === 'suspended') context.resume().catch(() => {});
+      if (asleep()) context.resume().catch(() => {});
       return true;
     } catch {
       return false;
@@ -201,7 +203,7 @@ export function createAudio() {
   return {
     unlock,
     play,
-    suspend,
+    suspend, asleep,
     follow,
     setLevels,
     score: () => music?.state() ?? null,

@@ -1,5 +1,5 @@
 // Leaving while paintings still arrive, and when they never do.
-import { test, expect, snapshot, artReady, reload } from './stage.mjs';
+import { test, expect, snapshot, artReady, reload, scenario } from './stage.mjs';
 
 test('failed art loading offers a recoverable reload instead of broken play',async({page})=>{
   await page.route('**/art/mushroom-v1.webp',route=>route.abort());
@@ -153,4 +153,27 @@ test('departure takes the latest choice immediately while portrait loading canno
   expect(await page.locator('#overlay').evaluate(el=>el.contains(document.activeElement))).toBe(false);
   expect((await snapshot(page)).profile.runs).toBe(0);
  } finally {if(held)await held.abort();}
+});
+
+test('a visitor fetches only the companions they have met', async ({ page }) => {
+  const fetched = []; page.on('request', request => { const art = request.url().match(/hero-(\w+)-motion/); if (art) fetched.push(art[1]); });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('/'); await artReady(page);
+  expect(fetched).toEqual(['ash']);
+  await page.evaluate(() => localStorage.setItem('ash-profile-v1', JSON.stringify({ version: 1, runs: 1, bestTime: 90 })));
+  fetched.length = 0; await reload(page);
+  expect(fetched.sort()).toEqual(['ash', 'ember']);
+});
+
+test('two open tabs share one journey instead of overwriting each other', async ({ page, context }) => {
+  const kept = target => target.evaluate(() => { const { runs, wins, vow } = JSON.parse(localStorage.getItem('ash-profile-v1')); return { runs, wins, vow }; });
+  await page.locator('[data-preparation-tab="vow"]').click();
+  await expect(page.locator('[data-vow="mist"]')).toBeDisabled();
+  const other = await context.newPage(); await other.goto('/?qa'); await artReady(other);
+  await other.evaluate(() => localStorage.setItem('ash-profile-v1', JSON.stringify({ version: 1, runs: 9, wins: 2, bestTime: 300, totalKills: 2000 })));
+  // The first tab was opened before those runs. It opens what they earned, and its own choice keeps them.
+  await expect(page.locator('[data-vow="mist"]')).toBeEnabled();
+  await page.locator('[data-vow="mist"]').click();
+  expect(await kept(page)).toEqual({ runs: 9, wins: 2, vow: 'mist' });
+  await other.close();
 });

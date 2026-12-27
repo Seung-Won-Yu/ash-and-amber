@@ -170,3 +170,13 @@ test('a direction held from the fight does not move the choice when growth opens
   await expect(cards.nth(0)).toBeFocused();
   await page.keyboard.press('ArrowRight');await expect(cards.nth(1)).toBeFocused();
 });
+
+test('a browser shortcut never walks the hero away', async ({ page }) => {
+  await scenario(page, 'combat');
+  const key = (type, code, name, more = {}) => page.evaluate(([type, init]) => document.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, ...init })), [type, { code, key: name, ...more }]);
+  const walked = async () => { const from = (await snapshot(page)).player; await page.waitForTimeout(300); const to = (await snapshot(page)).player; return Math.hypot(to.x - from.x, to.y - from.y); };
+  await key('keydown', 'KeyA', 'a', { metaKey: true }); expect(await walked()).toBeLessThan(1);
+  // A Mac reports Command let go, but not the letter that was held under it.
+  await key('keydown', 'KeyD', 'd'); expect(await walked()).toBeGreaterThan(10);
+  await key('keyup', 'MetaLeft', 'Meta'); await page.waitForTimeout(80); expect(await walked()).toBeLessThan(1);
+});

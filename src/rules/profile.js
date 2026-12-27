@@ -5,6 +5,7 @@ import { validNight, nightIds } from './nights.js';
 import { validExperiment } from './experiments.js';
 import { primaryBranches, validInheritance, masteryProgress, canTakeVow, openDepth, vowDepth, validVow, vowIds, DEEPEST, validGoal, goalFound } from './progression.js';
 export const PROFILE_KEY = 'ash-profile-v1';
+export const DAMAGED_KEY = 'ash-profile-damaged';
 const evolutions = ['dawn', 'comet', 'lunar'];
 const integer = (value, max = 1e9) => Number.isFinite(value) ? Math.min(max, Math.max(0, Math.floor(value))) : 0;
 const emptyRecord = () => ({
@@ -97,35 +98,26 @@ export function normalizeProfile(input) {
   return profile;
 }
 export function loadProfile(storage) {
+  let raw;
   try {
-    const raw = storage.getItem(PROFILE_KEY);
+    raw = storage.getItem(PROFILE_KEY);
     if (!raw) {
       const profile = createProfile();
       profile.bestKills = integer(Number(storage.getItem('ash-best')));
-      return {
-        profile,
-        canSave: true,
-        warning: null
-      };
+      return { profile, canSave: true, warning: null };
     }
-    const input = JSON.parse(raw);
-    if (input?.version !== 1) return {
-      profile: createProfile(),
-      canSave: false,
-      warning: '다른 버전의 기록을 보존해요. 이번 실행의 기록만 유지돼요.'
-    };
-    return {
-      profile: normalizeProfile(input),
-      canSave: true,
-      warning: null
-    };
-  } catch (error) {
-    return {
-      profile: createProfile(),
-      canSave: error instanceof SyntaxError,
-      warning: '기록을 불러오지 못했어요. 이번 실행은 계속할 수 있어요.'
-    };
+  } catch {
+    return { profile: createProfile(), canSave: false, warning: '기록을 불러오지 못했어요. 이번 실행은 계속할 수 있어요.' };
   }
+  try {
+    const input = JSON.parse(raw);
+    // A later game wrote this one: it is not ours to change.
+    if (input?.version > 1) return { profile: createProfile(), canSave: false, warning: '다른 버전의 기록을 보존해요. 이번 실행의 기록만 유지돼요.' };
+    if (input?.version === 1) return { profile: normalizeProfile(input), canSave: true, warning: null };
+  } catch {}
+  // A damaged record gives way to a new one, but its text is kept beside it.
+  try { storage.setItem(DAMAGED_KEY, raw); } catch {}
+  return { profile: createProfile(), canSave: true, warning: '기록이 손상돼 새로 시작해요. 이전 기록은 이 브라우저에 따로 보관했어요.' };
 }
 export function saveProfile(storage, profile) {
   try {
