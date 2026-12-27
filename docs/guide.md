@@ -175,7 +175,16 @@ main 배포 workflow는 현재 2D 게임의 코어·브라우저 검사와 produ
 | 조작과 진동 | `input/input.js`, `input/gamepad.js`, `input/focus.js`, `input/haptics.js` |
 | 화면 모양 | 공통 `screens/base.css`·`shell.css`, 나머지는 화면마다 한 파일(`camp`·`codex`·`hud`·`choice`·`branch-preview`·`pause`·`result`) |
 
-테스트는 `tests/`(규칙)와 `tests/browser/`(브라우저)에, 균형 진단과 글꼴 제작 도구는 `scripts/`에 있다.
+규칙 검사는 `tests/`에, 브라우저 검사는 `tests/browser/`에, 균형 진단과 글꼴 제작 도구는 `scripts/`에 있다. 브라우저 검사는 게임의 순간마다 한 파일이고, 공통 준비는 `stage.mjs`가 맡는다.
+
+| 파일 | 지키는 것 |
+| --- | --- |
+| `lobby` · `codex` · `loading` | 로비와 준비, 도감과 목표, 그림이 늦거나 오지 않을 때의 출발 |
+| `fight` · `actions` · `nights` | 전투와 군주, 돌파와 고유기, 밤마다 다른 규칙과 유인·서약 |
+| `choices` · `results` | 성장·유물·사건의 선택, 판이 끝난 뒤의 기록과 다음 준비 |
+| `controls` · `drawing` | 터치·키보드·게임패드·소리, 그리기와 부하 |
+
+한 파일만 돌리려면 `npm run test:browser -- lobby`처럼 이름을 붙인다.
 
 새 문구에 화면 글꼴에 없는 글자가 들어가면 단위 테스트가 실패한다. 그때는 `python3 scripts/build-font-extra.py <원본 글꼴 폴더>`로 보충 글꼴을 다시 만든다.
 

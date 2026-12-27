@@ -6,10 +6,10 @@ const workers = Number(process.env.ASH_QA_WORKERS ?? 1);
 
 export default defineConfig({
   testDir: '.',
-  testMatch: 'game.spec.mjs',
+  testIgnore: '*fullrun.spec.mjs', // Whole five-minute runs have their own configs.
   timeout: 30_000,
   workers,
-  fullyParallel: true, // Also what lets --shard divide a single file.
+  fullyParallel: true, // Also what lets --shard divide a file.
   reporter: 'list',
   use: {
     baseURL,
