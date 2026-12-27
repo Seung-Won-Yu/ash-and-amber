@@ -6,7 +6,7 @@ import {createProfile} from '../src/rules/profile.js';
 
 // Build first with GITHUB_PAGES=true. An external preview can be provided explicitly.
 const origin=process.env.ASH_PREVIEW_URL??'http://127.0.0.1:4174';
-const repositoryName=process.env.GITHUB_REPOSITORY?.split('/')[1]??'rune-drift-survivors';
+const repositoryName=process.env.GITHUB_REPOSITORY?.split('/')[1]??'ash-and-amber';
 const base=`/${repositoryName}/`;
 const server=process.env.ASH_PREVIEW_URL?null:spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4174','--strictPort'],{env:{...process.env,GITHUB_PAGES:'true'},stdio:'ignore'});
 let browser;

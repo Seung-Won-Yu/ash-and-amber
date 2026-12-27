@@ -2,10 +2,11 @@
 
 번호가 클수록 최근 기록이에요. 각 문서는 그때 무엇을 왜 바꿨고 어떻게 확인했는지 담고 있어서, 지금 규칙과 다를 수 있어요. 현재 규칙은 [플레이·개발 안내](../guide.md)를 봐 주세요.
 
-2026년 12월 27일에 폴더를 옮겼어요. 그전 기록에 적힌 경로와 명령은 당시 그대로라서, 지금은 이렇게 읽으면 돼요.
+2026년 12월 27일에 저장소 이름을 게임 이름으로 바꾸고 폴더를 옮겼어요. 그전 기록에 적힌 경로와 명령은 당시 그대로라서, 지금은 이렇게 읽으면 돼요.
 
 | 기록에 적힌 것 | 지금 |
 | --- | --- |
+| `rune-drift-survivors` | `ash-and-amber` |
 | `src/survivor/` | `src/` 아래 역할별 폴더 |
 | `scripts/survivor-*.test.mjs`, `survivor-smoke.spec.mjs` | `tests/`, `tests/browser/` |
 | `docs/design/survivor-restart/` | `docs/design/`, 측정 자료(JSON)는 `docs/design/records/` |

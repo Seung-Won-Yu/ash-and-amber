@@ -2,7 +2,7 @@
 
 밤이 내린 숲에서 5분을 버티는 브라우저 서바이버 게임이에요. 공격은 저절로 나가고, 나는 움직이면서 언제 큰 기술을 쓸지 정해요. 4분에 재의 군주가 깨어나요.
 
-**[바로 플레이하기](https://seung-won-yu.github.io/rune-drift-survivors/)** — 설치 없이 PC와 휴대폰 브라우저에서 열려요.
+**[바로 플레이하기](https://seung-won-yu.github.io/ash-and-amber/)** — 설치 없이 PC와 휴대폰 브라우저에서 열려요.
 
 ![밤의 전초 기지에서 동료를 고르는 로비](./docs/design/images/night-lobby.webp)
 

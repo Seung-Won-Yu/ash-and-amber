@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'rune-drift-survivors';
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'ash-and-amber';
 const page = fileURLToPath(new URL('./index.html', import.meta.url));
 
 // Both addresses open the same game, so there is one page to keep.
