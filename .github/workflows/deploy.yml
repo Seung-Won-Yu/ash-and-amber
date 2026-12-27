@@ -39,27 +39,14 @@ jobs:
       - name: Install browser for tests
         run: npx playwright install --with-deps chromium
 
-      - name: Test the game
-        run: npm test
-        env:
-          CI: 'true'
+      - name: Test the rules
+        run: npm run test:unit
 
       - name: Test the Pages build
         run: npm run test:production
         env:
           CI: 'true'
           GITHUB_PAGES: 'true'
-
-      - name: Upload failed QA diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: qa-diagnostics
-          path: |
-            test-results/
-            output/playwright/
-          retention-days: 7
-          if-no-files-found: ignore
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -69,12 +56,49 @@ jobs:
         with:
           path: dist
 
+  # The same browser tests as `npm run test:browser`, divided between four machines.
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser for tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the game
+        run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+        env:
+          CI: 'true'
+
+      - name: Upload failed QA diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-diagnostics-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, browser]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

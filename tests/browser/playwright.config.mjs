@@ -9,7 +9,7 @@ export default defineConfig({
   testMatch: 'game.spec.mjs',
   timeout: 30_000,
   workers,
-  fullyParallel: workers > 1,
+  fullyParallel: true, // Also what lets --shard divide a single file.
   reporter: 'list',
   use: {
     baseURL,

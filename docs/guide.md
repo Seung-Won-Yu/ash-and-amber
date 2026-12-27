@@ -105,6 +105,8 @@ npx playwright install chromium
 CI=true npm test
 ```
 
+GitHub에서는 브라우저 검사를 네 대로 나눠 동시에 돌린다. 한 묶음이라도 실패하면 배포하지 않는다. 3번 묶음만 다시 보려면 `npm run test:browser -- --shard=3/4`를 쓴다.
+
 이미 떠 있는 서버를 쓰거나 나눠 돌리려면 주소와 동시 실행 수를 정한다.
 
 ```sh
