@@ -6,7 +6,7 @@
 <header><small>ASH & AMBER / MOTION STUDY</small><h1>몸으로 읽히는 전투</h1><p>개발용 동작 검증 화면입니다. 실제 게임과 같은 그림·포즈 선택기를 사용합니다.<br>공격 준비, 적중, 회복을 비교하고 일시정지하여 발 위치를 살펴보세요.</p></header>
 <nav aria-label="동작 선택"><button data-mode="walk" aria-pressed="true">보행</button><button data-mode="attack" aria-pressed="false">공격</button><button data-mode="power" aria-pressed="false">강화·흡수</button><button data-mode="hurt" aria-pressed="false">피격</button><button data-mode="death" aria-pressed="false">처치</button></nav>
 <section class="actors"><article><h2>잿빛 검사</h2><canvas id="ash" aria-label="검사 동작"></canvas><output id="ash-state"></output></article><article><h2>불씨술사</h2><canvas id="ember" aria-label="불씨술사 동작"></canvas><output id="ember-state"></output></article><article><h2>룬 수호자</h2><canvas id="grove" aria-label="수호자 동작"></canvas><output id="grove-state"></output></article><article><h2>숲 사냥개</h2><canvas id="hound" aria-label="사냥개 동작"></canvas><output id="hound-state"></output></article><article><h2>숲거인</h2><canvas id="giant" aria-label="거인 동작"></canvas><output id="giant-state"></output></article><article><h2>재의 군주</h2><canvas id="boss" aria-label="군주 동작"></canvas><output id="boss-state"></output></article></section>
-<footer><button id="pause">일시정지</button><label><input id="reduced" type="checkbox">동작 줄이기</label><label><input id="flip" type="checkbox">왼쪽 보기</label><a href="../../../survivor/">실제 게임으로 →</a></footer>
+<footer><button id="pause">일시정지</button><label><input id="reduced" type="checkbox">동작 줄이기</label><label><input id="flip" type="checkbox">왼쪽 보기</label><a href="/">실제 게임으로 →</a></footer>
 </main><script type="module">
 import {loadArt} from '../../../src/draw/render.js';
 import {createActorPainter} from '../../../src/draw/actor-art.js';

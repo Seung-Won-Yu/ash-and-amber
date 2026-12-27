@@ -3,7 +3,7 @@ import { orbitOffset } from './orbit-shape.js';
 
 export const LANDING_COMBO = Object.freeze({ orbitDuration: .6, swordQueue: .65, spacing: 18 });
 export const createLandingCombo = () => ({ sword: null, orbitRemaining: 0, orbitAngle: 0, orbitStep: 0 });
-export const secondaryWeapon = (game, key) => getCharacter(game.characterId).weapon !== key;
+const secondaryWeapon = (game, key) => getCharacter(game.characterId).weapon !== key;
 export function landingComboHint(game, key) {
   if (!secondaryWeapon(game, key)) return '';
   return {sword: '돌파 착지 방향으로 이어 베기', ember: '돌파 착지 방향으로 불씨 발사', orbit: '돌파 착지 후 룬 고속 회전'}[key] ?? '';

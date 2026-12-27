@@ -42,13 +42,13 @@
 
 아래는 실제 브라우저 캡처다. 로비/도감은 새 저장 기록이며, 성장 화면만 회복 선택을 확인하는 개발용 장면이다.
 
-![일러스트 무대와 출발 준비](./images/sanctuary-camp-desktop.png)
+![일러스트 무대와 출발 준비](./images/sanctuary-camp-desktop.webp)
 
-![표본과 관찰 노트로 구성한 도감](./images/sanctuary-codex.png)
+![표본과 관찰 노트로 구성한 도감](./images/sanctuary-codex.webp)
 
-![회복과 최대 체력을 구분하는 성장 선택](./images/sanctuary-growth.png)
+![회복과 최대 체력을 구분하는 성장 선택](./images/sanctuary-growth.webp)
 
-![모바일 출발 준비](./images/sanctuary-camp-mobile.png)
+![모바일 출발 준비](./images/sanctuary-camp-mobile.webp)
 
 ## 공개 전달
 

@@ -26,9 +26,9 @@ Pages 최종 빌드의 시작·정지, 이미지 로드, QA 전역 제거와 페
 
 연속 음향 검사에서는 12초 동안 알림+적중+추가 군중 적중 요청을 132회 묶음으로 재생했다. 관측한 예약 음원 시작은 440회, 연결된 오디오 노드는 최대 17개였고 마지막 소리 이후 0개로 정리됐다. 음소거 상태의 추가 재생은 0회였다. [음향 자원 기록](./records/impact-audio-soak-2026-09-22.json).
 
-![기본 검의 접촉 섬광과 분리된 피해 숫자](./images/impact-sword.png)
+![기본 검의 접촉 섬광과 분리된 피해 숫자](./images/impact-sword.webp)
 
-![움직임 감소 설정의 모바일 불씨 적중](./images/impact-ember-reduced-mobile.png)
+![움직임 감소 설정의 모바일 불씨 적중](./images/impact-ember-reduced-mobile.webp)
 
 ## 다음 개발 기준
 

@@ -63,6 +63,6 @@
 
 이번 단계는 기본 전투와 시각 방향을 실제로 확인하는 첫 플레이 버전이다. 보스 고유 패턴, 영구 성장, 상점, 다수 캐릭터, 완성된 콘텐츠 분량은 포함하지 않는다.
 
-![성장 후 전투](./images/combat-desktop.png)
+![성장 후 전투](./images/combat-desktop.webp)
 
-![390px 강화 선택](./images/upgrade-mobile.png)
+![390px 강화 선택](./images/upgrade-mobile.webp)

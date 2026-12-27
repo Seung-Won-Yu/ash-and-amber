@@ -19,7 +19,7 @@ try{
   const failures=[],errors=[],assets=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('response',response=>{if(response.status()>=400)failures.push(`${response.status()} ${response.url()}`);if(response.url().includes('/art/'))assets.push(response.url().split('/').at(-1));});
-  await page.goto(`${origin}${base}survivor/?qa`);
+  await page.goto(`${origin}${base}?qa`);
   await page.locator('.camp-scene').waitFor();
   assert.ok(await page.locator('#start-game').isVisible());
   await page.locator('.camp-tabs [data-camp-section="journal"]').click();
@@ -46,22 +46,21 @@ try{
   for(const name of ['companion-ash-v1.webp','mushroom-v1.webp','forest-props-v1.webp','forest-outpost-v1.webp','forest-ground-v1.webp','hero-ash-motion-v1.webp','hound-motion-v1.webp','giant-motion-v1.webp','hero-ember-motion-v1.webp','hero-grove-motion-v1.webp','ash-sovereign-motion-v1.webp'])assert.ok(assets.includes(name),name);
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.fonts.check('700 24px "Ash Interface"','잿빛의 숲')),'self-hosted Korean title face loaded');
-  // Model an existing save at the bookmarked entry, then visit the new default.
+  // Model an existing save at the bookmarked entry, then come back to the game.
   // The isolated browser context never touches a player's real browser profile.
   const profile={...createProfile(),selected:'ember',runs:3,bestTime:90,totalKills:400,
     keepsake:'bookmark',buildDiscoveries:['sweep','wildfire'],relicDiscoveries:['dew'],
     inheritances:{ash:null,ember:'wildfire',grove:null}};
   await page.evaluate(profile=>localStorage.setItem('ash-profile-v1',JSON.stringify(profile)),profile);
   const saved=await page.evaluate(()=>localStorage.getItem('ash-profile-v1'));
-  for(const route of ['', 'survivor/']){
-    await page.goto(`${origin}${base}${route}?qa&quality=balanced`);
+  {
+    await page.goto(`${origin}${base}?qa`);
     await page.locator('.camp-scene').waitFor();
     assert.equal(await page.title(),'잿빛의 숲 · Ash & Amber');
     assert.equal(await page.locator('[data-character="ember"]').getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('[data-character="grove"]').isDisabled(),false);
     assert.equal(await page.evaluate(()=>localStorage.getItem('ash-profile-v1')),saved,'entry must preserve saved progression and loadout');
     assert.equal(await page.evaluate(()=>typeof window.__ASH_QA__),'undefined');
-    assert.equal(await page.evaluate(()=>typeof window.__RUNE_DRIFT_QA__),'undefined');
     await page.waitForFunction(()=>document.body.dataset.art==='ready');
   await page.getByRole('button',{name:'숲에 들어가기'}).click();
     await page.getByRole('button',{name:'일시정지',exact:true}).click();
@@ -71,5 +70,5 @@ try{
     assert.ok((await page.locator('#panel').textContent()).includes('첫빛의 책갈피'));
   }
   assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({base,entries:['/','/survivor/'],savedProgress:'preserved',loadedAssets:[...new Set(assets)],qaGlobal:'absent',codexEntries:22,codexRecipes:'passed',lockedGrowth:'passed',startAndPause:'passed',failures,errors}));
+  console.log(JSON.stringify({base,savedProgress:'preserved',loadedAssets:[...new Set(assets)],qaGlobal:'absent',codexEntries:22,codexRecipes:'passed',lockedGrowth:'passed',startAndPause:'passed',failures,errors}));
 }finally{await browser?.close();server?.kill();}

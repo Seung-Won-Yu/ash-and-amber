@@ -11,6 +11,7 @@ export const CHARACTERS = {
     trait: '체력 100 · 이동 168',
     color: '#e9bd78',
     art: 'companion-ash-v1.webp',
+    artRatio: 313 / 440,
     unlock: '처음부터 함께해요',
     description: '넓게 베는 황동 검으로 시작해요. 검격을 진화시켜 무리를 관통하세요.'
   },
@@ -28,6 +29,7 @@ export const CHARACTERS = {
     trait: '체력 95 · 부딪히면 주위를 밀어내요',
     color: '#efab83',
     art: 'companion-ember-v1.webp',
+    artRatio: 313 / 440,
     unlock: '한 판에서 60초 생존',
     description: '빠른 발걸음과 추적 불씨로 시작해요. 거리를 벌리고 폭발로 무리를 정리하세요.'
   },
@@ -43,6 +45,7 @@ export const CHARACTERS = {
     trait: '회전 룬 +1 · 받는 피해 −15%',
     color: '#a2d5c6',
     art: 'companion-grove-v1.webp',
+    artRatio: 313 / 480,
     unlock: '누적 200마리 처치',
     description: '체력 125와 두 개의 회전 룬으로 시작해요. 적의 예고를 피하며 가까운 공간을 지키세요.'
   }

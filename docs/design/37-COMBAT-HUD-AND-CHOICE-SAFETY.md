@@ -30,4 +30,4 @@
 
 로컬 단위 검사 170개와 해당 HUD·선택·터치·보스·회복 집중 브라우저 검사가 통과했다. Pages 빌드와 루트·`/survivor/` 두 진입점의 자산 로딩, 저장 유지, 개발 훅 제거 검사도 통과했다. 전체 브라우저 회귀 검사는 메인 배포 CI에서 실행한다.
 
-![일반 플레이의 체력·고유 능력·다음 성장 HUD](./images/combat-hud-normal-play.png)
+![일반 플레이의 체력·고유 능력·다음 성장 HUD](./images/combat-hud-normal-play.webp)

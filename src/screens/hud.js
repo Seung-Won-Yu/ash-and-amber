@@ -1,5 +1,6 @@
 // Everything laid over the fight: health, clock, goals, controls and brief news.
-import { portrait, formatTime } from './camp.js';
+import { portrait } from './camp.js';
+import { markup, each, when, formatTime } from './markup.js';
 import { signatureState, canReleaseSignature } from '../rules/signature.js';
 import { getCharacter } from '../rules/characters.js';
 import { icon } from './icons.js';
@@ -20,7 +21,29 @@ import { collectionArt } from './collection-art.js';
 const $ = id => document.getElementById(id);
 
 // What a goal still needs: a sign and a count each, with the words for assistive tech.
-const recipe = (name, parts, chosen) => `<strong>${chosen ? '<small>목표</small> ' : ''}${name}</strong>${parts.map(part => `<span class="recipe-part${part.done ? ' is-done' : ''}" role="img" aria-label="${part.name} ${part.value}/${part.target}">${icon(part.sign)}<b>${part.done ? '✓' : `${part.value}/${part.target}`}</b></span>`).join('')}`;
+const recipePart = ({ name, value, target, sign, done }) => markup`
+  <span class="recipe-part${done ? ' is-done' : ''}" role="img" aria-label="${name} ${value}/${target}">
+    ${icon(sign)}<b>${done ? '✓' : `${value}/${target}`}</b>
+  </span>`;
+const recipe = (name, parts, chosen) => `<strong>${chosen ? '<small>목표</small> ' : ''}${name}</strong>${each(parts, recipePart)}`;
+
+function weaponSlot(weapon) {
+  if (!weapon.rank) return '<div class="weapon-slot is-empty" aria-label="빈 무기 슬롯"><span aria-hidden="true">+</span></div>';
+  const { family, art, label, stageLabel } = weapon;
+  const state = `${weapon.branch ? ' is-specialized' : ''}${weapon.evolution ? ' is-evolved' : ''}${weapon.ready ? ' is-ready' : ''}`;
+  return markup`
+    <button type="button" data-inspect-weapon="${family}" class="weapon-slot${state}" data-weapon="${family}" data-weapon-art="${art}" style="--tone:${weapon.color}" aria-label="${label}" title="${label} · 장비 살펴보기">
+      ${collectionArt(art)}
+      ${when(stageLabel, () => `<small class="weapon-state" aria-hidden="true">${stageLabel}</small>`)}
+      <span aria-hidden="true">${weapon.rank}</span>
+    </button>`;
+}
+
+function encounterLine({ kind, state, progress }, meta, distance) {
+  if (kind === 'chest') return state === 'active' ? `저주 ${Math.ceil(meta.duration - progress)}초 · 일반 적 속도·접촉 피해 +25%` : '저주를 견디면 유물';
+  if (state !== 'active') return '10초 버티면 유물';
+  return `봉인 ${Math.min(10, Math.floor(progress))}/10초 · ${distance <= meta.radius ? '범위 안에서 버티세요' : '제단으로 돌아가면 계속 진행'}`;
+}
 
 export function createHud(settings) {
   let earned = null, tickedAt = 0;
@@ -64,7 +87,7 @@ export function createHud(settings) {
       $('encounter-name').textContent = `${encounterDirection(game, encounter)} ${meta.name}`;
       $('encounter-hud').classList.toggle('is-cursed', encounter.kind === 'chest' && encounter.state === 'active');
       const deadline = encounter.kind === 'chest' && encounter.state === 'active' ? '' : ` · 마감 ${encounterTimeLeft(game)}초`;
-      $('encounter-copy').textContent = ( encounter.kind === 'chest' && encounter.state === 'active' ? `저주 ${Math.ceil(meta.duration-encounter.progress)}초 · 일반 적 속도·접촉 피해 +25%` : encounter.kind === 'altar' && encounter.state === 'active' ? `봉인 ${Math.min(10,Math.floor(encounter.progress))}/10초 · ${distance <= meta.radius ? '범위 안에서 버티세요' : '제단으로 돌아가면 계속 진행'}` : encounter.kind === 'altar' ? '10초 버티면 유물' : '저주를 견디면 유물') + deadline;
+      $('encounter-copy').textContent = encounterLine(encounter, meta, distance) + deadline;
     }
     $('open-chest').hidden = !nearbyChest(game);
     $('preview-rewards').hidden = !encounter || !!nearbyChest(game) || (encounter.kind === 'chest' && encounter.state === 'active');
@@ -128,7 +151,7 @@ export function createHud(settings) {
     const signature = weaponBeltKey(loadout);
     if (signature !== beltKey) {
       beltKey = signature;
-      $('weapons').innerHTML = loadout.map(w => w.rank ? `<button type="button" data-inspect-weapon="${w.family}" class="weapon-slot${w.branch ? ' is-specialized' : ''}${w.evolution ? ' is-evolved' : ''}${w.ready ? ' is-ready' : ''}" data-weapon="${w.family}" data-weapon-art="${w.art}" style="--tone:${w.color}" aria-label="${w.label}" title="${w.label} · 장비 살펴보기">${collectionArt(w.art)}${w.stageLabel ? `<small class="weapon-state" aria-hidden="true">${w.stageLabel}</small>` : ''}<span aria-hidden="true">${w.rank}</span></button>` : `<div class="weapon-slot is-empty" aria-label="빈 무기 슬롯"><span aria-hidden="true">+</span></div>`).join('');
+      $('weapons').innerHTML = each(loadout, weaponSlot);
     }
   }
   function showReceipt(game, receipt) {

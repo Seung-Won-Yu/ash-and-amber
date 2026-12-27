@@ -82,7 +82,7 @@ test.describe('touch landing combinations',()=>{
 });
 
 test('a crowd stamps one crisp copy of each painting instead of shrinking it every frame',async({page})=>{
- await page.goto('/survivor/?qa');
+ await page.goto('/?qa');
  const result=await page.evaluate(async()=>{
   const {createShelf}=await import('/src/draw/shelf.js');
   const painting=document.createElement('canvas');painting.width=painting.height=120;
@@ -105,7 +105,7 @@ test('a crowd stamps one crisp copy of each painting instead of shrinking it eve
 });
 
 test('a mark every enemy wears is painted once and lands on whole pixels',async({page})=>{
- await page.goto('/survivor/?qa');
+ await page.goto('/?qa');
  const result=await page.evaluate(async()=>{
   const {createShelf}=await import('/src/draw/shelf.js');
   const screen=document.createElement('canvas');screen.width=screen.height=120;const ctx=screen.getContext('2d',{willReadFrequently:true});
@@ -585,7 +585,7 @@ test.describe('rendered combat priorities',()=>{
 
 test.beforeEach(async ({ page }) => {
   const errors=[];pageErrors.set(page,errors);page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/survivor/?qa');
+  await page.goto('/?qa');
   await expect(page.getByRole('button', { name: '숲에 들어가기' })).toBeVisible();
   await artReady(page);
 });
@@ -1065,7 +1065,7 @@ for (const reduced of [false,true]) test(`boss damage meter follows real HP and 
 });
 
 test('manual boss practice keeps real damage, weapon clocks and the pause controls',async({page})=>{
-  await page.goto('/survivor/?qa&scene=boss-practice');await artReady(page);
+  await page.goto('/?qa&scene=boss-practice');await artReady(page);
   await expect(page.locator('#boss-hud')).toBeVisible();
   await page.waitForFunction(()=>window.__ASH_QA__?.snapshot().hurtFeedback?.source==='charge');
   await page.getByRole('button',{name:'일시정지',exact:true}).click();
@@ -1200,7 +1200,7 @@ test('touch cancellation clears movement and reduced motion keeps controls usabl
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(new URL('/survivor/?qa', test.info().project.use.baseURL).href);
+  await page.goto(new URL('/?qa', test.info().project.use.baseURL).href);
   await artReady(page);
   await page.getByRole('button', { name: '숲에 들어가기' }).tap();
   const session = await context.newCDPSession(page);

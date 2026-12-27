@@ -19,15 +19,15 @@ Replace the lobby's large heading, duplicated explanations and heavily framed eq
 
 The images below were captured in the Codex in-app browser from the local application. The existing local save had three companions and 15/22 collection entries from prior verification; these are not the defaults of a new account. No progress was granted by this UI change.
 
-![Desktop lobby](images/app-shell-desktop.png)
+![Desktop lobby](images/app-shell-desktop.webp)
 
-![Desktop collection](images/app-shell-codex-desktop.png)
+![Desktop collection](images/app-shell-codex-desktop.webp)
 
 | Mobile preparation | Mobile collection index |
 | --- | --- |
-| ![Preparation](images/app-shell-mobile.png) | ![Collection](images/app-shell-codex-mobile.png) |
+| ![Preparation](images/app-shell-mobile.webp) | ![Collection](images/app-shell-codex-mobile.webp) |
 
-![Lobby settings](images/app-shell-settings.png)
+![Lobby settings](images/app-shell-settings.webp)
 
 ## Verification
 

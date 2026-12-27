@@ -1,7 +1,7 @@
 // What matters but is not on screen: a small token at the edge, pointing there.
 import { nearestRecovery } from '../rules/field.js';
 
-export const WAYS = {
+const WAYS = {
   sovereign: { color: '#ff9a7c' },
   champion: { color: '#f3bd68' },
   altar: { color: '#93e2be', far: true },

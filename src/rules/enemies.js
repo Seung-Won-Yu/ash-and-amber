@@ -54,7 +54,7 @@ export function updateSpores(game, dt, hurt) {
 }
 const howMany = (list, test) => { let n = 0; for (const item of list) if (test(item)) n++; return n; };
 export const activeThreats = game => howMany(game.enemies, e => e.hp > 0 && (e.hunt || e.slam));
-export const hunters = game => howMany(game.enemies, e => e.hp > 0 && e.hunt);
+const hunters = game => howMany(game.enemies, e => e.hp > 0 && e.hunt);
 export const slammers = game => howMany(game.enemies, e => e.hp > 0 && !e.elite && e.slam);
 // Hounds circle just outside reach before they commit; mushrooms simply walk.
 // The ring puts the crowd between hunter and prey, which is what a lunge hits.

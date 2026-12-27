@@ -21,6 +21,6 @@ The active lobby uses `forest-outpost-v1.webp`, generated with the built-in Open
 
 ## Font
 
-The active self-hosted `Ash Interface` family is a variable 100–900 subset of Noto Sans KR. Its [source and build notes](../../public/fonts/README.md) and [SIL Open Font License 1.1](../../public/fonts/OFL-NotoSansKR.txt) remain with the redistributed font. The earlier `Ash Journal` subset of Noto Serif KR and its [license](../../public/fonts/OFL-NotoSerifKR.txt) are retained for historical use.
+The active self-hosted `Ash Interface` family is a variable 100–900 subset of Noto Sans KR. Its [source and build notes](../../public/fonts/README.md) and [SIL Open Font License 1.1](../../public/fonts/OFL-NotoSansKR.txt) remain with the redistributed font.
 
 The retired 3D prototype's character and interface atlases are no longer distributed. Their provenance remains in Git history.

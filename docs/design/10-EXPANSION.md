@@ -22,8 +22,8 @@
 - Canvas 제단/상자, 범위와 진행 원, 방향 안내, 연소/둔화 표식, 전문화별 공격 범위·색·음향을 구현했다. 추가 이미지 다운로드는 없다.
 - 코어 57개 통과. 기존 32개와 새 8개를 합한 브라우저 40개 통과. 이후 음향/진화 문구 변경 관련 7개 재검사 통과. 320/390 세로·740 가로 화면에서 선택 카드와 이벤트 안내를 직접 확인했다.
 
-![전문화 선택 화면](./images/expansion-specializations.png)
-![유물 선택 화면](./images/expansion-relics.png)
+![전문화 선택 화면](./images/expansion-specializations.webp)
+![유물 선택 화면](./images/expansion-relics.webp)
 
 ## 정상 규칙의 18판 진단
 
@@ -87,6 +87,6 @@ GPU 가속을 끈 확장 부하(연소·둔화·넓은 궤도 포함)도 1280/39
 
 2026-09-09 10:15 KST에 [공개 게임](https://seung-won-yu.github.io/rune-drift-survivors/survivor/)을 headless Chrome으로 확인했다. HTML의 모듈 경로, JavaScript/CSS/모듈 프리로드와 PNG 5개의 SHA-256이 로컬 Pages 빌드와 일치한다. 실제 시작·키보드 이동, 일시정지 중 시간/카메라 정지와 재개, 전문화 요약, 390×844 조이스틱 배치와 가로 넘침 부재를 확인했다. `?qa`에서도 개발용 QA 전역은 없고 페이지 예외와 HTTP 오류는 0개다. 저장·재도전과 이벤트 전체 흐름은 앞의 실제 시간 3판 및 원격 테스트에서 검증했다. [공개 확인 결과](./records/expansion-public-release-2026-09-09.json).
 
-![공개 버전의 전문화·유물 요약](./images/expansion-public-pause.png)
+![공개 버전의 전문화·유물 요약](./images/expansion-public-pause.webp)
 
 이 전달 기록과 README 링크를 마무리하는 후속 커밋은 문서만 바꾸므로 `[skip ci]`로 기록한다. 공개 실행 코드는 위에서 전체 검사를 통과한 `88a1d38`과 동일하다. 물리 모바일/iOS Safari 성능과 사람의 재미 평가는 후속 검증 대상이다.

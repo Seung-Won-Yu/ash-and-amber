@@ -9,7 +9,7 @@ import { combatPacing } from '../src/rules/pacing.js';
 import { loudness } from '../src/sound/audio.js';
 import { entranceFrame, tremble, ENTRANCE_LIFE } from '../src/draw/sovereign-entrance.js';
 import { goalProgress } from '../src/rules/goals.js';
-import { damageShare } from '../src/screens/camp.js';
+import { damageShare } from '../src/screens/result.js';
 
 const field = () => { const game = createGame(7, 'ash'); startGame(game); return game; };
 

@@ -40,9 +40,9 @@ Pages 하위 경로 build/preview에서 22개 도감·조합·해금 잠금·두
 
 아래는 초기 기록(1/22)으로 실행한 최종 로컬 화면이다. 도감 수집·능력은 부여하지 않았다.
 
-![고정 출발 버튼과 준비/기록 탭을 갖춘 로비](./images/camp-desktop.png)
+![고정 출발 버튼과 준비/기록 탭을 갖춘 로비](./images/camp-desktop.webp)
 
-![가로 화면의 출발 준비](./images/camp-landscape.png)
+![가로 화면의 출발 준비](./images/camp-landscape.webp)
 
 ## 실제 플레이에서 판단할 것
 

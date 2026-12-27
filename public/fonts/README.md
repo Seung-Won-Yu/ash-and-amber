@@ -21,18 +21,12 @@ files cover and a unit test fails when new copy uses anything else.
 python3 scripts/build-font-extra.py /folder/with/NotoSansKR-static-ttf
 ```
 
-The earlier `ash-journal-700.woff2` remains available for historical journal UI.
-It is a weight-700 subset of [Noto Serif KR](https://github.com/google/fonts/tree/main/ofl/notoserifkr),
-source 23,795,420 bytes, blob `cc85b383766708c9291f72baeeab05760774f492`, with its
-[OFL license](./OFL-NotoSerifKR.txt). The active interface does not request it.
-
 Asset authoring requires Python `fonttools[woff]`; normal builds/play do not.
 To recut the main face from the licensed upstream source:
 
 ```sh
-python3 scripts/build-font.py '/path/to/NotoSansKR[wght].ttf' --variable --output public/fonts/ash-interface-variable.woff2
+python3 scripts/build-font.py '/path/to/NotoSansKR[wght].ttf'
 ```
 
 The script reads the game's JavaScript and HTML, preserves deterministic
-timestamps and checks complete source Hangul coverage. Its original no-option
-command still builds the static journal face at weight 700.
+timestamps and checks complete source Hangul coverage.

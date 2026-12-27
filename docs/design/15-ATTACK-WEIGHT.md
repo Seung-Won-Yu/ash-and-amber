@@ -42,11 +42,11 @@
 
 | 준비 | 타격 | 회수 |
 | --- | --- | --- |
-| ![준비](./images/weight-windup.png) | ![타격](./images/weight-strike.png) | ![회수](./images/weight-recovery.png) |
+| ![준비](./images/weight-windup.webp) | ![타격](./images/weight-strike.webp) | ![회수](./images/weight-recovery.webp) |
 
-![진화 불씨 접촉](./images/weight-evolved-ember.png)
+![진화 불씨 접촉](./images/weight-evolved-ember.webp)
 
-![모바일 정예 처치](./images/weight-elite-390.png)
+![모바일 정예 처치](./images/weight-elite-390.webp)
 
 ## 공개 배포
 

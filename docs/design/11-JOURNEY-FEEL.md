@@ -36,9 +36,9 @@
 
 동료 3명 × 빈손/기념품 4설정, 시드 42의 정상 규칙 진단 12판이 모두 종료됐다. 11판은 생존 또는 군주 격파, 왕관을 고른 불씨술사는 248.8초에 쓰러졌다. 같은 자동 입력에서도 수집/이동/체력의 교환이 다른 전투와 성장 결과를 만들며, 이를 사람의 승률이나 특정 기념품의 우열로 해석하지 않는다. [12판 기록](./records/journey-balance-2026-09-09.jsonl).
 
-![반월 검법의 넓은 잔상](./images/feel-sweep.png)
-![별자리 궤도의 별 모양 룬](./images/feel-horizon.png)
-![모바일 기념품 선택](./images/journey-mobile.png)
+![반월 검법의 넓은 잔상](./images/feel-sweep.webp)
+![별자리 궤도의 별 모양 룬](./images/feel-horizon.webp)
+![모바일 기념품 선택](./images/journey-mobile.webp)
 
 실행 커밋 `6ad2bc1feb4bf35b789875c1558bf7570e9ad57b`의 [원격 실행](https://github.com/Seung-Won-Yu/rune-drift-survivors/actions/runs/34330672387)은 코어 62개·새 게임 브라우저 44개·기존 게임 86개, production 검사와 Pages 배포를 모두 통과했다. 원격 최대 부하 p95는 1280/390/740px 순서로 16.7/16.7/16.8ms였고 각 12초의 50ms 초과 프레임은 0개였다. [CI 기록](./records/journey-release-ci-2026-09-09.json).
 

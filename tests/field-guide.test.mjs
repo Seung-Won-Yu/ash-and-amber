@@ -5,7 +5,8 @@ import { preparationPreview, experiencePreview, keepsakeComparison } from '../sr
 import { KEEPSAKES, keepsakeXpMultiplier } from '../src/rules/journey.js';
 import { vowStats } from '../src/rules/progression.js';
 import { createProfile, recordRun } from '../src/rules/profile.js';
-import { campMission, nextGoal, resultTakeaway, resultOverview } from '../src/screens/camp.js';
+import { campMission, nextGoal } from '../src/screens/camp.js';
+import { resultTakeaway, resultOverview } from '../src/screens/result.js';
 import { inheritanceHint } from '../src/screens/codex.js';
 import { evolutionProgress, evolutionGuidance, upgradeRecipeHint, growthContext, fieldLoadout, growthChoice, goalGuidance, goalGuidanceMarkup, specializationPreview } from '../src/screens/field-guide.js';
 import { goalChoiceLabel } from '../src/rules/goals.js';

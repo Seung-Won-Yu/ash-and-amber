@@ -1,6 +1,6 @@
 import { EVOLUTIONS, UPGRADE_META } from '../rules/game.js';
 
-export const EVOLUTION_FEEDBACK_LIFE = 1.35;
+const EVOLUTION_FEEDBACK_LIFE = 1.35;
 export function evolutionFeedback(key, at) {
   if (!Object.hasOwn(EVOLUTIONS, key) || !Number.isFinite(at)) return null;
   return { key, at, life: EVOLUTION_FEEDBACK_LIFE, name: UPGRADE_META[key].name, color: UPGRADE_META[key].color };

@@ -1,5 +1,4 @@
 /* Shared ground: lettering, colours, buttons, panels and motion. */
-@font-face { font-family: 'Ash Journal'; src: url('/fonts/ash-journal-700.woff2') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Ash Interface'; src: url('/fonts/ash-interface-variable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Ash Interface Extra'; src: url('/fonts/ash-interface-extra.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
 * { box-sizing: border-box; }

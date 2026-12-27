@@ -60,17 +60,17 @@ the new dock rather than a removed redundant section heading.
 
 ## Rendered screens
 
-![Fresh-profile outpost lobby](./images/outpost-lobby-desktop.png)
+![Fresh-profile outpost lobby](./images/outpost-lobby-desktop.webp)
 
-![Portrait preparation with internal equipment scrolling](./images/outpost-lobby-mobile.png)
+![Portrait preparation with internal equipment scrolling](./images/outpost-lobby-mobile.webp)
 
-![Collection in the same outpost frame](./images/outpost-codex-mobile.png)
+![Collection in the same outpost frame](./images/outpost-codex-mobile.webp)
 
-![Field growth with the new material and readable current weapons](./images/outpost-growth.png)
+![Field growth with the new material and readable current weapons](./images/outpost-growth.webp)
 
-![Earned rewards and the next departure](./images/outpost-result.png)
+![Earned rewards and the next departure](./images/outpost-result.webp)
 
-![Combat HUD and the sovereign warning](./images/outpost-boss.png)
+![Combat HUD and the sovereign warning](./images/outpost-boss.webp)
 
 The lobby and collection captures show a fresh profile. Growth, reward results
 and the boss warning use controlled development scenarios; they are not evidence

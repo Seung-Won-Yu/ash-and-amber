@@ -8,7 +8,7 @@ const ART = {
 };
 // The lamp glass relative to the foot of its post.
 const LAMP = { x: -18, y: -57 };
-export const CELL = 330;
+const CELL = 330;
 export const noise = (x, y) => {
   const t = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return t - Math.floor(t);

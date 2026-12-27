@@ -26,6 +26,6 @@ The final next-challenge copy correction exposed three stale browser assertions 
 
 An ordinary caster run reached the altar and earned its three offered relics at about 1:09 / 90 kills / level 3. It continued through the first champion, low-health growth, fruit recovery and evolution, ending in defeat at 2:08 / 233 kills / level 9. Its new discovery was opened in the codex and the same result was restored through the visible return control. No scenario or time skip was used for the screenshots below. The local profile already had unlocked companions and the first-light bookmark. These observations do not establish game balance, audio quality or physical-phone performance.
 
-![Relics earned through ordinary play](./images/journey-relic-normal-play.png)
+![Relics earned through ordinary play](./images/journey-relic-normal-play.webp)
 
-![Direct pause settings during the same run](./images/journey-pause-settings.png)
+![Direct pause settings during the same run](./images/journey-pause-settings.webp)

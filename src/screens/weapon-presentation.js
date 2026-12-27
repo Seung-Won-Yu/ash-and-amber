@@ -3,7 +3,7 @@ import { SPECIALIZATIONS, specializationFor } from '../rules/expansion.js';
 import { emberHops } from '../rules/ember-chain.js';
 import { landingComboHint } from '../rules/landing-combo.js';
 
-export const WEAPON_FAMILIES = ['sword', 'ember', 'orbit'];
+const WEAPON_FAMILIES = ['sword', 'ember', 'orbit'];
 
 // The same chosen weapon identity follows the player from a growth card to the HUD.
 // Reading it never grants an upgrade, a discovery, or a combat effect.

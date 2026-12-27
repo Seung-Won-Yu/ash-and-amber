@@ -3,7 +3,7 @@ import { bladeMotion } from './blade-chain.js';
 // Presentation only: never move collision bodies or delay simulation clocks.
 export const IMPACT_LIFE = .18;
 export const ELITE_FINISH_LIFE = .48;
-export const HURT_FEEDBACK_LIFE = .95;
+const HURT_FEEDBACK_LIFE = .95;
 const BOSS_LOSS_LIFE = .75;
 
 export function combatKick(game, reduced = false) {

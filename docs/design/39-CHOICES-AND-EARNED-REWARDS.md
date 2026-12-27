@@ -11,7 +11,7 @@ The game was played manually with keyboard movement, normal growth choices and o
 
 This is evidence of a completed ordinary run, not a fresh-save balance study, audio-quality assessment or physical-phone performance test.
 
-![Ordinary boss victory before this UI refinement](./images/choices-normal-victory.png)
+![Ordinary boss victory before this UI refinement](./images/choices-normal-victory.webp)
 
 ## Friction found and fixed
 
@@ -25,11 +25,11 @@ This is evidence of a completed ordinary run, not a fresh-save balance study, au
 
 Danger notices precede the receipt. On a short phone with both a boss and active contract, their warnings take priority and the transient receipt is omitted. All reward reveals respect reduced motion. Combat values, attack/movement clocks, loot rules and save format are unchanged.
 
-![Revised choices reached through another ordinary departure](./images/choices-normal-desktop.png)
+![Revised choices reached through another ordinary departure](./images/choices-normal-desktop.webp)
 
-![The same ordinary choice on a 390×844 viewport](./images/choices-normal-mobile.png)
+![The same ordinary choice on a 390×844 viewport](./images/choices-normal-mobile.webp)
 
-![The actual selected upgrade returns to the field with its effect](./images/choices-normal-receipt.png)
+![The actual selected upgrade returns to the field with its effect](./images/choices-normal-receipt.webp)
 
 ## Verification
 
@@ -41,4 +41,4 @@ Local verification passed: 174 unit tests, 180 distinct browser scenarios across
 
 The result screenshot below uses the development-only `record-experiment` fixture to exercise several simultaneous reward categories. It is not presented as the manually played victory above.
 
-![Named rewards and explicit next preparation in the result fixture](./images/choices-result-fixture.png)
+![Named rewards and explicit next preparation in the result fixture](./images/choices-result-fixture.webp)

@@ -35,7 +35,7 @@
 - 진화 조건/카드 보장, 관통 중복 방지, 정예 타격 전후 피해, 회피, 공격 중지, 재시작 초기화를 검증했다.
 - 데스크톱 1280×720, 모바일 390×844에서 0.25초 반응 후 이동으로 회피 성공, 제자리에 있을 때 24 피해를 확인했다. 모바일은 브라우저 에뮬레이션이다.
 - 기존 작은 화면/터치 취소/연속 강화 검사도 통과. `npm run build` 통과.
-- 캡처 이미지는 `images/evolved-combat.png`, `images/elite-warning-mobile.png`에 보관한다.
+- 캡처 이미지는 `images/evolved-combat.webp`, `images/elite-warning-mobile.webp`에 보관한다.
 
 고정 시드 봇의 전체 5분 진단:
 
@@ -47,6 +47,6 @@
 
 진단 봇은 조건을 충족하면 진화를 우선 선택한다. 이는 일반 성장 경로에서 진화가 도달 가능하다는 확인이며 인간의 재미/난이도 평가는 아니다. 세 시드 모두 체력 180으로 끝나므로 후반 생존 여유가 큰 상태다. 다음 밸런스 판단에는 실플레이에서의 정예 회피율과 빌드 선택 차이가 필요하다.
 
-![관통 검기와 성장 후 전투](./images/evolved-combat.png)
+![관통 검기와 성장 후 전투](./images/evolved-combat.webp)
 
-![모바일 정예 공격 예고](./images/elite-warning-mobile.png)
+![모바일 정예 공격 예고](./images/elite-warning-mobile.webp)

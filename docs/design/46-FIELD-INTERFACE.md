@@ -78,11 +78,11 @@ one control, keyboard focus and the same recorded run.
 The lobby's locked-style hint also now reads the shared weapon-rank/level
 constants instead of the obsolete rank-3 literal.
 
-![Desktop growth choice](images/field-choice-desktop.png)
+![Desktop growth choice](images/field-choice-desktop.webp)
 
-![Mobile growth choice](images/field-choice-mobile.png)
+![Mobile growth choice](images/field-choice-mobile.webp)
 
-![Result and next build](images/field-result-desktop.png)
+![Result and next build](images/field-result-desktop.webp)
 The earlier ordinary-rule combat verification remains documented in
 [45-COMBAT-SPECTACLE.md](45-COMBAT-SPECTACLE.md).
 

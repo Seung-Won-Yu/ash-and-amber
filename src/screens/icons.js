@@ -1,4 +1,4 @@
-// Line icons shared by the HUD and the panels.
+// Line icons shared by the HUD, the panels and the lobby menu.
 const paths = {
   sword: 'M5 19 17 7M13 4l7-1-1 7-5 5-5-5zM4 14l6 6M3 21l3-3',
   ember: 'M13 2c1 5-3 6-2 10 2-1 3-3 4-4 4 5 6 13-3 14-10-1-10-8-5-13-1 4 1 5 2 5-1-5 3-6 4-12z',
@@ -11,6 +11,11 @@ const paths = {
   pause: 'M8 5v14M16 5v14',
   sound: 'M4 9h4l5-5v16l-5-5H4zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14',
   mute: 'M4 9h4l5-5v16l-5-5H4zM17 9l5 6M22 9l-5 6',
+  prepare: 'm12 3 7 18-7-4-7 4zM12 3v14',
+  book: 'M12 5v16M12 5C9 2 4 3 2 4v15c4-2 7-1 10 2 3-3 6-4 10-2V4c-2-1-7-2-10 1z',
+  journal: 'm12 3 3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z',
+  settings: 'M5 4v16M12 4v16M19 4v16M2 8h6M9 16h6M16 10h6',
+  fullscreen: 'M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5',
   star: 'm12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'
 };
 // Growth keys that are drawn with another key's sign.

@@ -34,7 +34,7 @@
     <section><h3>이 화면에서 고를 것</h3><p>어느 캐릭터가 더 기억에 남는지, 작은 크기에서 검과 몸이 잘 보이는지, 공격 준비와 타격 자세가 구분되는지 비교합니다. 프레임 슬라이더를 움직이면 멈춰서 볼 수 있습니다.</p></section>
     <section><h3>아직 제작용 완성 자산은 아닙니다</h3><p>AI로 생성한 포즈를 재생하는 미술 시안입니다. 최종 버전에는 발 접지·프레임 정렬·중간 동작 보완이 필요합니다. 관절 애니메이션, 이동 입력, 충돌·대미지·게임 성능을 검증한 화면은 아닙니다.</p></section>
   </div>
-  <p class="footer">초안 캐릭터명: 잿빛 검사 · 스타일 비교용 동일 디자인 · 기본 재생시간 이동 560ms / 공격 600ms (제안값)<br><a class="sheet-link" href="swordsman-comparison.png">원본 포즈 시트</a> · <a href="PROMPT.md">생성 프롬프트와 제작 기록</a></p>
+  <p class="footer">초안 캐릭터명: 잿빛 검사 · 스타일 비교용 동일 디자인 · 기본 재생시간 이동 560ms / 공격 600ms (제안값)<br><a class="sheet-link" href="swordsman-comparison.webp">원본 포즈 시트</a> · <a href="PROMPT.md">생성 프롬프트와 제작 기록</a></p>
 </main>
 <script>
   const atlas = new Image();
@@ -85,7 +85,7 @@
   new ResizeObserver(draw).observe(document.querySelector('.comparison'));
   atlas.onload=()=>{ready=true;draw();};
   atlas.onerror=()=>{document.querySelector('#error').hidden=false;playing=false;playbackLabel();};
-  atlas.src='swordsman-comparison.png';playbackLabel();frameLabel();requestAnimationFrame(tick);
+  atlas.src='swordsman-comparison.webp';playbackLabel();frameLabel();requestAnimationFrame(tick);
 </script>
 </body>
 </html>

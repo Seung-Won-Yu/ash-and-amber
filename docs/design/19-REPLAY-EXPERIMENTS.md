@@ -33,7 +33,7 @@
 
 그림 검수는 결과의 다음 실험, 320px 목표 준비, 320px 실제 성장 후보에서 수행했다. 물리 휴대폰 사용감과 사람의 재도전 의사는 자동 검사로 대신하지 않는다.
 
-[결과의 다음 실험](./images/next-experiment-1280.png) · [320px 출발 목표](./images/experiment-plan-320.png) · [320px 실제 선택](./images/experiment-offer-320.png).
+[결과의 다음 실험](./images/next-experiment-1280.webp) · [320px 출발 목표](./images/experiment-plan-320.webp) · [320px 실제 선택](./images/experiment-offer-320.webp).
 
 기존 보상 개선의 18경로 진단과 전투 결과 JSON이 그대로 일치한다. [최신 로컬 QA](./records/experiments-local-qa-2026-10-06.json), [전체 제작 기준 대조](./20-CHAPTER-FINAL-AUDIT.md).
 
@@ -47,4 +47,4 @@
 
 공개 HTML이 검수한 빌드의 JS/CSS를 참조하며 세 파일의 SHA-256이 일치한다. 공개판 PNG 5개·시작·정지·QA 전역 제거 검사에 HTTP/페이지 오류가 없었다. [공개 파일과 실행 기록](./records/public-chapter-2026-10-06.json).
 
-인앱 공개 페이지에서도 DEV 장면 없이 황동 검 3단계와 레벨 4에 도달해 반월 검법을 골랐다. 1분 5초·84처치의 쓰러짐 결과에서 첫 발견과 다음 일점 검법 실험을 확인했다. 준비→새로고침 후 목표·기록 1회·불씨술사 해금이 유지됐고, 새 판은 레벨 1·0처치·검 1/3단계·전문화 미획득·유물 0/2로 시작했다. 이는 일반 UI 동작 검수이며 사람의 재미 평가로 사용하지 않는다. [공개 결과 화면](./images/public-chapter-result-1280.jpg) · [복원한 목표와 출발 화면](./images/public-chapter-plan-1280.jpg).
+인앱 공개 페이지에서도 DEV 장면 없이 황동 검 3단계와 레벨 4에 도달해 반월 검법을 골랐다. 1분 5초·84처치의 쓰러짐 결과에서 첫 발견과 다음 일점 검법 실험을 확인했다. 준비→새로고침 후 목표·기록 1회·불씨술사 해금이 유지됐고, 새 판은 레벨 1·0처치·검 1/3단계·전문화 미획득·유물 0/2로 시작했다. 이는 일반 UI 동작 검수이며 사람의 재미 평가로 사용하지 않는다. [공개 결과 화면](./images/public-chapter-result-1280.webp) · [복원한 목표와 출발 화면](./images/public-chapter-plan-1280.webp).

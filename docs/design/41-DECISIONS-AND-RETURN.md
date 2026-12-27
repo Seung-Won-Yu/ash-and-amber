@@ -14,15 +14,15 @@ Continue the established forest, paper and brass direction through growth, relic
 
 These screenshots were captured in the Codex in-app browser from development fixtures. They demonstrate the actual interface, not an ordinary boss victory or naturally earned progress in this pass.
 
-![Growth decision](images/finish-choice-desktop.png)
+![Growth decision](images/finish-choice-desktop.webp)
 
-![Previous choice receipt](images/finish-chained-choice.png)
+![Previous choice receipt](images/finish-chained-choice.webp)
 
-![Result journal](images/finish-result-desktop.png)
+![Result journal](images/finish-result-desktop.webp)
 
-![Phone result](images/finish-result-mobile.png)
+![Phone result](images/finish-result-mobile.webp)
 
-![Short landscape growth decision after reroll](images/finish-choice-landscape.png)
+![Short landscape growth decision after reroll](images/finish-choice-landscape.webp)
 
 ## Verification
 
