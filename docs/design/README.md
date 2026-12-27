@@ -15,6 +15,7 @@
 | `npm run qa:survivor` | `npm test` |
 
 - [66. 마무리 점검](./66-FINISHING-PASS.md)
+- [69. 글자는 열두 단계, 줄은 한 선](./69-ONE-LADDER.md)
 - [68. 이길수록 깊어지는 밤](./68-DEEPER-NIGHTS.md)
 - [67. 마지막 정리](./67-LAST-TIDY.md)
 - [65. 유인하고 빈틈을 파고들기](./65-LURE-AND-OPENINGS.md)

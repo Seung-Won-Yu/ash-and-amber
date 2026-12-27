@@ -1,15 +1,15 @@
 <div align="center">
 
-![밤의 전초 기지에 선 잿빛 검사](./docs/design/images/night-lobby.webp)
+[![밤의 전초 기지에 선 잿빛 검사](./docs/design/images/night-lobby.webp)](https://seung-won-yu.github.io/ash-and-amber/)
 
 # 잿빛의 숲 · Ash & Amber
 
 밤이 내린 숲에서 5분을 버티는 브라우저 서바이버 게임이에요.<br>
 공격은 저절로 나가고, 나는 움직이면서 언제 큰 기술을 쓸지 정해요.
 
-### [바로 플레이하기](https://seung-won-yu.github.io/ash-and-amber/)
+<a href="https://seung-won-yu.github.io/ash-and-amber/"><img src="./docs/design/images/play.webp" alt="숲에 들어가기, 바로 플레이" width="248"></a>
 
-설치 없이 PC와 휴대폰 브라우저에서 열려요.
+설치 없이 PC와 휴대폰 브라우저에서 바로 열려요.
 
 </div>
 
@@ -28,13 +28,15 @@
 
 져도 새로 찾은 전투법과 동료는 남아요. 기록은 지금 쓰는 브라우저에만 저장돼요.
 
-<img src="./docs/design/images/night-combat.webp" alt="몰려드는 숲의 무리와 싸우는 전투 화면" width="49%"> <img src="./docs/design/images/night-sovereign.webp" alt="4분, 숲이 붉게 어두워지고 재의 군주가 나타나는 장면" width="49%">
+![왼쪽은 몰려드는 무리와 싸우는 장면, 오른쪽은 4분에 재의 군주가 나타나는 장면](./docs/design/images/night-combat.webp)
 
 ## 밤마다 숲이 달라져요
 
 두 번째 판부터 사냥개가 무리로 달려드는 밤, 포자가 땅에 오래 남는 밤, 거인이 줄지어 걷는 밤이 돌아가며 찾아와요. 재의 군주도 그 밤의 공격을 빌려 써요.
 
 ![같은 숲의 네 가지 밤. 달밤, 사냥개의 밤, 포자의 밤, 거인의 밤](./docs/design/images/four-nights.webp)
+
+<div align="center"><sub>위 달밤, 사냥개의 밤 · 아래 포자의 밤, 거인의 밤</sub></div>
 
 군주를 쓰러뜨리면 더 깊은 밤이 열려요. 적이 한꺼번에 공격하고, 피한 뒤에도 한 번 더 달려들고, 마지막 밤에는 군주가 처음부터 화나 있어요. 공격이 늘어나는 만큼 유인할 거리도 늘어나요.
 

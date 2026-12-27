@@ -461,10 +461,10 @@
   .hud-shell #boss-health { height: 8px; }
   .hud-shell .boss-hud p { margin-top: 4px; font-size: 12px; }
   /* Weapons leave the thumbs' corner and stand down the left edge. */
-  .hud-side { grid-template-columns: 40px minmax(0, 280px); justify-content: space-between; align-items: start; gap: 12px; }
+  .hud-side { grid-template-columns: 44px minmax(0, 280px); justify-content: space-between; align-items: start; gap: 12px; }
   .hud-side .weapon-belt { position: static; flex-direction: column; gap: 6px; }
-  .weapon-belt .weapon-slot { width: 40px; height: 40px; border-radius: 10px; }
-  .weapon-belt .weapon-slot .collection-illustration { width: 30px; height: 30px; }
+  .weapon-belt .weapon-slot { width: 44px; height: 44px; border-radius: 10px; }
+  .weapon-belt .weapon-slot .collection-illustration { width: 32px; height: 32px; }
   .hud-side .combat-messages { width: 100%; gap: 6px; }
   .hud-side :is(.encounter-hud, .notice, .reward-notice) { padding: 9px 11px; }
   .hud-side .notice { font-size: 12px; }
