@@ -64,7 +64,7 @@ export const RELICS = {
     icon: 'sword',
     color: '#efb4a2',
     description: '검으로 정예와 군주를 더 강하게 공격해요. 일반 적에게 주는 검 피해는 감소해요.',
-    change: '검: 정예·군주 ×1.4 / 일반 적 ×0.9'
+    change: '검: 정예·군주 ×1.4 · 일반 적 ×0.9'
   },
   bell: {
     name: '서리 종',

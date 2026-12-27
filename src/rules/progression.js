@@ -2,7 +2,7 @@ import { getCharacter, isUnlocked } from './characters.js';
 import { SPECIALIZATIONS, RELICS } from './expansion.js';
 
 export const VOWS = {
-  none: {name: '평온한 숲', hp: 1, damage: 1, xpBonus: 0, change: '기본 5분'},
+  none: {name: '평온한 숲', hp: 1, damage: 1, xpBonus: 0, change: '평소와 같은 밤'},
   mist: {name: '짙은 안개', hp: 1.15, damage: 1.15, xpBonus: .15, change: '적 체력 +15% · 받는 피해 +15% · 경험치 +15%'}
 };
 export const vowStats = id => Object.hasOwn(VOWS, id) ? VOWS[id] : VOWS.none;

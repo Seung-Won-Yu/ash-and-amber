@@ -14,6 +14,7 @@
 | `npm run qa:survivor` | `npm test` |
 
 - [66. 마무리 점검](./66-FINISHING-PASS.md)
+- [67. 마지막 정리](./67-LAST-TIDY.md)
 - [65. 유인하고 빈틈을 파고들기](./65-LURE-AND-OPENINGS.md)
 - [64. 판마다 다른 밤](./64-CHANGING-NIGHTS.md)
 - [63. 이름·코드·화면·소리·조작을 한 번에 정리하기](./63-WHOLE-GAME-PASS.md)

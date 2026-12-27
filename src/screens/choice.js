@@ -8,7 +8,7 @@ import { landingComboHint } from '../rules/landing-combo.js';
 import { collectionArt } from './collection-art.js';
 import { growthContext, upgradeRecipeHint, growthChoice, goalGuidanceMarkup, specializationPreview } from './field-guide.js';
 import { icon } from './icons.js';
-import { markup, each, when } from './markup.js';
+import { markup, each, when, clauses } from './markup.js';
 import { weaponPresentation } from './weapon-presentation.js';
 
 const WEAPONS = ['sword', 'ember', 'orbit'];
@@ -21,10 +21,6 @@ const FAMILIES = {
   blade: ['sword', 'dawn', 'sweep', 'duelist', 'might']
 };
 const familyOf = key => Object.keys(FAMILIES).find(family => FAMILIES[family].includes(key)) ?? 'support';
-
-// A number never breaks away from the words it belongs to, and the dot between
-// two of them slips out of sight when they land on separate lines.
-const clauses = text => `<span class="clauses">${each(text.split(' · '), (part, i) => `<span class="clause">${i ? '<i> · </i>' : ''}${part}</span>`)}</span>`;
 
 // Which fighting styles this growth choice offers now, or will offer next.
 export function branchesOnOffer(game) {
@@ -136,14 +132,18 @@ function previewRelic(game, key) {
   const relic = RELICS[key], context = relicContext(game, key);
   return markup`
     <article data-preview-relic="${key}" style="--tone:${relic.color}">
-      <strong>${relic.name}</strong>
-      <p>${relicEffect(game, key, true)}</p>
-      <span class="relic-context is-${context.kind}"><b>${context.label}</b><span>${context.detail}</span></span>
+      ${collectionArt(key)}
+      <div>
+        <strong>${relic.name}</strong>
+        <p>${clauses(relicEffect(game, key, true))}</p>
+        <span class="relic-context is-${context.kind}"><b>${context.label}</b><span>${context.detail}</span></span>
+      </div>
     </article>`;
 }
-const rewardPreview = (game, event) => markup`
+const rewardPreview = (game, event, title) => markup`
+  <h2 class="reward-heading">${title}</h2>
   <div class="reward-preview-list">${each(event?.rewards ?? [], key => previewRelic(game, key))}</div>
-  <p class="record-line">완료하면 이 후보 중 하나를 선택해요. 살펴보기로 보상이 바뀌지는 않아요.</p>`;
+  <p class="encounter-deadline">${encounterDeadline(game, event)}</p>`;
 
 export function rewardScreen(game) {
   const event = game.encounters.find(event => event.kind === game.previewEncounter);
@@ -153,8 +153,7 @@ export function rewardScreen(game) {
     <p class="panel-lead">${event.kind === 'altar'
       ? '원 안에서 총 10초 버티면 보상을 얻어요. 범위 밖에서는 진행이 멈춰요.'
       : '상자에 접근해 저주를 수락하면 18초간 일반 적의 이동 속도와 접촉 피해가 25% 증가해요.'}</p>
-    <p class="encounter-deadline">${encounterDeadline(game, event)}</p>
-    ${rewardPreview(game, event)}
+    ${rewardPreview(game, event, '완료하면 하나를 골라요')}
     <div class="panel-actions"><button id="close-preview" class="primary">전장으로 돌아가기</button></div>
     <p class="controls-note">살펴보는 동안 전투와 사건의 시간이 멈춰요.</p>`;
 }
@@ -165,12 +164,7 @@ export function curseScreen(game) {
     <p class="eyebrow">저주 상자의 계약</p>
     <h1 id="panel-title">저주를 받아들일까요?</h1>
     <p class="panel-lead">18초 동안 일반 적의 이동 속도와 접촉 피해가 25% 증가해요.</p>
-    <div class="curse-contract">
-      <strong>살아남으면 아래 유물 중 하나 선택</strong>
-      <p>지금은 시간이 멈춰 있어요. 도전을 수락한 뒤부터 저주가 시작돼요.</p>
-    </div>
-    <p class="encounter-deadline">${encounterDeadline(game, chest)}</p>
-    ${rewardPreview(game, chest)}
+    ${rewardPreview(game, chest, '살아남으면 하나를 골라요')}
     <div class="panel-actions">
       <button id="accept-curse" class="primary">저주 받아들이기</button>
       <button id="close-chest" class="secondary">나중에 결정하기</button>

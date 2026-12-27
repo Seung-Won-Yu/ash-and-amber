@@ -344,9 +344,9 @@ body:is([data-phase='upgrade'],[data-phase='relic']) .hud-shell { opacity: .22; 
   font: 750 15px/1.55 var(--ui-font);
 }
 .upgrade-change [data-combo-hint] { display: block; }
-.panel .upgrade-change .clauses { --dot: 1em; display: block; margin-inline-start: calc(var(--dot) * -1); clip-path: inset(-4px -4px -4px var(--dot)); }
-.panel .upgrade-change .clause { position: relative; display: inline-block; max-width: 100%; padding-inline-start: var(--dot); }
-.panel .upgrade-change .clause i { position: absolute; inset-inline-start: 0; width: var(--dot); text-align: center; font-style: normal; }
+:is(.panel .upgrade-change, .panel .reward-preview-list, .hud-side .notice, .hud-side .encounter-hud) .clauses { --dot: 1em; display: block; margin-inline-start: calc(var(--dot) * -1); clip-path: inset(-4px -4px -4px var(--dot)); }
+:is(.panel .upgrade-change, .panel .reward-preview-list, .hud-side .notice, .hud-side .encounter-hud) .clause { position: relative; display: inline-block; max-width: 100%; padding-inline-start: var(--dot); }
+:is(.panel .upgrade-change, .panel .reward-preview-list, .hud-side .notice, .hud-side .encounter-hud) .clause i { position: absolute; inset-inline-start: 0; width: var(--dot); text-align: center; font-style: normal; }
 .panel .recipe-link > span { display: block; }
 .panel .upgrade-change .pattern-stats { margin-top: 2px; font-size: 13px; }
 .panel .choice-list .upgrade-card > .recipe-link {

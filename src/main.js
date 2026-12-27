@@ -38,6 +38,7 @@ import { noticesFor } from './screens/notices.js';
 import { createHaptics } from './input/haptics.js';
 import { icon } from './screens/icons.js';
 import { growthScreen, relicScreen, rewardScreen, curseScreen, branchesOnOffer } from './screens/choice.js';
+import { markup } from './screens/markup.js';
 import { pauseScreen } from './screens/pause.js';
 import { resultScreen } from './screens/result.js';
 import { stageScene, describeRun } from './qa/scenes.js';
@@ -843,7 +844,11 @@ function openBattlefield() {
 function lostTheWay(error) {
   departing = false;
   document.body.dataset.art = 'failed';
-  panel(`<p class="eyebrow">잠시 길이 끊겼어요</p><h1 id="panel-title">숲을 불러오지 못했어요</h1><p class="panel-lead">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p><div class="panel-actions"><button id="retry" class="primary">다시 불러오기</button></div>`, true);
+  panel(markup`
+    <p class="eyebrow">잠시 길이 끊겼어요</p>
+    <h1 id="panel-title">숲을 불러오지 못했어요</h1>
+    <p class="panel-lead">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+    <div class="panel-actions"><button id="retry" class="primary">다시 불러오기</button></div>`, true);
   $('retry').onclick = () => location.reload();
   console.error(error);
 }

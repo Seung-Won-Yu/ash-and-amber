@@ -21,6 +21,8 @@ const RHYTHM = {
   grove: '룬 적중과 처치로 충전한 뒤, E로 위험한 순간을 버티세요.'
 };
 const CHOSEN = '<b class="selection-mark" aria-hidden="true">✓</b>';
+// A number stays on the same line as the words it belongs to.
+const unbroken = text => text.split(' · ').map(part => part.replaceAll(' ', '\u00a0')).join(' · ');
 const line = text => `<p class="record-line">${text}</p>`;
 
 export function portrait(id) {
@@ -111,7 +113,7 @@ function preparationTabs(game, profile, active) {
 
 function inheritanceCard(game, profile, key) {
   const style = SPECIALIZATIONS[key], unlocked = !!validInheritance(profile, game.characterId, key), chosen = game.inheritance === key;
-  const change = unlocked ? style.change : `${UPGRADE_META[style.weapon].name} ${SPECIALIZATION_RANK}단계 · 레벨 ${SPECIALIZATION_LEVEL}부터 성장 선택에서 발견`;
+  const change = unlocked ? unbroken(style.change) : `${UPGRADE_META[style.weapon].name} ${SPECIALIZATION_RANK}단계 · 레벨 ${SPECIALIZATION_LEVEL}부터 성장 선택에서 발견`;
   return markup`
     <button class="inheritance-card" data-inheritance="${key}" aria-pressed="${chosen}" ${unlocked ? '' : 'disabled'}>
       ${collectionArt(key, !unlocked)}
@@ -159,7 +161,7 @@ function keepsakeCard(game, profile, id) {
       <span class="keepsake-art">${collectionArt(id, !unlocked)}</span>
       <span class="keepsake-copy">
         <strong>${item.name}</strong>
-        <span>${item.xpSeconds ? experiencePreview(game, id) : item.change}</span>
+        <span>${item.xpSeconds ? experiencePreview(game, id) : unbroken(item.change)}</span>
         ${when(comparison.length, () => markup`
           <span class="keepsake-comparison">
             ${each(comparison, row => `<span class="is-${row.after > row.before ? 'gain' : 'cost'}">${row.label} <b>${row.before} → ${row.after}</b></span>`)}
@@ -182,6 +184,7 @@ function vowCard(game, profile, id) {
       <span>${vow.change}</span>
       <small class="vow-growth">${experiencePreview(game, game.keepsake, id)}${game.keepsake === 'bookmark' ? ' · 책갈피 포함' : ''}</small>
       ${open ? '' : '<small>군주를 한 번 쓰러뜨리면 열려요</small>'}
+      ${game.vow === id ? CHOSEN : ''}
     </button>`;
 }
 const vowSelection = (game, profile) => markup`

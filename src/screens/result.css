@@ -216,15 +216,14 @@
   background: #0b1723d9;
   text-shadow: none;
 }
-.is-result .next-experiment > small { grid-column: 1; color: var(--ui-cold); font: 700 12px/1.5 var(--ui-font); }
+.is-result .next-experiment > small { grid-column: 1 / -1; color: var(--ui-cold); font: 700 12px/1.5 var(--ui-font); }
 .is-result .next-experiment > strong { grid-column: 1; color: var(--ui-ink); font: 850 18px/1.4 var(--ui-font); }
 .is-result .next-experiment > p { grid-column: 1; margin: 0; color: var(--ui-muted); font: 500 12px/1.55 var(--ui-font); }
 .is-result .next-experiment > .experiment-change { color: var(--ui-ink); font-weight: 650; }
 .is-result .next-experiment > .secondary {
   grid-column: 2;
-  grid-row: 1 / 5;
+  grid-row: 2 / 5;
   width: auto;
-  max-width: 128px;
   min-height: 48px;
   margin: 0;
   padding: 8px 14px;
@@ -383,6 +382,7 @@
   .is-result .result-ledger .result-reward-art .companion-art { width: 48px; }
   .is-result .result-ledger .result-next-step h3 { font-size: 19px; }
   .is-result .next-experiment { background: #1b2d3c; }
+  .is-result .next-experiment > .secondary { grid-area: auto / 1 / auto / -1; margin-top: 12px; }
   .is-result > .panel-actions { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; width: 100%; }
   .is-result > .panel-actions :is(.primary, .secondary) { min-height: 58px; }
   .is-result > .panel-actions .primary { font-size: 18px; }

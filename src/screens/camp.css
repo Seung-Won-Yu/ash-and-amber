@@ -18,7 +18,7 @@
 .mastery-seals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mastery-seals article { display: flex; flex-direction: column; gap: 8px; padding: 12px; color: var(--ui-muted); font-size: 12px; }
 .mastery-seals .complete { color: #efd69f; }
-.vow-options button { text-align: left; display: flex; flex-direction: column; }
+.vow-options button { position: relative; text-align: left; display: flex; flex-direction: column; }
 .vow-victory { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: #e9bd781f; color: #ffe0a5; font: 650 14px/1.6 var(--ui-font); }
 @media (max-width: 680px) {
   :is(.mastery-board, .journey-board, .camp-records) summary span { display: block; margin: 4px 0 0 16px; }
@@ -55,7 +55,6 @@
 .camp-objective .experiment-plan > p { font-size: 11px; line-height: 1.65; margin: 7px 0; }
 .camp-objective .experiment-plan .secondary { min-height: 44px; padding: 7px 12px; font-size: 11px; }
 .keepsake-art { display: grid; place-items: center; }
-.camp-controls .vow-options { margin-top: 9px; }
 .camp-journal .mastery-board { margin-top: 16px; }
 @media (max-width: 900px) {
   .camp-content { gap: 18px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
@@ -596,7 +595,7 @@
   .is-camp .companion-copy strong { font-size: 12px; }
   .is-camp .companion-card:disabled .companion-copy > span { display: block; font-size: 11px; line-height: 1.3; text-wrap: balance; }
   .is-camp .preparation-links { gap: 0; padding-inline: 6px; }
-  .is-camp .preparation-links button { flex-direction: column; flex: 1; gap: 0; min-height: 50px; align-items: flex-start; }
+  .is-camp .preparation-links button { flex-direction: column; flex: 1 1 auto; gap: 0; min-height: 50px; align-items: flex-start; }
   .is-camp .preparation-links small { font-size: 11px; }
   .is-camp .preparation-links strong { font-size: 13px; }
   .is-camp .preparation-editor { padding: 10px 14px; }
@@ -633,7 +632,7 @@
   .is-camp .companion-roster .companion-card { min-height: 48px; justify-content: center; gap: 8px; }
   .is-camp .companion-copy strong { font-size: 12px; }
   .is-camp .preparation-links { gap: 0; padding-inline: 4px; }
-  .is-camp .preparation-links button { flex-direction: column; flex: 1; gap: 0; min-height: 44px; align-items: flex-start; }
+  .is-camp .preparation-links button { flex-direction: column; flex: 1 1 auto; gap: 0; min-height: 44px; align-items: flex-start; }
   .is-camp .preparation-links small { font-size: 11px; }
   .is-camp .preparation-links strong { font-size: 12px; }
   .is-camp .preparation-editor { padding: 8px 12px; }
@@ -656,4 +655,10 @@
   .is-camp .camp-journal { padding: 16px; }
   .is-camp .camp-journal h2 { font-size: 18px; }
   .camp-journal :is(.mastery-board, .journey-board, .camp-records) summary span { display: block; margin: 4px 0 0 16px; }
+}
+@media (max-width: 359px) {
+  .is-camp .companion-roster .companion-card { gap: 4px; padding-inline: 6px; }
+  .is-camp .companion-roster .companion-art { width: 20px; }
+  .is-camp .preparation-links button { padding-inline: 6px; }
+  .is-camp .preparation-links strong { font-size: 12px; }
 }

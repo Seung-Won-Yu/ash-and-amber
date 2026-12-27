@@ -38,7 +38,7 @@ export function preferenceControls(preferences, sound) {
       </div>
       <p class="preference-note" data-preference-status role="status">
         <span class="keyboard-copy">WASD / 방향키 이동 · Esc / P 계속하기 · 1–3 성장 선택</span>
-        <span class="touch-copy">왼쪽 조이스틱 이동 · 무기 아이콘으로 장비 확인</span>
+        <span class="touch-copy">화면을 끌어 이동 · 무기 아이콘으로 장비 확인</span>
       </p>
     </div>`;
 }

@@ -106,7 +106,7 @@
 @media (max-height: 570px) and (orientation: landscape) {
   .has-boss .clock-pocket > small { display: none; }
   /* Beside the sovereign, a contract keeps only its name and time. */
-  .has-boss .hud-side .encounter-hud span { display: none; }
+  .has-boss .hud-side .encounter-hud > div > span { display: none; }
   .has-boss .combat-messages:has(.encounter-hud:not([hidden])) .notice { display: none; }
 }
 @media (min-width: 900px) and (min-height: 571px) {
@@ -288,10 +288,11 @@
   color: var(--ui-ink);
   box-shadow: 0 6px 20px #050b1259;
 }
+.hud-side :is(.notice, .encounter-hud > div > span) { text-wrap: balance; }
 .hud-side .notice { font: 600 13px/1.5 var(--ui-font); }
 .hud-side .encounter-hud { gap: 12px; }
 .hud-side .encounter-hud strong { display: block; color: var(--ui-ink); font: 800 13px/1.4 var(--ui-font); }
-.hud-side .encounter-hud span { display: block; margin-top: 2px; color: var(--ui-muted); font: 500 12px/1.5 var(--ui-font); }
+.hud-side .encounter-hud > div > span { display: block; margin-top: 2px; color: var(--ui-muted); font: 500 12px/1.5 var(--ui-font); }
 .hud-side .encounter-hud button {
   border: 0;
   border-radius: 8px;

@@ -1,6 +1,6 @@
 // Everything laid over the fight: health, clock, goals, controls and brief news.
 import { portrait } from './camp.js';
-import { markup, each, when, formatTime } from './markup.js';
+import { markup, each, when, clauses, formatTime } from './markup.js';
 import { signatureState, canReleaseSignature } from '../rules/signature.js';
 import { getCharacter } from '../rules/characters.js';
 import { icon } from './icons.js';
@@ -42,16 +42,16 @@ function weaponSlot(weapon) {
 function encounterLine({ kind, state, progress }, meta, distance) {
   if (kind === 'chest') return state === 'active' ? `저주 ${Math.ceil(meta.duration - progress)}초 · 일반 적 속도·접촉 피해 +25%` : '저주를 견디면 유물';
   if (state !== 'active') return '10초 버티면 유물';
-  return `봉인 ${Math.min(10, Math.floor(progress))}/10초 · ${distance <= meta.radius ? '범위 안에서 버티세요' : '제단으로 돌아가면 계속 진행'}`;
+  return `${distance <= meta.radius ? '범위 안에서 버티세요' : '제단으로 돌아가면 계속 진행'} · 봉인 ${Math.min(10, Math.floor(progress))}/10초`;
 }
 
 export function createHud(settings) {
   let earned = null, tickedAt = 0;
   const lines = createNoticeLine(text => {
-    if (text) $('notice').textContent = text;
+    if (text) $('notice').innerHTML = clauses(text);
     $('notice').classList.toggle('show', !!text);
   });
-  let beltKey = '', hintShown = '';
+  let beltKey = '', hintShown = '', copyShown = '';
   const coarse = matchMedia('(pointer:coarse)');
   const hand = () => document.body.dataset.input === 'pad' ? 'pad' : coarse.matches ? 'touch' : 'keys';
   // One instruction at a time, in the order a first run needs them.
@@ -87,7 +87,8 @@ export function createHud(settings) {
       $('encounter-name').textContent = `${encounterDirection(game, encounter)} ${meta.name}`;
       $('encounter-hud').classList.toggle('is-cursed', encounter.kind === 'chest' && encounter.state === 'active');
       const deadline = encounter.kind === 'chest' && encounter.state === 'active' ? '' : ` · 마감 ${encounterTimeLeft(game)}초`;
-      $('encounter-copy').textContent = encounterLine(encounter, meta, distance) + deadline;
+      const copy = encounterLine(encounter, meta, distance) + deadline;
+      if (copy !== copyShown) { copyShown = copy; $('encounter-copy').innerHTML = clauses(copy); }
     }
     $('open-chest').hidden = !nearbyChest(game);
     $('preview-rewards').hidden = !encounter || !!nearbyChest(game) || (encounter.kind === 'chest' && encounter.state === 'active');
