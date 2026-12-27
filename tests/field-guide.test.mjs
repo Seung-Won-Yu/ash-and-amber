@@ -65,7 +65,7 @@ test('preparation forecasts match actual starting runs across companions, equipm
   for(const character of ['ash','ember','grove']) for(const current of Object.keys(KEEPSAKES)) {
     const game=createGame(42,character,current), before=JSON.stringify(game);
     for(const candidate of Object.keys(KEEPSAKES)) for(const vow of ['none','mist']) {
-      const preview=preparationPreview(game,candidate,vow), actual=createGame(42,character,candidate,null,{vow});
+      const preview=preparationPreview({...game,vow},candidate), actual=createGame(42,character,candidate,null,{vow});
       assert.equal(preview.hp,actual.player.maxHp);
       assert.equal(preview.speed,Math.round(stats(actual).speed));
       assert.equal(preview.magnet,Math.round(stats(actual).magnet));
@@ -85,10 +85,10 @@ test('keepsake comparison uses the equipped item and experience bonuses add for 
     {key:'magnet',label:'수집',before:64,after:92}
   ]);
   assert.deepEqual(keepsakeComparison(game,'crown'),[]);
-  assert.equal(experiencePreview(game,'bookmark','mist'),'첫 60초 획득 경험치 +35% · 이후 +15%');
-  assert.equal(experiencePreview(game,'bookmark','none'),'첫 60초 획득 경험치 +20%');
-  assert.equal(experiencePreview(game,'seed','mist'),'획득 경험치 +15%');
-  assert.equal(experiencePreview(game,'none','none'),'획득 경험치 기본');
+  assert.equal(experiencePreview({...game,vow:'mist'},'bookmark'),'첫 60초 획득 경험치 +35% · 이후 +15%');
+  assert.equal(experiencePreview({...game,vow:'none'},'bookmark'),'첫 60초 획득 경험치 +20%');
+  assert.equal(experiencePreview({...game,vow:'mist'},'seed'),'획득 경험치 +15%');
+  assert.equal(experiencePreview({...game,vow:'none'},'none'),'획득 경험치 기본');
 });
 
 test('evolution guidance follows owned weapons and distinguishes completion from acquisition', () => {

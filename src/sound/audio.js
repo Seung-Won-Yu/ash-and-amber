@@ -1,5 +1,5 @@
 import { createMusic } from './music.js';
-const IMPORTANT = ['hurt', 'guard-block', 'boss-arrival', 'boss-warning', 'boss-charge', 'boss-thorns', 'boss-defeated', 'elite-break', 'crowd-break', 'evolve', 'wisp-caught', 'lure', 'signature-ash', 'signature-ember', 'signature-grove', 'burst', 'level', 'heal', 'choose', 'slam', 'warning', 'elite', 'boss-rite', 'wisp'];
+const IMPORTANT = ['hurt', 'guard-block', 'boss-arrival', 'boss-warning', 'boss-charge', 'boss-thorns', 'boss-defeated', 'elite-break', 'crowd-break', 'evolve', 'wisp-caught', 'lure', 'rune-open', 'signature-ash', 'signature-ember', 'signature-grove', 'burst', 'level', 'heal', 'choose', 'slam', 'warning', 'elite', 'boss-rite', 'wisp'];
 const IMPACTS = ['blade-impact', 'ember-impact', 'rune-hit', 'pulse'];
 
 export function selectAudioEvents(events) {
@@ -123,6 +123,10 @@ export function createAudio() {
       // Wood on bone: a creature struck by its own kind.
       note(88, 30, 'triangle', now, .24, .06); transient(now, .09, .085, 520);
       note(196, 98, 'sine', now + .03, .14, .024);
+    } else if (event === 'rune-open') {
+      // Bark giving way under the stones, and the gap ringing.
+      transient(now, .05, .05, 1500); note(262, 131, 'triangle', now, .12, .03);
+      note(784, 1175, 'sine', now + .04, .22, .02);
     } else if (event === 'scatter') {
       transient(now, .16, .03, 3200); note(520, 260, 'sine', now, .12, .01);
     } else if (event === 'wisp') {

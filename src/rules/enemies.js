@@ -28,9 +28,14 @@ export function leaveShade(game) {
 export const slamRule = enemy => enemy.elite ? SLAM : GIANT;
 // On an echoing night an attack that has landed is aimed once more, at where the
 // player stands now. The warning is drawn again, already part of the way through.
-export const ECHO = .3;
-const echoes = (game, enemy, attack) => game.night.echo && (!enemy.elite || game.night.crown) && !attack.echo && enemy.hp > 0;
-export const echoSlam = (game, enemy) => echoes(game, enemy, enemy.slam) ? { ...enemy.slam, x: quarry(game, enemy).x, y: quarry(game, enemy).y, age: enemy.slam.windup * ECHO, hit: false, echo: true } : null;
+// Whoever has got well away is not followed: distance earns the rest instead.
+export const ECHO = { from: .3, reach: 260 };
+const echoes = (game, enemy, attack) => {
+  if (!game.night.echo || enemy.elite && !game.night.crown || attack.echo || enemy.hp <= 0) return false;
+  const target = quarry(game, enemy);
+  return Math.hypot(target.x - enemy.x, target.y - enemy.y) < ECHO.reach;
+};
+export const echoSlam = (game, enemy) => echoes(game, enemy, enemy.slam) ? { ...enemy.slam, x: quarry(game, enemy).x, y: quarry(game, enemy).y, age: enemy.slam.windup * ECHO.from, hit: false, echo: true } : null;
 // Champions rest less under the crown.
 export const restOf = (game, enemy, seconds) => game.night.crown && enemy.elite ? seconds * .5 : seconds;
 export const WAVES = [
@@ -90,7 +95,10 @@ export function prowl(enemy, dx, dy, d, dt) {
   const lean = Math.max(-1, Math.min(1, (d - PROWL.ring) / 55)), turn = Math.sqrt(1 - lean * lean) * (enemy.id % 2 ? 1 : -1);
   return { x: dx / d * lean - dy / d * turn, y: dy / d * lean + dx / d * turn };
 }
-const aimHunt = (game, enemy, target = quarry(game, enemy)) => ({ x: enemy.x, y: enemy.y, angle: Math.atan2(target.y-enemy.y,target.x-enemy.x), age: 0, hit: false, tally: { ids: [], fallen: 0 } });
+const aimHunt = (game, enemy) => {
+  const target = quarry(game, enemy);
+  return { x: enemy.x, y: enemy.y, angle: Math.atan2(target.y-enemy.y,target.x-enemy.x), age: 0, hit: false, tally: { ids: [], fallen: 0 } };
+};
 export function updateHound(game, enemy, dt, hurt, strike) {
   if (enemy.type !== 1 || enemy.elite && enemy.champion !== 'fang') return false;
   const rule = huntRule(enemy);
@@ -123,7 +131,7 @@ export function updateHound(game, enemy, dt, hurt, strike) {
   }
   if (to > from) strike?.(enemy, enemy.champion ? 'fang' : 'hunt', { x: c, y: s }, other => sweeps(hunt, hunt.angle, from, to, rule.width / 2, other), hunt.tally);
   if (hunt.age >= rule.windup + rule.duration && echoes(game, enemy, hunt)) {
-    enemy.hunt = { ...aimHunt(game, enemy), age: rule.windup * ECHO, echo: true };
+    enemy.hunt = { ...aimHunt(game, enemy), age: rule.windup * ECHO.from, echo: true };
   } else if (hunt.age >= rule.windup + rule.duration + rule.recovery) {
     enemy.hunt=null; enemy.huntClock=restOf(game, enemy, rule.cooldown); enemy.prowl=PROWL.seconds;
   }

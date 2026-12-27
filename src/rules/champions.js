@@ -1,4 +1,4 @@
-import { activeThreats, restOf } from './enemies.js';
+import { activeThreats, quarry, restOf } from './enemies.js';
 import { encounterDirection } from './encounters.js';
 // The same rules drive collision and warning geometry through huntRule/sporeRule.
 export const CHAMPIONS = [
@@ -6,15 +6,16 @@ export const CHAMPIONS = [
   { at: 120, id: 'fang', type: 1, name: '가시 송곳니', hp: 730, speed: 82, tip: '돌진선을 옆으로 피하고 빈틈을 노리세요' },
   { at: 180, id: 'bloom', type: 0, name: '포자 왕관', hp: 930, speed: 37, tip: '포자 꽃 사이의 빈 땅으로 이동하세요' }
 ];
-export const CHAMPION_HUNT = { windup: 1, duration: .48, recovery: 1.5, cooldown: 3.6, length: 225, width: 42, damage: 21, limit: 2 };
+export const CHAMPION_HUNT = { windup: 1, duration: .48, recovery: 1.5, cooldown: 3.6, length: 225, width: 42, damage: 21 };
 export const CHAMPION_SPORE = { radius: 44, windup: 1.1, active: 1.3, damage: 12 };
 export function updateChampionBloom(game, enemy, dt) {
   if (enemy.champion !== 'bloom') return false;
   enemy.bloomClock -= dt;
+  const target = quarry(game, enemy);
   // Spores left by the fallen are not its own and never keep it waiting.
-  if (enemy.bloomClock <= 0 && !game.spores.some(s => s.royal) && Math.hypot(enemy.x - game.player.x, enemy.y - game.player.y) < 360 && activeThreats(game) < game.night.threats) {
-    const angle = Math.atan2(game.player.y - enemy.y, game.player.x - enemy.x) + Math.PI / 2;
-    for (const offset of [-140, 0, 140]) game.spores.push({ x: game.player.x + Math.cos(angle) * offset, y: game.player.y + Math.sin(angle) * offset, age: 0, royal: true });
+  if (enemy.bloomClock <= 0 && !game.spores.some(s => s.royal) && Math.hypot(enemy.x - target.x, enemy.y - target.y) < 360 && activeThreats(game) < game.night.threats) {
+    const angle = Math.atan2(target.y - enemy.y, target.x - enemy.x) + Math.PI / 2;
+    for (const offset of [-140, 0, 140]) game.spores.push({ x: target.x + Math.cos(angle) * offset, y: target.y + Math.sin(angle) * offset, age: 0, royal: true });
     enemy.bloomClock = restOf(game, enemy, 5); enemy.bloomUntil = game.time + 1.6;
     enemy.knockX = enemy.knockY = 0;
     game.events.push('warning');

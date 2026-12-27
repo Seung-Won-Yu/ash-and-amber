@@ -612,7 +612,8 @@ function hitEnemy(game, enemy, damage, source, nx = 0, ny = 0, periodic = false,
     damage *= openingDamage(game);
     if (!periodic) teachEnemy(game, 'opening');
   } else if (source !== 'lure' && !periodic) damage *= barkOf(enemy); // Fire burns through bark.
-  const resolve = source === 'lure' ? 1 : resolveOf(game, enemy);
+  // An opening is always an opening, even while its creature takes aim again.
+  const resolve = open || source === 'lure' ? 1 : resolveOf(game, enemy);
   damage *= resolve;
   if (source === 'sword' && game.relics.includes('fang')) damage *= enemy.elite || enemy.boss ? 1.4 : .9;
   if (!periodic && source === 'ember' && (game.ranks.wildfire || game.relics.includes('coal'))) {
@@ -1202,7 +1203,8 @@ function updateSlam(game, enemy, dt) {
     });
     strikeCrowd(game, enemy, enemy.elite ? 'root' : 'slam', null, other => Math.hypot(other.x - slam.x, other.y - slam.y) <= rule.radius + other.radius * .7, null, slam);
     if (Math.hypot(game.player.x - slam.x, game.player.y - slam.y) <= rule.radius + 12) hurtPlayer(game, rule.damage, 'slam', slam);
-    enemy.slam = echoSlam(game, enemy) ?? slam;
+    const again = echoSlam(game, enemy);
+    if (again) { enemy.slam = again; game.events.push('warning'); }
   }
   if (slam.age >= rule.windup + rule.recovery) {
     enemy.slam = null;

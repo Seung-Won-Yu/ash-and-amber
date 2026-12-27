@@ -8,9 +8,9 @@ const MIST = {hp: 1.15, damage: 1.15, xpBonus: .15};
 export const VOWS = {
   none: {name: '평온한 숲', hp: 1, damage: 1, xpBonus: 0, change: '평소와 같은 밤'},
   mist: {name: '짙은 안개', ...MIST, change: '적 체력 +15% · 받는 피해 +15% · 경험치 +15%'},
-  pack: {name: '포위하는 밤', ...MIST, crowd: 1, change: '더 많은 적이 한꺼번에 공격해요 · 준비 중인 적은 단단해요'},
+  pack: {name: '포위하는 밤', ...MIST, crowd: 1, change: '적이 한꺼번에 공격해요 · 준비 중에는 단단해요'},
   echo: {name: '메아리치는 밤', ...MIST, crowd: 1, echo: true, change: '돌진과 내려찍기가 한 번 더 이어져요'},
-  crown: {name: '군주의 밤', ...MIST, crowd: 1, echo: true, crown: true, change: '사냥개와 거인이 늘고 군주가 처음부터 격노해요'}
+  crown: {name: '군주의 밤', ...MIST, crowd: 1, echo: true, crown: true, change: '정예도 이어서 공격하고 군주가 처음부터 격노해요'}
 };
 export const vowIds = Object.keys(VOWS);
 export const validVow = id => typeof id === 'string' && Object.hasOwn(VOWS, id) ? id : 'none';

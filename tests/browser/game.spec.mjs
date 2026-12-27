@@ -344,8 +344,9 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:320
     await page.screenshot({path:`test-results/captures/preparation-comparison-${viewport.width}.png`,animations:'disabled'});
     await page.locator('[data-keepsake="bookmark"]').click();
     await page.locator('[data-preparation-tab="vow"]').click();
-    await expect(page.locator('[data-vow="mist"] .vow-growth')).toContainText('첫 60초 획득 경험치 +35% · 이후 +15%');
+    await expect(page.locator('.vow-growth')).toContainText('첫 60초 획득 경험치 +20%');
     await page.locator('[data-vow="mist"]').click();
+    await expect(page.locator('.vow-growth')).toContainText('첫 60초 획득 경험치 +35% · 이후 +15%');
     await page.locator('[data-preparation-tab="keepsake"]').click();
     await expect(page.locator('[data-keepsake="bookmark"]')).toContainText('첫 60초 획득 경험치 +35% · 이후 +15%');
     await reload(page);

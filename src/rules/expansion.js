@@ -105,15 +105,15 @@ export const RELICS = {
     name: '빈틈 바늘',
     icon: 'sword',
     color: '#f2d78f',
-    description: '빈틈이 난 적을 더 강하게 공격해요. 유인하거나 끊은 빈틈은 더 오래 이어져요.',
-    change: '빈틈 피해 ×1.75 → ×2.2 · 유인하거나 끊은 빈틈 +0.8초'
+    description: '빈틈이 난 적을 더 강하게 공격해요. 직접 연 빈틈은 더 오래 이어져요.',
+    change: '빈틈 피해 ×1.75 → ×2.2 · 직접 연 빈틈 +0.8초'
   },
   shade: {
     name: '남겨 둔 그림자',
     icon: 'fleet',
     color: '#b9b4e6',
     description: '돌파를 시작한 자리에 그림자가 남아 적의 공격을 끌어요.',
-    change: '돌파 후 2초 · 군주에게는 통하지 않아요'
+    change: '돌파한 자리에 그림자 2초 · 적이 그림자를 공격해요'
   }
 };
 // What a relic asks of the player. Every objective offers one of each.
@@ -132,7 +132,7 @@ export function relicContext(game, key) {
     briar: '살아남은 피격 뒤 가까운 적에게 반격해요. 피격을 막아주지는 않아요.',
     pipe: '위험이 늘지만 유인할수록 강해져요.',
     needle: '금빛 고리가 있는 적을 노리세요.',
-    shade: '돌파로 적이 공격할 자리를 정해요.'
+    shade: '군주는 속지 않아요.'
   };
   const labels = { dew: '수집으로 회복', briar: '피격 후 반격', pipe: '유인', needle: '빈틈', shade: '돌파와 유인' };
   return { kind: weapon ? 'ready' : 'utility', label: labels[key] ?? '현재 무기와 연결', detail: details[key] };

@@ -7,7 +7,7 @@ import { ENCOUNTERS } from './encounters.js';
 import { HOUND, WAVES } from './enemies.js';
 import { SWARMS } from './swarms.js';
 
-const HOUND_TYPE = 1, GIANT_TYPE = 2, HOUND_LIMIT = HOUND.limit; // enemy types; mushrooms are the default
+const HOUND_TYPE = 1, GIANT_TYPE = 2; // enemy types; mushrooms are the default
 export const NIGHTS = {
   moon: {
     name: '달밤', line: '숲의 적이 고르게 나와요.',
@@ -123,7 +123,7 @@ export function deepenNight(night, { crowd = 0, echo = false, crown = false }) {
   });
   return {
     ...night, waves, echo, crown, resolve: crowd > 0,
-    hunts: Math.max(HOUND_LIMIT, night.hunts) + crowd * 2,
+    hunts: Math.max(HOUND.limit, night.hunts) + crowd * 2,
     slams: night.slams + crowd,
     threats: 3 + crowd * 3,
     sovereign: night.sovereign ?? (crown ? 'giant' : null)

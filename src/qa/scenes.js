@@ -76,6 +76,8 @@ export function stageScene(name, previous, profile, notice = () => {}) {
     Object.assign(game.ranks,{ember:5,wildfire:1,comet:1,fleet:1});
     game.eliteKills=1;game.time=150;game.nextElite=999;
     game.phase='relic';game.rewardFrom='chest';game.relicChoices=['coal','fang','briar'];
+  } else if (name === 'lure-relics') {
+    game.time = 60; game.nextElite = 999; game.phase = 'relic'; game.rewardFrom = 'altar'; game.relicChoices = ['pipe', 'needle', 'shade'];
   } else if (name === 'fractional-xp') {
     game.keepsake = 'bookmark';
     game.gems.push({x:0,y:0,value:8,age:0}); updateGame(game,1/60);

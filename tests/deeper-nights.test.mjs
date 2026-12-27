@@ -71,6 +71,10 @@ test('on a deeper night a creature that is taking aim holds, but a baited blow o
     run(g, .35); return 5000 - hound.hp;
   };
   near(struck('pack') / struck('mist'), RESOLVE);
+  // A gold ring keeps its promise even when its creature is already aiming again.
+  const ringed = field('pack', [], 'ash'); ringed.ranks.sword = 1; ringed.swordClock = 0;
+  const open = creature(ringed, 1, 60, 0, { openUntil: ringed.time + 9, hunt: { x: 60, y: 0, angle: Math.PI, age: .01, hit: true, tally: { ids: [], fallen: 0 } } });
+  run(ringed, .35); near((5000 - open.hp) / struck('mist'), OPENING.damage, .01);
   const g = field('pack'), giant = creature(g, 2, 60, 0, { slam: { x: 0, y: 0, age: .1, hit: false, radius: GIANT.radius, windup: GIANT.windup, recovery: GIANT.recovery } });
   updateGame(g, 1 / 60, { x: 0, y: 0, burst: { x: 1, y: 0 } }); run(g, .25);
   assert.equal(giant.slam, null); assert.ok(openLeft(giant, g.time) > 0);
@@ -80,15 +84,18 @@ test('an echoing lunge and slam come exactly once more, warned again and aimed a
   const g = field('echo'), hound = creature(g, 1, -120, 0, { huntClock: 0 });
   run(g, HOUND.windup + HOUND.duration + .05);
   assert.ok(hound.hunt.echo); near(hound.hunt.angle, Math.atan2(g.player.y - hound.hunt.y, g.player.x - hound.hunt.x), .3);
-  assert.ok(HOUND.windup * (1 - ECHO) >= .5, 'the second lunge is still warned for half a second');
+  assert.ok(HOUND.windup * (1 - ECHO.from) >= .5, 'the second lunge is still warned for half a second');
   assert.equal(openLeft(hound, g.time), 0);
-  run(g, HOUND.windup * (1 - ECHO) + HOUND.duration + .1); assert.ok(openLeft(hound, g.time) > 0, 'the rest comes after the second');
+  run(g, HOUND.windup * (1 - ECHO.from) + HOUND.duration + .1); assert.ok(openLeft(hound, g.time) > 0, 'the rest comes after the second');
   run(g, HOUND.recovery); assert.equal(hound.hunt, null);
 
   const h = field('echo'), giant = creature(h, 2, 60, -60, { attackClock: 0 }); let slams = 0;
-  run(h, GIANT.windup + .05, { x: 0, y: 1 }, () => { slams += h.events.filter(e => e === 'slam').length; h.events.length = 0; });
-  assert.ok(giant.slam.echo && !giant.slam.hit); assert.ok(giant.slam.y > 100, 'the second follows the player');
+  run(h, GIANT.windup + .05, { x: 1, y: 0 }, () => { slams += h.events.filter(e => e === 'slam').length; h.events.length = 0; });
+  assert.ok(giant.slam.echo && !giant.slam.hit); assert.ok(giant.slam.x > 100, 'the second follows the player');
   run(h, 3, { x: 0, y: 0 }, () => { slams += h.events.filter(e => e === 'slam').length; h.events.length = 0; }); assert.equal(slams, 2);
+  // Getting well away earns the rest early: nothing lands where its owner could not reach.
+  const far = field('echo'), slow = creature(far, 2, 60, -60, { attackClock: 0 }); far.player.x = 0;
+  run(far, .1); far.player.y = 400; run(far, GIANT.windup); assert.ok(slow.slam.hit && !slow.slam.echo); assert.ok(openLeft(slow, far.time) > 0);
   const calm = field('pack'); creature(calm, 1, -120, 0, { huntClock: 0 }); run(calm, HOUND.windup + HOUND.duration + .05); assert.ok(!calm.enemies[0].hunt.echo);
 });
 
@@ -116,6 +123,9 @@ test('a breakthrough leaves a shade that hunters and giants strike instead of th
   updateGame(g, 1 / 60, { x: 0, y: 0, burst: { x: 0, y: 1 } });
   assert.deepEqual([g.shade.x, g.shade.y], [0, 0]); run(g, .6);
   assert.ok(g.player.y > 100); near(hound.hunt.angle, 0, .01); assert.deepEqual([giant.slam.x, giant.slam.y], [0, 0]);
+  const bloom = field('none', ['shade']); Object.assign(creature(bloom, 0, 60, -120), { elite: true, champion: 'bloom', bloomClock: 0 });
+  bloom.shade = { x: 0, y: 0, facing: 1, from: 100, until: 102 }; bloom.player.y = 160; run(bloom, .05);
+  assert.ok(bloom.spores.some(s => Math.hypot(s.x, s.y) < 1), 'the spore crown sows around the shade as well');
   near(boss.pattern.angle, Math.atan2(g.player.y - boss.pattern.y, g.player.x - boss.pattern.x), .6);
   run(g, SHADE.seconds); const late = creature(g, 1, -150, 100, { huntClock: 0 }); hound.hunt = giant.slam = null; run(g, .05);
   near(late.hunt.angle, Math.atan2(g.player.y - 100, 150), .05);
