@@ -53,6 +53,8 @@
 Node.js 22가 필요해요.
 
 ```sh
+git clone https://github.com/Seung-Won-Yu/ash-and-amber.git
+cd ash-and-amber
 npm ci
 npm run dev
 ```
@@ -73,6 +75,7 @@ GITHUB_PAGES=true npm run build && npm run test:production
 
 ## 더 알아보기
 
+- [이어서 개발하기](./docs/next.md) — 지금 상태, 올리는 순서, 다음에 만들 것
 - [플레이·개발 안내](./docs/guide.md) — 무기, 진화, 유물, 고유기의 정확한 규칙
 - [설계 기록 모음](./docs/design/README.md) — 무엇을 왜 바꿨는지 순서대로
 - [그림 출처](./docs/art/README.md) · [글꼴 출처와 라이선스](./public/fonts/README.md)
