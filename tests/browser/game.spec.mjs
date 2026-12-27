@@ -68,7 +68,7 @@ for(const width of [320,740]){
   const card=page.locator('[data-upgrade="ember"]');await expect(card.locator('[data-combo-hint]')).toContainText('돌파 착지 방향으로 불씨 발사');
   await card.scrollIntoViewIfNeeded();await expect(card).toBeInViewport({ratio:.5});
   expect(await card.locator('.upgrade-change').evaluate(e=>e.scrollHeight<=e.clientHeight)).toBe(true);
-  await page.screenshot({path:`output/playwright/landing-combo-card-${width}.png`});
+  await page.screenshot({path:`test-results/captures/landing-combo-card-${width}.png`});
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
  });
 }
@@ -156,7 +156,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
   await page.keyboard.press('Space');await page.waitForTimeout(100);
   expect((await snapshot(page)).ranks).toEqual(earned.ranks);expect((await snapshot(page)).time).toBe(earned.time);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/burst-harvest-growth-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/burst-harvest-growth-${viewport.width}.png`});
  });
 }
 
@@ -186,7 +186,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
    for(const key of ['phase','time','ranks','choices','xp','player','profile','rerolls'])expect(unchanged[key]).toEqual(before[key]);
    await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
    expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-   await page.screenshot({path:`output/playwright/secondary-fork-${family}-${viewport.width}.png`});
+   await page.screenshot({path:`test-results/captures/secondary-fork-${family}-${viewport.width}.png`});
    await card.scrollIntoViewIfNeeded();await card.press('Enter');
    const selected=await snapshot(page);expect(selected.ranks[family]).toBe(2);
    expect(branches.every(key=>selected.ranks[key]===0)).toBe(true);expect(selected.phase).toBe('playing');
@@ -216,7 +216,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
   await expect(page.locator('#phase-label')).toContainText('경험치 수확');
   const cleared=await snapshot(page);expect(cleared.kills).toBeGreaterThanOrEqual(14);expect(cleared.swarms.active).toBeNull();
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/flow-harvest-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/flow-harvest-${viewport.width}.png`});
  });
 }
 
@@ -251,7 +251,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
     const after=await snapshot(page);
     for(const key of ['phase','time','level','xp','ranks','choices','player','profile','rerolls']) expect(after[key]).toEqual(before[key]);
     expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-    await page.screenshot({path:`output/playwright/branch-preview-${weapon}-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/branch-preview-${weapon}-${viewport.width}.png`,animations:'disabled'});
     await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
     await trigger.press('Enter');await expect(dialog).toBeVisible();await expect(dialog.locator('canvas')).toHaveCount(1);
     await dialog.getByRole('button',{name:'선택 화면으로'}).click();await expect(trigger).toBeFocused();
@@ -294,7 +294,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:320
   await expect(page.locator('[data-upgrade="sword"] .experiment-badge')).toHaveCount(0);
   expect(await page.locator('.choice-list').evaluate(el=>el.clientHeight)).toBeGreaterThanOrEqual(44);
   if(viewport.width===1280) for(const label of await page.locator('.pick-label').all()) await expect(label).toBeInViewport({ratio:1});
-  await page.screenshot({path:`output/playwright/goal-guidance-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/goal-guidance-${viewport.width}.png`,animations:'disabled'});
   await page.locator('[data-upgrade="fleet"]').click();await page.keyboard.press('Escape');
   const after=await snapshot(page);
   expect(after.ranks.fleet).toBe(1);expect(after.ranks.ember).toBe(before.ranks.ember);expect(after.profile.discoveries).toEqual(before.profile.discoveries);
@@ -341,7 +341,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:320
     await expect(seed.locator('.keepsake-comparison')).toHaveCount(0);
     await expect(stat('hp')).toHaveText('115');await expect(stat('magnet')).toHaveText('92');
     await expect(page.locator('[data-keepsake="crown"]')).toContainText('115 → 140');
-    await page.screenshot({path:`output/playwright/preparation-comparison-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/preparation-comparison-${viewport.width}.png`,animations:'disabled'});
     await page.locator('[data-keepsake="bookmark"]').click();
     await page.locator('[data-preparation-tab="vow"]').click();
     await expect(page.locator('[data-vow="mist"] .vow-growth')).toContainText('첫 60초 획득 경험치 +35% · 이후 +15%');
@@ -609,14 +609,14 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:74
     await page.locator('[data-character="ash"]').click();expect((await snapshot(page)).inheritance).toBe('sweep');
     const layout=await page.evaluate(()=>({outer:document.documentElement.scrollHeight-innerHeight,start:document.getElementById('start-game').getBoundingClientRect().bottom,height:innerHeight}));
     expect(layout.outer).toBeLessThanOrEqual(1);expect(layout.start).toBeLessThanOrEqual(layout.height);
-    await page.screenshot({path:`output/playwright/rhythm-camp-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/rhythm-camp-${viewport.width}.png`});
     await page.getByRole('button',{name:'숲에 들어가기'}).click();
     await expect(page.locator('#signature-control-name')).toHaveText('결의 검격');
     await expect(page.locator('#signature-control-state')).toHaveText(/^\d+%$/);
-    await page.screenshot({path:`output/playwright/rhythm-hud-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/rhythm-hud-${viewport.width}.png`});
     await page.getByRole('button',{name:'일시정지',exact:true}).click();
     const frozen=await snapshot(page);await page.waitForTimeout(250);expect((await snapshot(page)).signature).toEqual(frozen.signature);
-    await page.screenshot({path:`output/playwright/rhythm-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/rhythm-${viewport.width}.png`});
   });
 }
 
@@ -763,7 +763,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
     // Capture preparation separately; the codex is checked at the actual viewport below.
     if(viewport.width===1280) await page.setViewportSize({width:1280,height:1000});
     await page.locator('#overlay').evaluate(el=>el.scrollTop=0);
-    await page.screenshot({path:`output/playwright/preparation-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/preparation-${viewport.width}.png`,animations:'disabled'});
     await page.setViewportSize(viewport);
     await page.locator('[data-open-codex]').click();
     if(viewport.width<=680) await expect(page.locator('.codex-detail')).toBeHidden();
@@ -801,7 +801,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
     expect(await page.locator('[data-codex-filter]').evaluateAll(nodes=>nodes.every(el=>el.getBoundingClientRect().height>=44))).toBe(true);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     if(viewport.width<=680) await page.locator('.codex-layout').evaluate(el=>el.scrollTop=0);
-    await page.screenshot({path:`output/playwright/codex-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/codex-${viewport.width}.png`,animations:'disabled'});
     await page.locator('[data-close-codex]').click();
     await expect(page.locator('[data-open-codex]')).toBeFocused();
     await page.getByRole('button',{name:'숲에 들어가기'}).click();expect((await snapshot(page)).phase).toBe('playing');
@@ -820,7 +820,7 @@ for (const viewport of [{width:1280,height:720}, {width:320,height:740}, {width:
     await page.locator('.next-experiment').scrollIntoViewIfNeeded();
     const box = await page.locator('.next-experiment').boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0); expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
-    await page.screenshot({path:`output/playwright/next-experiment-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/next-experiment-${viewport.width}.png`});
     await page.getByRole('button', {name:'다음 판에 써 보기'}).focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.experiment-plan')).toContainText('일점 검법');
@@ -829,7 +829,7 @@ for (const viewport of [{width:1280,height:720}, {width:320,height:740}, {width:
     await expect(page.locator('.experiment-plan')).toContainText('일점 검법');
     expect((await snapshot(page)).profile.runs).toBe(1);
     await page.locator('.experiment-plan').scrollIntoViewIfNeeded();
-    await page.screenshot({path:`output/playwright/experiment-plan-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/experiment-plan-${viewport.width}.png`});
     await page.getByRole('button', {name:'숲에 들어가기'}).click();
     let fresh = await snapshot(page);
     expect(fresh.experiment).toBe('duelist'); expect(fresh.ranks.sword).toBe(1);
@@ -840,7 +840,7 @@ for (const viewport of [{width:1280,height:720}, {width:320,height:740}, {width:
     await expect(page.locator('[data-upgrade="duelist"] .experiment-badge')).toHaveText('이번 판의 목표');
     await expect(page.locator('[data-upgrade="sweep"]')).toBeEnabled();
     await page.locator('[data-upgrade="duelist"]').scrollIntoViewIfNeeded();
-    await page.screenshot({path:`output/playwright/experiment-offer-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/experiment-offer-${viewport.width}.png`});
     await page.locator('[data-upgrade="duelist"]').click();
     await page.keyboard.press('Escape');
     await expect(page.locator('.experiment-progress.is-complete')).toContainText('일점 검법 선택 완료');
@@ -917,7 +917,7 @@ test('already discovered choices and unrecorded scenes do not announce new disco
 test('start, keyboard movement, pause, mute and resume', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.screenshot({ path: 'output/playwright/start-desktop.png', animations: 'disabled' });
+  await page.screenshot({ path: 'test-results/captures/start-desktop.png', animations: 'disabled' });
   await page.getByRole('button', { name: '숲에 들어가기' }).click();
   await page.keyboard.down('d');
   await expect.poll(async () => (await snapshot(page)).player.x).toBeGreaterThan(40);
@@ -968,7 +968,7 @@ test('upgrade resumes real combat before a banked level opens fresh choices', as
   const queued = await snapshot(page), first = queued.choices[0];
   expect(queued.time-paused.time).toBeGreaterThanOrEqual(2.98);
   await expect(page.locator('[data-upgrade]').first()).toHaveAttribute('data-upgrade', first);
-  await page.screenshot({ path: 'output/playwright/upgrade-desktop.png', animations: 'disabled' });
+  await page.screenshot({ path: 'test-results/captures/upgrade-desktop.png', animations: 'disabled' });
   await page.keyboard.press('1');
   const chosen = await snapshot(page);
   expect(chosen.ranks[first]).toBe(queued.ranks[first] + 1);
@@ -982,7 +982,7 @@ test('grown loadout attacks, victory and defeat restart cleanly', async ({ page 
   await expect.poll(async () => (await snapshot(page)).damageDealt.ember).toBeGreaterThan(0);
   await expect.poll(async () => (await snapshot(page)).damageDealt.orbit).toBeGreaterThan(0);
   await expect(page.locator('#overlay')).toBeHidden();
-  await page.screenshot({ path: 'output/playwright/combat-desktop.png', animations: 'disabled' });
+  await page.screenshot({ path: 'test-results/captures/combat-desktop.png', animations: 'disabled' });
   for (const outcome of ['victory', 'survived', 'defeat']) {
     await scenario(page, outcome);
     await expect(page.getByRole('heading', { name: outcome === 'victory' ? '재의 군주를 쓰러뜨렸어요' : outcome === 'survived' ? '살아 돌아왔어요' : '잠시 쓰러졌을 뿐' })).toBeVisible();
@@ -1004,7 +1004,7 @@ test('earned evolution changes the weapon belt and produces piercing crescents',
   await expect(page.locator('[data-upgrade="dawn"]')).toHaveAttribute('data-choice-kind','evolution');
   await expect(page.locator('[data-upgrade="dawn"] .pick-label')).toContainText('지금 진화하기');
   await expect(page.locator('.growth-recipe')).toContainText('조건 완성');
-  await page.screenshot({ path: 'output/playwright/evolution-choice.png', animations: 'disabled' });
+  await page.screenshot({ path: 'test-results/captures/evolution-choice.png', animations: 'disabled' });
   await page.locator('[data-upgrade="dawn"]').click();
   await expect(page.locator('#phase-label')).toContainText('진화의 여세');
   expect((await snapshot(page)).pacing.kind).toBe('evolution');
@@ -1014,7 +1014,7 @@ test('earned evolution changes the weapon belt and produces piercing crescents',
   expect((await snapshot(page)).ranks.dawn).toBe(1);
   await scenario(page, 'evolved');
   await expect.poll(async () => (await snapshot(page)).crescents).toBeGreaterThan(0);
-  await page.screenshot({ path: 'output/playwright/evolved-combat.png', animations: 'disabled' });
+  await page.screenshot({ path: 'test-results/captures/evolved-combat.png', animations: 'disabled' });
   await scenario(page, 'defeat');
   await page.getByRole('button', {name:'다시 숲으로'}).click();
   expect((await snapshot(page)).ranks.dawn).toBe(0);
@@ -1032,7 +1032,7 @@ for(const [key,name,effect] of [['comet','잿불 혜성','ember-burst'],['lunar'
     await expect(page.locator('#weapons .is-evolved')).toHaveAttribute('aria-label',`${name} 3단계`);
     await scenario(page,key);
     await page.waitForFunction(effect=>window.__ASH_QA__.snapshot().effects.includes(effect),effect);
-    await page.screenshot({path:`output/playwright/evolution-${key}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/evolution-${key}.png`,animations:'disabled'});
     await page.getByRole('button',{name:'일시정지',exact:true}).click();
     await page.locator('.run-notes summary').first().click(); await page.locator('.build-guide summary').click();
     await expect(page.locator('.build-guide')).toContainText('진화 완료');
@@ -1092,7 +1092,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
       expect(a.y).toBeGreaterThanOrEqual(0);expect(a.bottom).toBeLessThanOrEqual(viewport.height);
       for(const b of boxes.slice(i+1))expect(a.x>=b.right||b.x>=a.right||a.y>=b.bottom||b.y>=a.bottom).toBe(true);
     }
-    await page.screenshot({path:`output/playwright/field-guidance-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/field-guidance-${viewport.width}.png`});
     await page.keyboard.press('Escape');const paused=await snapshot(page);
     await page.waitForTimeout(250);expect((await snapshot(page)).supplies).toEqual(paused.supplies);
     await page.locator('#resume-game').click();
@@ -1111,7 +1111,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await page.setViewportSize(viewport);await scenario(page,'boss');
     await expect(page.locator('#boss-hud')).toBeVisible();
     await expect(page.locator('#boss-caption')).toContainText('돌진 예고');
-    await page.screenshot({path:`output/playwright/boss-charge-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/boss-charge-${viewport.width}.png`,animations:'disabled'});
     const box=await page.locator('#boss-hud').boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width);
     for(const selector of ['.clock-pocket','.health-pocket','.hud-actions']) {
@@ -1125,7 +1125,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await scenario(page,'boss-thorns');
     await expect.poll(async()=>(await snapshot(page)).thorns).toBeGreaterThan(0);
     await expect(page.locator('#boss-caption')).toContainText('가시 잔류');
-    await page.screenshot({path:`output/playwright/boss-thorns-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/boss-thorns-${viewport.width}.png`,animations:'disabled'});
     await scenario(page,'boss-kill');
     await expect(page.getByRole('heading',{name:'재의 군주를 쓰러뜨렸어요'})).toBeVisible();
     expect((await snapshot(page)).bossDefeated).toBe(true);
@@ -1141,7 +1141,7 @@ for (const width of [1280,390]) {
     await page.setViewportSize({width,height:width===390?844:720});
     await scenario(page,'slam');
     await expect.poll(async () => (await snapshot(page)).slams[0]?.age).toBeGreaterThan(.2);
-    await page.screenshot({ path:`output/playwright/slam-${width}.png`,animations:'disabled' });
+    await page.screenshot({ path:`test-results/captures/slam-${width}.png`,animations:'disabled' });
     // Capture has variable latency. Start a fresh attack to measure a 250ms reaction.
     await scenario(page,'slam');
     await page.waitForFunction(()=>window.__ASH_QA__.snapshot().slams[0]?.age>=.25);
@@ -1181,14 +1181,14 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     }
     await scenario(page, 'grown');
     await page.waitForTimeout(150);
-    await page.screenshot({ path: `output/playwright/combat-${viewport.width}.png`, animations: 'disabled' });
+    await page.screenshot({ path: `test-results/captures/combat-${viewport.width}.png`, animations: 'disabled' });
     await scenario(page, 'upgrade');
     await expect(page.locator('[data-upgrade]')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('[data-upgrade]').last().scrollIntoViewIfNeeded();
     const card = await page.locator('[data-upgrade]').last().boundingBox();
     expect(card.x + card.width).toBeLessThanOrEqual(viewport.width);
-    await page.screenshot({ path: `output/playwright/upgrade-${viewport.width}.png`, animations: 'disabled' });
+    await page.screenshot({ path: `test-results/captures/upgrade-${viewport.width}.png`, animations: 'disabled' });
     await page.locator('[data-upgrade]').last().click();
     expect((await snapshot(page)).phase).toBe('playing');
   });
@@ -1234,7 +1234,7 @@ test('earned companions, selection and journey records survive reload without du
   await page.locator('.camp-records summary').click();
   await expect(page.locator('.run-history li')).toHaveCount(1);
   expect((await snapshot(page)).profile.runs).toBe(1);
-  await page.screenshot({path:'output/playwright/companions-desktop.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/companions-desktop.png',animations:'disabled'});
   await page.getByRole('button',{name:'숲에 들어가기'}).click();
   const fresh=await snapshot(page);expect(fresh.characterId).toBe('ember');expect(fresh.player.hp).toBe(95);expect(fresh.ranks.sword).toBe(0);expect(fresh.ranks.ember).toBe(1);
   await expect(page.locator('#hero-name')).toHaveText('불씨술사');
@@ -1294,11 +1294,11 @@ for(const viewport of [{width:320,height:640},{width:390,height:844},{width:740,
   test(`camp and unlocked results stay accessible at ${viewport.width}px`,async({page})=>{
     await page.setViewportSize(viewport);
     for(const selector of ['.companion-grid','.companion-detail','#start-game']){const box=await page.locator(selector).boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width);}
-    await page.screenshot({path:`output/playwright/camp-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/camp-${viewport.width}.png`,animations:'disabled'});
     await scenario(page,'record-unlock');
     await expect(page.locator('.result-takeaway')).toBeVisible();
     await page.getByRole('button',{name:'출발 준비',exact:true}).scrollIntoViewIfNeeded();
-    await page.screenshot({path:`output/playwright/result-unlock-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/result-unlock-${viewport.width}.png`,animations:'disabled'});
     await page.getByRole('button',{name:'출발 준비',exact:true}).click();
     await page.locator('[data-character="grove"]').click();
     await page.getByRole('button',{name:'숲에 들어가기'}).click();
@@ -1311,7 +1311,7 @@ test('all companion atlases render in combat and defeat presentation freezes sim
   for(const [id,weapon] of [['ash','sword'],['ember','ember'],['grove','orbit']]){
     await scenario(page,`character-${id}`);
     await expect.poll(async()=>(await snapshot(page)).damageDealt[weapon]).toBeGreaterThan(0);
-    await page.screenshot({path:`output/playwright/hero-${id}-combat.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/hero-${id}-combat.png`,animations:'disabled'});
   }
   await scenario(page,'defeat');
   await expect(page.locator('#overlay')).toBeHidden();
@@ -1444,7 +1444,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await page.setViewportSize(viewport);await scenario(page,'recovery');
     await expect(page.locator('#recovery-hint')).toContainText('회복 열매 +25');
     const box=await page.locator('#recovery-hint').boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width);
-    await page.screenshot({path:`output/playwright/recovery-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/recovery-${viewport.width}.png`,animations:'disabled'});
     await page.getByRole('button',{name:'일시정지',exact:true}).click();const paused=await snapshot(page);await page.waitForTimeout(150);expect((await snapshot(page)).supplies).toEqual(paused.supplies);
     await page.getByRole('button',{name:'전투 계속하기'}).click();
     await page.keyboard.down('d');await page.keyboard.down('s');
@@ -1469,7 +1469,7 @@ test(`late-game entity caps remain stable under a sustained rendered load at ${v
   expect(state.phase).toBe('playing');expect(state.time).toBeGreaterThan(250);
   // Match over50: the budget includes 50ms; allow only timestamp roundoff.
   expect(timing.p95).toBeLessThanOrEqual(50 + 1e-6);
-  await page.screenshot({path:`output/playwright/stress-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/stress-${viewport.width}.png`,animations:'disabled'});
   await page.getByRole('button',{name:'일시정지',exact:true}).click();await expect(page.getByRole('button',{name:'전투 계속하기'})).toBeVisible();
 });
 
@@ -1507,9 +1507,9 @@ test('a short desktop keeps departure visible while the journal scrolls inside i
 test('dense combat retains hero and telegraph silhouettes with reduced motion and grayscale',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:390,height:844});
   await scenario(page,'stress-expansion');await page.waitForTimeout(1500);
-  await page.screenshot({path:'output/playwright/readability-color.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/readability-color.png',animations:'disabled'});
   await page.locator('#world').evaluate(canvas=>{canvas.style.filter='grayscale(1)';});
-  await page.screenshot({path:'output/playwright/readability-gray.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/readability-gray.png',animations:'disabled'});
   await page.locator('#world').evaluate(canvas=>{canvas.style.filter='';});
   await expect(page.locator('#boss-hud')).toBeVisible();
 });
@@ -1520,7 +1520,7 @@ for (const [weapon, first, second] of [['sword','sweep','duelist'],['ember','wil
     await expect(page.locator(`[data-upgrade="${first}"]`)).toBeVisible();
     await expect(page.locator(`[data-upgrade="${second}"]`)).toBeVisible();
     const time=(await snapshot(page)).time;await page.waitForTimeout(150);expect((await snapshot(page)).time).toBe(time);
-    await page.screenshot({path:`output/playwright/branch-${weapon}.png`});
+    await page.screenshot({path:`test-results/captures/branch-${weapon}.png`});
     await page.locator(`[data-upgrade="${second}"]`).click();
     expect((await snapshot(page)).ranks[second]).toBe(1);expect((await snapshot(page)).ranks[first]).toBe(0);
     await page.keyboard.press('Escape');await expect(page.locator('.build-summary')).toContainText('이번 판의 전투법');
@@ -1548,7 +1548,7 @@ for (const [weapon, branch, evolution] of [['sword','duelist','dawn'],['ember','
     const stateBounds = await slot.locator('.weapon-state').boundingBox(), rankBounds = await slot.locator('span').boundingBox();
     const labelsSeparated = stateBounds.x+stateBounds.width < rankBounds.x || rankBounds.x+rankBounds.width < stateBounds.x || stateBounds.y+stateBounds.height < rankBounds.y || rankBounds.y+rankBounds.height < stateBounds.y;
     expect(labelsSeparated, 'weapon stage and rank must not overlap with any platform font').toBe(true);
-    await page.screenshot({path:`output/playwright/growth-identity-${weapon}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/growth-identity-${weapon}.png`,animations:'disabled'});
     // A second fixture supplies earned prerequisites while keeping this same branch.
     // The evolution itself is selected through the real card and chooseUpgrade path.
     await scenario(page, `evolution-specialized-${branch}`);
@@ -1578,7 +1578,7 @@ for (const [art, family, branch] of [['duelist','sword','일점 검법'],['wildf
     if (art === 'comet') { await expect(card).toContainText('지속 피해'); await expect(card).not.toContainText('터져'); }
     expect(await page.evaluate(()=>document.documentElement.scrollHeight === innerHeight && document.documentElement.scrollWidth === innerWidth)).toBe(true);
     await card.scrollIntoViewIfNeeded();
-    await page.screenshot({path:`output/playwright/growth-upgrade-${art}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/growth-upgrade-${art}.png`,animations:'disabled'});
     await page.keyboard.press('1');
     expect((await snapshot(page)).ranks[family]).toBe(4);
     await expect(page.locator(`[data-weapon="${family}"]`)).toHaveAttribute('data-weapon-art', art);
@@ -1625,7 +1625,7 @@ test('altar completes through real time, rewards once, and relic choice resumes 
   await expect(page.locator('[data-relic]')).toHaveCount(3,{timeout:15000});
   expect(await page.locator('[data-relic]').evaluateAll(nodes=>nodes.map(n=>n.dataset.relic))).toEqual(promised);
   const before=await snapshot(page);expect(before.encounters[0].state).toBe('completed');await page.waitForTimeout(150);expect((await snapshot(page)).time).toBe(before.time);
-  await page.screenshot({path:'output/playwright/relic-desktop.png'});
+  await page.screenshot({path:'test-results/captures/relic-desktop.png'});
   await page.keyboard.press('1');expect((await snapshot(page)).relics).toHaveLength(1);
   await page.keyboard.down('d');await expect.poll(async()=>(await snapshot(page)).player.x).toBeGreaterThan(25);await page.keyboard.up('d');
   await page.keyboard.press('Escape');await expect(page.locator('.build-summary')).toContainText('숲의 유물 1/2');
@@ -1666,11 +1666,11 @@ for(const viewport of [{width:390,height:844},{width:320,height:568},{width:740,
     const hud=await page.locator('#encounter-hud').boundingBox(),touch=await page.locator('#touch').boundingBox();
     expect(hud.x).toBeGreaterThanOrEqual(0);expect(hud.x+hud.width).toBeLessThanOrEqual(viewport.width);
     if(touch)expect(hud.y+hud.height).toBeLessThan(touch.y);
-    await page.screenshot({path:`output/playwright/event-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/event-${viewport.width}.png`});
     await page.getByRole('button',{name:'저주 상자 살펴보기'}).click();await page.getByRole('button',{name:'이번 판의 상자 포기'}).click();
     await scenario(page,'branch-ember');await page.locator('[data-upgrade="wildfire"]').scrollIntoViewIfNeeded();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-    await page.screenshot({path:`output/playwright/branch-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/branch-${viewport.width}.png`});
     await page.locator('[data-upgrade="wildfire"]').click();expect((await snapshot(page)).ranks.wildfire).toBe(1);
   });
 }
@@ -1695,7 +1695,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:568},{width:74
   await expect(page.locator('[data-keepsake="seed"]')).toBeInViewport();
   await expect(page.locator('[data-keepsake="seed"]')).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.screenshot({path:`output/playwright/journey-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/journey-${viewport.width}.png`,animations:'disabled'});
   await reload(page);
   await expect(page.locator('[data-preparation-tab="keepsake"]')).toContainText('제단의 씨앗');
   await expect(page.locator('.journey-preview')).toContainText('보상: 재의 왕관 조각');
@@ -1750,7 +1750,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:74
   const state=await snapshot(page);expect(state.spores.length).toBe(1);expect(state.hunts.length).toBe(1);expect(state.slams.length).toBe(1);
   const pixels=await page.locator('#world').evaluate(c=>c.toDataURL());
   await test.info().attach('enemy-warnings.png',{body:Buffer.from(pixels.split(',')[1],'base64'),contentType:'image/png'});
-  const {writeFile}=await import('node:fs/promises');await writeFile(`output/playwright/enemy-warnings-${viewport.width}.png`,Buffer.from(pixels.split(',')[1],'base64'));
+  const {writeFile}=await import('node:fs/promises');await writeFile(`test-results/captures/enemy-warnings-${viewport.width}.png`,Buffer.from(pixels.split(',')[1],'base64'));
  });
 }
 
@@ -1765,7 +1765,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:568},{width:74
   await expect(page.locator('[data-upgrade="heal"] .upgrade-change')).toContainText('체력 27 → 67 / 100');
   const before=await snapshot(page);await page.waitForTimeout(150);expect((await snapshot(page)).time).toBe(before.time);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.screenshot({path:`output/playwright/recovery-choice-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/recovery-choice-${viewport.width}.png`,animations:'disabled'});
   await page.locator('[data-upgrade="vitality"]').click();const result=await snapshot(page);expect(result.player.hp).toBe(57);expect(result.player.maxHp).toBe(120);expect(result.phase).toBe('playing');
   await scenario(page,'recovery-choice');await page.keyboard.press('3');expect((await snapshot(page)).player.hp).toBe(67);
   await scenario(page,'recovery-choice-full');await expect(page.locator('.upgrade-health')).toContainText('100 / 100');
@@ -1797,10 +1797,10 @@ for (const weapon of ['sword','ember','orbit']) test(`basic ${weapon} contact re
   await page.waitForTimeout(220);expect((await snapshot(page)).impacts).toEqual(paused.impacts);
   // Hide only the pause dialog for the visual fixture; simulation stays paused.
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-  await page.screenshot({path:`output/playwright/impact-${weapon}.png`});
+  await page.screenshot({path:`test-results/captures/impact-${weapon}.png`});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:`output/playwright/impact-${weapon}-reduced-mobile.png`});
+  await page.screenshot({path:`test-results/captures/impact-${weapon}-reduced-mobile.png`});
   expect((await snapshot(page)).time).toBe(paused.time);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='';});
   if(weapon!=='orbit') expect(await page.evaluate(()=>window.__contactAudio.length)).toBeGreaterThan(0);
@@ -1814,7 +1814,7 @@ test('sword animation reads as windup, strike and recovery while pause and reduc
     await scenario(page,`attack-pose-${stage}`);
     const state=await snapshot(page);expect(state.phase).toBe('paused');poses[stage]=state.attackPose;
     await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-    await page.screenshot({path:`output/playwright/weight-${stage}.png`});
+    await page.screenshot({path:`test-results/captures/weight-${stage}.png`});
     await page.waitForTimeout(100);expect((await snapshot(page)).attackPose).toEqual(state.attackPose);
     await page.locator('#overlay').evaluate(el=>{el.style.visibility='';});
   }
@@ -1840,9 +1840,9 @@ for(const [weapon,hz] of [['sword',2200],['ember',65],['orbit',1040]]) test(`evo
   }));
   expect((await snapshot(page)).impacts.some(e=>e.evolved)).toBe(true);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-  await page.screenshot({path:`output/playwright/weight-evolved-${weapon}.png`});
+  await page.screenshot({path:`test-results/captures/weight-evolved-${weapon}.png`});
   await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:`output/playwright/weight-evolved-${weapon}-mobile.png`});
+  await page.screenshot({path:`test-results/captures/weight-evolved-${weapon}-mobile.png`});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
@@ -1857,9 +1857,9 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844}]) test(`el
   const paused=await snapshot(page);expect(paused.phase).toBe('paused');expect(paused.eliteKills).toBe(1);expect(paused.player.hp).toBe(75);
   await page.waitForTimeout(150);expect((await snapshot(page)).eliteFinish).toEqual(paused.eliteFinish);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-  await page.screenshot({path:`output/playwright/weight-elite-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/weight-elite-${viewport.width}.png`});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.screenshot({path:`output/playwright/weight-elite-${viewport.width}-reduced.png`});
+  await page.screenshot({path:`test-results/captures/weight-elite-${viewport.width}-reduced.png`});
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='';});
   await page.getByRole('button',{name:'계속하기'}).click();
   await expect.poll(async()=>(await snapshot(page)).eliteFinish).toBe(null);
@@ -1873,13 +1873,13 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:320
   expect((await snapshot(page)).player.hp).toBe(92);
   await expect(page.locator('#hp-loss')).toHaveAttribute('style',/100%/);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-  await page.screenshot({path:`output/playwright/hurt-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/hurt-${viewport.width}.png`});
   const state=await snapshot(page);await page.waitForTimeout(150);
   expect((await snapshot(page)).hurtFeedback).toEqual(state.hurtFeedback);
   await page.emulateMedia({reducedMotion:'reduce'});
   expect((await snapshot(page)).hurtFeedback.pose).toEqual({});
   await expect(page.locator('#hp-loss')).toHaveAttribute('style',/92%/);
-  await page.screenshot({path:`output/playwright/hurt-reduced-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/hurt-reduced-${viewport.width}.png`});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='';});
   await page.getByRole('button',{name:'전투 계속하기'}).click();
@@ -1942,7 +1942,7 @@ test('long player damage labels fit the narrow HUD',async({page})=>{
   });
   expect(fits).toBe(true);
   await page.locator('#overlay').evaluate(el=>{el.style.visibility='hidden';});
-  await page.screenshot({path:'output/playwright/hurt-hound-320.png'});
+  await page.screenshot({path:'test-results/captures/hurt-hound-320.png'});
 });
 
 for (const viewport of [{width:1280,height:720},{width:320,height:740},{width:740,height:360}]) {
@@ -1962,7 +1962,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:740},{width:74
       expect((await snapshot(page)).pacing.remaining).toBe(paused.pacing.remaining);
       await page.getByRole('button',{name:'전투 계속하기'}).click();
       await expect.poll(async () => (await snapshot(page)).pacing.remaining).toBeLessThan(paused.pacing.remaining);
-      await page.screenshot({path:`output/playwright/${name}-${viewport.width}.png`});
+      await page.screenshot({path:`test-results/captures/${name}-${viewport.width}.png`});
     }
     await scenario(page,'pacing-boss');
     await expect(page.locator('#phase-label')).toHaveText('최후의 대결');
@@ -1983,7 +1983,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
   await page.keyboard.press('1');expect((await snapshot(page)).phase).toBe('preview');
   expect((await snapshot(page)).relics).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.screenshot({path:`output/playwright/reward-preview-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/reward-preview-${viewport.width}.png`});
   await page.getByRole('button',{name:'전장으로 돌아가기'}).click();
   await expect.poll(async()=>(await snapshot(page)).time).toBeGreaterThan(before.time);
   await page.getByRole('button',{name:'보상 보기'}).click();
@@ -2035,7 +2035,7 @@ for (const viewport of [{width:1280,height:720},{width:1280,height:600},{width:3
       const caption=await page.locator('.camp-stage-caption').boundingBox(), rosterBox=await roster.boundingBox();
       expect(caption.y+caption.height).toBeLessThanOrEqual(rosterBox.y+1);
     }
-    await page.screenshot({path:`output/playwright/polish-preparation-${viewport.width}x${viewport.height}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/polish-preparation-${viewport.width}x${viewport.height}.png`,animations:'disabled'});
     await page.locator('#start-game').click(); expect((await snapshot(page)).phase).toBe('playing');
   });
 }
@@ -2049,7 +2049,7 @@ test('all illustrated companions load, follow selection and keep motion optional
     await expect(portrait).toHaveAttribute('src',`/art/portrait-${id}-v1.webp`);
     await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth === 1024 && img.naturalHeight === 1536)).toBe(true);
     expect((await snapshot(page)).characterId).toBe(id);
-    await page.screenshot({path:`output/playwright/illustrated-${id}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/illustrated-${id}.png`,animations:'disabled'});
   }
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('[data-character="ash"]').click();
@@ -2065,18 +2065,18 @@ test('original collection art reveals real discoveries and the result links to t
   await expect(page.locator('.collection-illustration.is-silhouette')).toHaveCount(19);
   await page.locator('[data-codex-entry="relic:bell"]').click();
   await expect(page.locator('.codex-detail .collection-illustration')).toHaveClass(/is-silhouette/);
-  await page.screenshot({path:'output/playwright/polish-codex-locked.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/polish-codex-locked.png',animations:'disabled'});
   await page.keyboard.press('Escape');
   await scenario(page,'record-experiment');
   await expect(page.locator('.earned-rewards [data-result-entry^="branch:"], .earned-rewards [data-result-entry^="evolution:"], .earned-rewards [data-result-entry^="relic:"]')).toHaveCount(3);
   await expect(page.locator('.earned-rewards .collection-illustration.is-silhouette')).toHaveCount(0);
-  await page.screenshot({path:'output/playwright/polish-discovery-result.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/polish-discovery-result.png',animations:'disabled'});
   await page.locator('[data-result-entry="branch:sweep"]').click();
   await expect(page.locator('[data-codex-entry="branch:sweep"]')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('[data-codex-entry="branch:sweep"]')).toBeFocused();
   await expect(page.locator('.codex-detail .collection-illustration')).not.toHaveClass(/is-silhouette/);
   expect((await snapshot(page)).profile.runs).toBe(1);
-  await page.screenshot({path:'output/playwright/polish-codex-discovered.png',animations:'disabled'});
+  await page.screenshot({path:'test-results/captures/polish-codex-discovered.png',animations:'disabled'});
   await page.keyboard.press('Escape'); await page.locator('#restart-game').click();
   expect((await snapshot(page)).ranks.sweep).toBe(0);
 });
@@ -2089,7 +2089,7 @@ for (const [name,key] of [['evolution','dawn'],['evolution-comet','comet'],['evo
     const frozen = await snapshot(page);
     await page.waitForTimeout(150); expect((await snapshot(page)).celebration).toEqual(frozen.celebration);
     await page.locator('#overlay').evaluate(el=>el.style.visibility='hidden');
-    await page.screenshot({path:`output/playwright/polish-evolution-${key}.png`});
+    await page.screenshot({path:`test-results/captures/polish-evolution-${key}.png`});
     await page.emulateMedia({reducedMotion:'reduce'});
     // MediaQueryList updates may reach existing objects on the next frame (WebKit/Firefox).
     await expect.poll(async()=>(await snapshot(page)).celebration?.shards).toBe(0);
@@ -2135,7 +2135,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:32
   await expect(page.locator('[data-result-preparation="keepsake"]')).toBeInViewport({ratio:1});
   await expect(page.locator('#restart-game')).toBeInViewport({ratio:1});
   await expect(page.locator('#camp-game')).toBeInViewport({ratio:1});
-  await page.screenshot({path:`output/playwright/earned-result-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/earned-result-${viewport.width}.png`,animations:'disabled'});
   const before=await snapshot(page);
   await page.locator('[data-result-preparation="keepsake"]').click();
   await expect(page.locator('#prepare-tab-keepsake')).toHaveAttribute('aria-selected','true');
@@ -2203,7 +2203,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:32
   expect(await page.locator('#panel').evaluate(el=>el.scrollTop)).toBe(0);
   expect(await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight)).toBe(0);
   expect((await snapshot(page)).time).toBe(frozen.time);
-  await page.screenshot({path:`output/playwright/choices-polish-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/choices-polish-${viewport.width}.png`,animations:'disabled'});
   await page.locator('[data-reroll]').click();
   await expect(page.locator('.reroll-row')).toContainText('후보가 바뀌었어요.');
  });
@@ -2303,7 +2303,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:32
     const after=await snapshot(page);
     expect(after.time).toBe(before.time); expect(after.ranks).toEqual(before.ranks); expect(after.profile).toEqual(before.profile);
     expect(after.phase).toBe('paused');
-    await page.screenshot({path:`output/playwright/journey-settings-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/journey-settings-${viewport.width}.png`});
     await page.locator('#resume-game').click();
     await expect.poll(async()=>(await snapshot(page)).time).toBeGreaterThan(before.time);
     await reload(page);
@@ -2322,7 +2322,7 @@ test('journey growth context reflects current ranks and a ready evolution',async
   await expect(page.locator('.growth-recipe')).toContainText('조건 완성 · 이번 선택에서 진화하세요');
   await expect(page.locator('.growth-recipe .recipe-parts')).toHaveCount(0);
   await expect(page.locator('[data-upgrade="dawn"] .pick-label')).toContainText('지금 진화하기');
-  await page.screenshot({path:'output/playwright/journey-growth.png'});
+  await page.screenshot({path:'test-results/captures/journey-growth.png'});
   await page.locator('[data-upgrade="dawn"]').click();
   await page.locator('[data-inspect-weapon="sword"]').click();
   await expect(page.locator('[data-build-weapon="sword"]')).toContainText('진화 완료');
@@ -2375,7 +2375,7 @@ for(const viewport of [{width:320,height:568},{width:740,height:360}]) {
     await page.locator('[data-upgrade="heal"]').scrollIntoViewIfNeeded();
     await expect(page.locator('[data-upgrade="heal"]')).toBeInViewport();
     expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-    await page.screenshot({path:`output/playwright/benchmark-growth-${viewport.width}.png`,animations:'disabled'});
+    await page.screenshot({path:`test-results/captures/benchmark-growth-${viewport.width}.png`,animations:'disabled'});
     await page.locator('[data-upgrade="heal"]').click();
     expect((await snapshot(page)).phase).toBe('playing');
   });
@@ -2437,7 +2437,7 @@ test.describe('combined combat HUD priorities', () => {
         const messages = await page.locator('.combat-messages').boundingBox();
         expect(messages.y + messages.height, 'warnings leave the central player visible').toBeLessThan(viewport.height * .43);
       }
-      await page.screenshot({path:`output/playwright/hud-stack-${viewport.width}.png`});
+      await page.screenshot({path:`test-results/captures/hud-stack-${viewport.width}.png`});
       await page.locator('#pause').click();
       const paused=await snapshot(page);await page.waitForTimeout(150);
       expect((await snapshot(page)).time).toBe(paused.time);
@@ -2557,7 +2557,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:568},{width:74
   await expect(page.locator('.earned-rewards')).toHaveCount(0);
   await expect(reward).toHaveCount(1);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/result-secondary-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/result-secondary-${viewport.width}.png`});
   await reward.click();
   await expect(page.locator('.codex-detail h2')).toHaveText('별자리 궤도');
   expect((await snapshot(page)).profile).toEqual(before.profile);
@@ -2579,7 +2579,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:568},{width:74
   await expect(page.locator('.result-earned')).toContainText('새 발견 3');
   const before=await snapshot(page);
   const rewards=[['branch:sweep','반월 검법'],['evolution:dawn','여명의 검'],['relic:fang','왕을 노리는 송곳니'],['companion:grove','룬 수호자']];
-  await page.screenshot({path:`output/playwright/result-ledger-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/result-ledger-${viewport.width}.png`});
   for(const [id,name] of rewards) {
    const item=page.locator(`.earned-rewards [data-result-entry="${id}"]`);
    await expect(item).toHaveCount(1);await item.scrollIntoViewIfNeeded();
@@ -2675,7 +2675,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) for (co
   await page.setViewportSize(viewport);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await scenario(page,name);
-  await page.screenshot({path:`output/playwright/field-choice-${name}-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/field-choice-${name}-${viewport.width}.png`,animations:'disabled'});
   const before=await snapshot(page);
   await page.locator(`[${selector}="${key}"]`).click();
   const chosen=await snapshot(page);
@@ -2712,7 +2712,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
   await expect(plan).toHaveCount(1); await expect(page.locator('.next-experiment')).toHaveCount(1);
   const result=await snapshot(page);
   if(viewport.width===1280) await expect(plan.locator('[data-experiment]')).toBeInViewport();
-  await page.screenshot({path:`output/playwright/field-result-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/field-result-${viewport.width}.png`,animations:'disabled'});
   await plan.locator('[data-experiment]').click();
   const ready=await snapshot(page);expect(ready.phase).toBe('ready');expect(ready.experiment).toBe('duelist');expect(ready.ranks.duelist).toBe(0);
   expect(ready.profile.runs).toBe(result.profile.runs); expect(ready.profile.history).toEqual(result.profile.history);
@@ -2743,11 +2743,11 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:640
   expect(Math.min(nav.right,tools.right)-Math.max(nav.left,tools.left)<=0||Math.min(nav.bottom,tools.bottom)-Math.max(nav.top,tools.top)<=0).toBe(true);
   expect(start.height).toBeGreaterThanOrEqual(44);expect(geometry.outer).toEqual([0,0]);
   await expect(page.locator('[data-character="ash"]')).toHaveAttribute('aria-pressed','true');
-  await page.screenshot({path:`output/playwright/outpost-lobby-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/outpost-lobby-${viewport.width}.png`,animations:'disabled'});
   const before=await snapshot(page);
   await page.locator('[data-open-codex]').click();
   await expect(page.locator('.codex-workspace')).toBeVisible();
-  await page.screenshot({path:`output/playwright/outpost-codex-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/outpost-codex-${viewport.width}.png`,animations:'disabled'});
   await page.locator('[data-close-codex]').click();
   expect((await snapshot(page)).profile).toEqual(before.profile);
   await expect(page.locator('#start-game')).toBeInViewport({ratio:1});
@@ -2783,7 +2783,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
    const hint=await page.locator('.camp-mission small').evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
    expect(hint.width).toBeLessThanOrEqual(hint.client+1);
   }
-  await page.screenshot({path:`output/playwright/camp-selection-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/camp-selection-${viewport.width}.png`,animations:'disabled'});
  });
 }
 
@@ -2864,7 +2864,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:640
   await page.getByRole('button',{name:'전투 계속하기',exact:true}).click();
   await expect(page.locator('#burst')).toBeEnabled({timeout:6000});
   expect((await snapshot(page)).burst.uses).toBe(1);
-  await page.screenshot({path:`output/playwright/breakthrough-ready-${viewport.width}.png`,animations:'disabled'});
+  await page.screenshot({path:`test-results/captures/breakthrough-ready-${viewport.width}.png`,animations:'disabled'});
  });
 }
 
@@ -2921,7 +2921,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:320
    await card.scrollIntoViewIfNeeded();await expect(card).toBeInViewport({ratio:.5});
    expect(await card.locator('.upgrade-change').evaluate(el=>el.scrollHeight===el.clientHeight)).toBe(true);
    expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-   await page.screenshot({path:`output/playwright/blade-growth-${rank}-${viewport.width}.png`});
+   await page.screenshot({path:`test-results/captures/blade-growth-${rank}-${viewport.width}.png`});
    await card.press('Enter');expect((await snapshot(page)).ranks.sword).toBe(rank);
    expect((await snapshot(page)).phase).toBe('playing');await expect(page.locator('#reward-notice')).toContainText(text);
    await page.keyboard.press('Escape');const paused=await snapshot(page);await page.waitForTimeout(80);expect((await snapshot(page)).time).toBe(paused.time);
@@ -2953,7 +2953,7 @@ for(const width of [1280,390,320,740]) for(const family of ['ember','orbit']) fo
   await card.scrollIntoViewIfNeeded();await expect(card).toBeInViewport({ratio:.5});
   expect(await card.locator('.upgrade-change').evaluate(el=>el.clientHeight===el.scrollHeight)).toBe(true);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/secondary-growth-${family}-${rank}-${width}.png`});
+  await page.screenshot({path:`test-results/captures/secondary-growth-${family}-${rank}-${width}.png`});
   await card.press('Enter');expect((await snapshot(page)).ranks[family]).toBe(rank);await expect(page.locator('#reward-notice')).toContainText(text);
   await page.keyboard.press('Escape');await expect(page.locator('.field-loadout')).toContainText(family==='ember'?'도약마다 피해는 절반':'멈추면 원형');
  });
@@ -2965,7 +2965,7 @@ test('moving rune heads use the physical stretched geometry and freeze with the 
  await page.keyboard.up('d');await page.keyboard.press('Escape');
  const frozen=await snapshot(page);expect(frozen.orbitShape.yy).toBeLessThan(.75);expect(frozen.orbitHeads).toHaveLength(4);
  await page.waitForTimeout(80);expect((await snapshot(page)).orbitHeads).toEqual(frozen.orbitHeads);
- await page.screenshot({path:'output/playwright/moving-rune-physical.png'});
+ await page.screenshot({path:'test-results/captures/moving-rune-physical.png'});
  await page.keyboard.press('Escape');await expect.poll(async()=>(await snapshot(page)).orbitShape.xx).toBeLessThan(1.02);
 });
 
@@ -2993,7 +2993,7 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
   expect(Math.abs(followup.boss.pattern.angle-recovery.boss.pattern.angle)).toBeGreaterThan(.5);
   expect(followup.thorns).toBe(0);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/boss-pair-warning-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/boss-pair-warning-${viewport.width}.png`});
   await page.keyboard.press('Escape');await expect.poll(async()=>(await snapshot(page)).thorns).toBeGreaterThan(0);
   await expect(page.locator('#boss-caption')).toContainText('가시 잔류');
  });
@@ -3009,7 +3009,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844}]) {
   await expect(page.locator('#phase-label')).toContainText('무리 돌파');
   await page.waitForTimeout(300);
   expect((await snapshot(page)).time).toBeGreaterThan(before.time);
-  await page.screenshot({path:`output/playwright/march-front-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/march-front-${viewport.width}.png`});
   await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'전투 계속하기',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
  });
@@ -3063,7 +3063,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
   await page.keyboard.press('e');await page.waitForTimeout(80);
   expect((await snapshot(page)).signature).toEqual(paused.signature);expect((await snapshot(page)).time).toBe(paused.time);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/manual-signature-${character}-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/manual-signature-${character}-${viewport.width}.png`});
  });
 }
 for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740,height:360}]) {
@@ -3078,7 +3078,7 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
   const collected=await snapshot(page);expect(collected.gems).toBe(239);expect(collected.level).toBe(drop.level);
   await page.waitForTimeout(80);expect((await snapshot(page)).xp).toBe(2);
   expect(await page.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,y:document.documentElement.scrollHeight-innerHeight}))).toEqual({x:0,y:0});
-  await page.screenshot({path:`output/playwright/local-loot-cap-${viewport.width}.png`});
+  await page.screenshot({path:`test-results/captures/local-loot-cap-${viewport.width}.png`});
  });
 }
 test.describe('manual signature touch input',()=>{
@@ -3231,12 +3231,12 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await expect(page.locator('#notice')).toContainText('적의 공격에는 다른 적도 맞아요');
     const after=await snapshot(page);expect(after.player.hp).toBe(after.player.maxHp);expect(after.kills).toBe(9);expect(after.lured.best).toBe(9);
     expect(await overflow(page)).toEqual({x:0,y:0});
-    await page.screenshot({path:`output/playwright/lure-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/lure-${viewport.width}.png`});
   });
   test(`openings wear a gold ring that closes when the moment is over at ${viewport.width}`,async({page})=>{
     await page.setViewportSize(viewport);if(viewport.width===740)await page.emulateMedia({reducedMotion:'reduce'});
     await scenario(page,'openings');expect(await goldRings(page)).toBeGreaterThan(0);await expect.poll(()=>goldPaint(page)).toBeGreaterThan(120);
-    await page.screenshot({path:`output/playwright/openings-${viewport.width}.png`});
+    await page.screenshot({path:`test-results/captures/openings-${viewport.width}.png`});
     await expect.poll(()=>goldRings(page),{timeout:6000}).toBe(0);
   });
   test(`the sovereign of the giants' night warns before it brings the ground down at ${viewport.width}`,async({page})=>{
@@ -3244,13 +3244,13 @@ for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:740
     await expect(page.locator('#boss-caption')).toContainText('내려찍기 예고');
     await expect.poll(async()=>(await snapshot(page)).boss.pattern?.kind).toBe('quake');
     const warned=await snapshot(page);expect(warned.damageTaken.quake).toBe(0);expect(warned.boss.pattern.spots).toHaveLength(3);
-    await page.screenshot({path:`output/playwright/quake-${viewport.width}.png`});expect(await overflow(page)).toEqual({x:0,y:0});
+    await page.screenshot({path:`test-results/captures/quake-${viewport.width}.png`});expect(await overflow(page)).toEqual({x:0,y:0});
   });
   test(`a lantern mushroom announces itself and freezes with the rest of the forest at ${viewport.width}`,async({page})=>{
     await page.setViewportSize(viewport);await scenario(page,'wisp');
     await expect.poll(async()=>(await snapshot(page)).wisps).toBe(1);
     await expect(page.locator('#notice')).toContainText('등불 버섯 발견');
-    await page.screenshot({path:`output/playwright/wisp-${viewport.width}.png`});expect(await overflow(page)).toEqual({x:0,y:0});
+    await page.screenshot({path:`test-results/captures/wisp-${viewport.width}.png`});expect(await overflow(page)).toEqual({x:0,y:0});
   });
   test(`the result counts what was lured and what fell into an opening at ${viewport.width}`,async({page})=>{
     await page.setViewportSize(viewport);await scenario(page,'lured-result');
