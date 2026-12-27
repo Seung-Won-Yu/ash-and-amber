@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "qa:survivor": "node --test scripts/survivor-*.test.mjs && playwright test --config scripts/playwright-survivor.config.mjs",
-    "qa:survivor:production": "node scripts/survivor-production-smoke.mjs",
-    "qa:survivor:fullrun": "node scripts/survivor-fullrun.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "qa:survivor:progression": "node scripts/survivor-progression-balance.mjs && playwright test --config scripts/playwright-survivor-progression.config.mjs"
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test --config tests/browser/playwright.config.mjs",
+    "test:production": "node tests/production.mjs",
+    "test:fullrun": "node scripts/fullrun.mjs",
+    "test:progression": "node scripts/progression-balance.mjs && playwright test --config tests/browser/progression.config.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",

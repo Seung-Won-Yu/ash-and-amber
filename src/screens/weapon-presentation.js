@@ -1,0 +1,40 @@
+import { EVOLUTIONS, UPGRADE_META, canEvolve } from '../rules/game.js';
+import { SPECIALIZATIONS, specializationFor } from '../rules/expansion.js';
+import { emberHops } from '../rules/ember-chain.js';
+import { landingComboHint } from '../rules/landing-combo.js';
+
+export const WEAPON_FAMILIES = ['sword', 'ember', 'orbit'];
+
+// The same chosen weapon identity follows the player from a growth card to the HUD.
+// Reading it never grants an upgrade, a discovery, or a combat effect.
+export function weaponPresentation(game, family) {
+  if (!WEAPON_FAMILIES.includes(family)) return null;
+  const branch = specializationFor(game, family) ?? null;
+  const evolution = Object.keys(EVOLUTIONS).find(key => EVOLUTIONS[key].weapon === family && game.ranks[key]) ?? null;
+  const art = evolution ?? branch ?? family;
+  const meta = UPGRADE_META[art];
+  const name = UPGRADE_META[evolution ?? family].name;
+  const rank = game.ranks[family];
+  const ready = !evolution && Object.keys(EVOLUTIONS).some(key => EVOLUTIONS[key].weapon === family && canEvolve(game, key));
+  return {
+    family, rank, branch, evolution, art, name, ready,
+    color: meta.color,
+    description: (evolution === 'comet' && branch === 'wildfire'
+      ? '불이 붙는 전투법을 유지하고 지속 피해를 키워요.'
+      : meta.description) + (family==='ember' && rank>=3
+        ? ` 보조 불씨는 새 적 ${emberHops(rank)}명까지 도약해요. 도약마다 피해는 절반이며 폭발은 반복하지 않아요.`
+        : family==='orbit' && rank>=3 ? ` 이동 중 앞뒤 궤도는 ${rank>=5?'55':'30'}% 길어지고 옆은 ${rank>=5?'40':'25'}% 좁아져요. 멈추면 원형으로 돌아와요.` : '')
+        + (rank && landingComboHint(game,family) ? ` ${landingComboHint(game,family)}.` : ''),
+    stage: evolution ? 'evolved' : branch ? 'specialized' : 'basic',
+    stageLabel: evolution ? '진화' : ready ? '진화 가능' : branch ? '전투법' : '',
+    branchName: branch ? SPECIALIZATIONS[branch].name : '',
+    label: `${name} ${rank}단계${branch ? ` · ${SPECIALIZATIONS[branch].name}` : ''}${ready ? ' · 진화 가능' : ''}`
+  };
+}
+
+export function weaponLoadout(game) {
+  return WEAPON_FAMILIES.map(family => weaponPresentation(game, family));
+}
+
+// Include the permanent fork even when the base rank hasn't changed.
+export const weaponBeltKey = loadout => loadout.map(w => `${w.family}:${w.rank}:${w.branch ?? ''}:${w.evolution ?? ''}:${w.ready}`).join('|');

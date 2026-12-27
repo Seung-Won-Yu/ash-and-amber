@@ -14,11 +14,11 @@ No font CDN or runtime external network dependency is used.
 
 `ash-interface-extra.woff2` (4.6 KB) holds only the missing syllables, joined from the static
 Noto Sans KR Regular, Bold and Black weights into one 400-900 axis under the same OFL license.
-After changing Korean UI copy, rebuild it; `scripts/survivor-font-hangul.txt` lists what both
+After changing Korean UI copy, rebuild it; `scripts/font-hangul.txt` lists what both
 files cover and a unit test fails when new copy uses anything else.
 
 ```sh
-python3 scripts/build-survivor-font-extra.py /folder/with/NotoSansKR-static-ttf
+python3 scripts/build-font-extra.py /folder/with/NotoSansKR-static-ttf
 ```
 
 The earlier `ash-journal-700.woff2` remains available for historical journal UI.
@@ -30,9 +30,9 @@ Asset authoring requires Python `fonttools[woff]`; normal builds/play do not.
 To recut the main face from the licensed upstream source:
 
 ```sh
-python3 scripts/build-survivor-font.py '/path/to/NotoSansKR[wght].ttf' --variable --output public/fonts/ash-interface-variable.woff2
+python3 scripts/build-font.py '/path/to/NotoSansKR[wght].ttf' --variable --output public/fonts/ash-interface-variable.woff2
 ```
 
-The script reads the survivor JavaScript and HTML, preserves deterministic
+The script reads the game's JavaScript and HTML, preserves deterministic
 timestamps and checks complete source Hangul coverage. Its original no-option
 command still builds the static journal face at weight 700.

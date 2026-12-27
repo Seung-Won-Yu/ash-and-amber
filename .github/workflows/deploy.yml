@@ -36,16 +36,16 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
 
-      - name: Install browser for smoke QA
+      - name: Install browser for tests
         run: npx playwright install --with-deps chromium
 
-      - name: Run survivor QA
-        run: npm run qa:survivor
+      - name: Test the game
+        run: npm test
         env:
           CI: 'true'
 
-      - name: Verify survivor Pages build
-        run: npm run qa:survivor:production
+      - name: Test the Pages build
+        run: npm run test:production
         env:
           CI: 'true'
           GITHUB_PAGES: 'true'
