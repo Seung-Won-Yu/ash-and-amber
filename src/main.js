@@ -133,11 +133,11 @@ function showDeparture() {
   button.querySelector('.depart-label').textContent = waiting ? `숲길을 여는 중 ${Math.round(progress * 100)}%` : '숲에 들어가기';
 }
 // A departure pressed early leaves by itself; nobody has to press twice. It
-// never leaves without the player watching: another companion, the settings or
-// another window calls it off.
+// never leaves without the player watching: choosing another companion, opening
+// the settings or turning to another window calls it off at once.
 function settleDeparture() {
   if (!departing || !canDepart()) return showDeparture();
-  if (game.phase === 'ready' && campView === 'prepare' && !settings.isOpen) start(); else stayInCamp();
+  if (game.phase === 'ready' && campView === 'prepare') start(); else stayInCamp();
 }
 function stayInCamp() {
   departing = false;
@@ -304,7 +304,7 @@ function bindAppTools() {
       if (status) status.textContent = '이 브라우저에서 전체 화면을 열 수 없어요.';
     }
   };
-  $('panel').querySelector('[data-app-settings]').onclick = event => settings.open(event.currentTarget);
+  $('panel').querySelector('[data-app-settings]').onclick = event => { stayInCamp(); settings.open(event.currentTarget); };
 }
 function bindPauseTabs() {
   const tabs = [...$('panel').querySelectorAll('[data-pause-tab]')];

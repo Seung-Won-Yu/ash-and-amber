@@ -1393,11 +1393,10 @@ test('a departure waiting for a painting is called off by another companion, the
     // Looking away while it waits.
     await page.locator('[data-character="ember"]').click(); await page.locator('#start-game').click(); await expect(waiting).toBeVisible();
     await page.evaluate(() => window.dispatchEvent(new Event('blur'))); await expect(waiting).toHaveCount(0);
-    // The settings are open when the painting arrives.
+    // Opening the settings, however late the painting then arrives.
     await page.locator('#start-game').click(); await expect(waiting).toBeVisible();
-    await page.locator('[data-app-settings]').click();
-    gates['hero-ember-motion-v1'](); await page.waitForTimeout(700); expect(await phase()).toBe('ready');
-    await page.keyboard.press('Escape'); await expect(waiting).toHaveCount(0);
+    await page.locator('[data-app-settings]').click(); await expect(waiting).toHaveCount(0);
+    await page.keyboard.press('Escape'); await expect(page.locator('.app-settings')).toHaveCount(0);
   } finally { Object.values(gates).forEach(open => open()); }
   await artReady(page); expect(await phase()).toBe('ready');
   await page.locator('#start-game').click(); await expect.poll(phase).toBe('playing');

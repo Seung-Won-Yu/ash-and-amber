@@ -8,13 +8,12 @@
 <section class="actors"><article><h2>잿빛 검사</h2><canvas id="ash" aria-label="검사 동작"></canvas><output id="ash-state"></output></article><article><h2>불씨술사</h2><canvas id="ember" aria-label="불씨술사 동작"></canvas><output id="ember-state"></output></article><article><h2>룬 수호자</h2><canvas id="grove" aria-label="수호자 동작"></canvas><output id="grove-state"></output></article><article><h2>숲 사냥개</h2><canvas id="hound" aria-label="사냥개 동작"></canvas><output id="hound-state"></output></article><article><h2>숲거인</h2><canvas id="giant" aria-label="거인 동작"></canvas><output id="giant-state"></output></article><article><h2>재의 군주</h2><canvas id="boss" aria-label="군주 동작"></canvas><output id="boss-state"></output></article></section>
 <footer><button id="pause">일시정지</button><label><input id="reduced" type="checkbox">동작 줄이기</label><label><input id="flip" type="checkbox">왼쪽 보기</label><a href="/">실제 게임으로 →</a></footer>
 </main><script type="module">
-import {loadArt} from '../../../src/draw/render.js';
-import {createActorPainter} from '../../../src/draw/actor-art.js';
+import {createArt} from '../../../src/draw/render.js';
 import {companionFrame,creatureFrame,remnantFrame,bossFrame,bossRemnantFrame} from '../../../src/draw/actor-animation.js';
 import {createGame} from '../../../src/rules/game.js';
 import {HOUND,GIANT} from '../../../src/rules/enemies.js';
 import {BOSS} from '../../../src/rules/boss.js';
-const art=await loadArt(new URL('../../../../',location.href).pathname),draw=createActorPainter(art.motion),game=createGame(42);
+const art=await createArt(new URL('../../../',location.href).pathname).rest(),draw=art.actor,game=createGame(42);
 let mode='walk',paused=false,time=0,last=0;
 for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{mode=button.dataset.mode;time=0;for(const item of document.querySelectorAll('[data-mode]'))item.setAttribute('aria-pressed',String(item===button));};
 document.querySelector('#pause').onclick=event=>{paused=!paused;event.target.textContent=paused?'재생':'일시정지';};
