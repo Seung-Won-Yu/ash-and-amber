@@ -118,7 +118,7 @@
 .hud-shell .encounter-hud > div { min-width: 0; }
 .hud-shell .encounter-hud button { grid-column: 2; grid-row: 1; min-height: 44px; padding: 5px 8px; margin: 0; }
 .hud-shell .encounter-hud button:is(:hover,:focus-visible) { background: #354f62; }
-.reward-notice { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 9px; animation: reward-arrive .24s ease-out; }
+.reward-notice { grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 9px; animation: reward-arrive .24s ease-out; }
 .receipt-art svg { width: 40px; height: 40px; }
 .reward-notice small, .reward-notice strong, .reward-notice > span > span { display: block; }
 .reward-notice small { margin-bottom: 2px; }
@@ -131,7 +131,7 @@
   .reward-notice { grid-template-columns: 28px minmax(0,1fr); }
   .receipt-art svg { width: 27px; height: 27px; }
 }
-.receipt-check { color: #567444; font-size: 18px; }
+.receipt-check { color: #567444; font-size: 17px; }
 .reward-notice[data-kind='recovery'] { border-left-color: #d7a08a; }
 .reward-notice[data-kind='specialization'] { border-left-color: #dbac71; }
 .hud-shell .reward-notice :is(small,span > span) { color: var(--ui-muted); }
@@ -273,7 +273,7 @@
   text-shadow: var(--night-shade);
 }
 .hud-shell .boss-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 6px; line-height: 1.3; }
-.hud-shell .boss-heading strong { order: -1; color: var(--ui-ink); font: 850 18px/1.3 var(--ui-font); letter-spacing: -.03em; }
+.hud-shell .boss-heading strong { order: -1; color: var(--ui-ink); font: 850 17px/1.3 var(--ui-font); letter-spacing: -.03em; }
 .hud-shell .boss-heading > span { display: block; color: #ffc3a4; font: 700 12px/1.3 var(--ui-font); }
 .hud-shell #boss-health { height: 10px; border-radius: 5px; background: #06101ad9; box-shadow: 0 0 0 1px #ffc3a440; }
 .hud-shell #boss-health i:first-child { background: linear-gradient(#ff8f63, #c8402b); }
@@ -452,7 +452,7 @@
   .hud-shell .health-meta small.is-hurt { overflow: hidden; text-overflow: ellipsis; }
   .hud-shell .health-pocket .health { height: 7px; }
   .hud-shell .clock-pocket { min-width: 64px; width: 64px; gap: 1px; }
-  .hud-shell .clock-pocket > strong { font-size: 27px; }
+  .hud-shell .clock-pocket > strong { font-size: 28px; }
   .hud-shell .clock-pocket > :is(span, small) { font-size: 11px; line-height: 1.3; white-space: nowrap; }
   /* Sound stays one tap away, inside pause. */
   .hud-shell .hud-actions #sound { display: none; }
@@ -500,7 +500,7 @@
     transform: translateX(-50%);
   }
   .has-boss .clock-pocket { text-align: right; position: absolute; top: 0; right: 56px; width: auto; min-width: 0; justify-items: end; }
-  .has-boss .clock-pocket > strong { font-size: 22px; }
+  .has-boss .clock-pocket > strong { font-size: 20px; }
   .has-boss .clock-pocket > span { display: block; }
   .hud-side { grid-template-columns: 40px minmax(0, 236px); }
   .hud-side .encounter-hud:has(button:not([hidden])) { grid-template-columns: minmax(0, 1fr) 68px; }
@@ -544,7 +544,6 @@ body:has(#coach:not([hidden])) .evolution-hint { visibility: hidden; }
     padding: 10px 18px;
     border-radius: 20px;
     text-align: center;
-    text-wrap: balance;
   }
   .hud-side .notice.show { z-index: 1; }
   #hud:has(.notice.show) #coach { translate: -50% -58px; }

@@ -88,7 +88,7 @@
   font: 750 13px/1.5 var(--ui-font);
   letter-spacing: 0;
 }
-.panel:is(.phase-paused, .phase-event, .phase-preview) h1 { margin: 0; font: 850 32px/1.3 var(--ui-font); }
+.panel:is(.phase-paused, .phase-event, .phase-preview) h1 { margin: 0; font: 850 34px/1.3 var(--ui-font); }
 .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-lead {
   max-width: none;
   margin: 4px 0 0;
@@ -125,7 +125,7 @@
 .panel .field-weapons { gap: 12px; }
 .panel .field-weapon { padding: 16px; border: 0; border-radius: 14px; background: #1b2d3c; }
 .panel .field-weapon-heading svg { width: 48px; height: 48px; }
-.panel .field-weapon h3 { color: var(--ui-ink); font: 850 17px/1.4 var(--ui-font); }
+.panel .field-weapon h3 { color: var(--ui-ink); font: 850 15px/1.4 var(--ui-font); }
 .panel .field-weapon :is(small, p, .field-weapon-heading span) { font: 500 12px/1.6 var(--ui-font); }
 .panel .build-summary { padding: 16px; border: 0; border-radius: 12px; background: #1b2d3c; }
 .panel .build-summary p { font: 500 13px/1.7 var(--ui-font); }
@@ -149,20 +149,20 @@
 }
 @media (max-width: 680px) {
   .panel:is(.phase-paused, .phase-event, .phase-preview) { padding: 22px 18px 18px; border-radius: 18px; }
-  .panel:is(.phase-paused, .phase-event, .phase-preview) h1 { font-size: 25px; }
+  .panel:is(.phase-paused, .phase-event, .phase-preview) h1 { font-size: 24px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-lead { font-size: 13px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-actions { margin-top: 14px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-actions :is(.primary, .secondary) {
     min-height: 54px;
     padding: 8px 12px;
-    font-size: 16px;
+    font-size: 17px;
   }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-actions .secondary { font-size: 14px; }
   .panel .encounter-deadline { margin-top: 12px; }
 }
 @media (max-height: 570px) and (orientation: landscape) {
   .panel:is(.phase-paused, .phase-event, .phase-preview) { padding: 14px 20px; }
-  .panel:is(.phase-paused, .phase-event, .phase-preview) h1 { font-size: 21px; }
+  .panel:is(.phase-paused, .phase-event, .phase-preview) h1 { font-size: 20px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-lead { font-size: 12px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-actions { margin-top: 10px; }
   .panel:is(.phase-paused, .phase-event, .phase-preview) .panel-actions :is(.primary, .secondary) {

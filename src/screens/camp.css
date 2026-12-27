@@ -50,7 +50,7 @@
 }
 .camp-objective > small, .camp-objective .experiment-plan > small { font-size: 11px; letter-spacing: .04em; }
 .camp-objective .experiment-plan { margin: 0; padding: 0; border: 0; background: transparent; }
-.camp-objective .experiment-plan > strong { font-size: 18px; }
+.camp-objective .experiment-plan > strong { font-size: 17px; }
 .camp-objective .experiment-plan > p { font-size: 11px; line-height: 1.65; margin: 7px 0; }
 .camp-objective .experiment-plan .secondary { min-height: 44px; padding: 7px 12px; font-size: 11px; }
 .keepsake-art { display: grid; place-items: center; }
@@ -178,7 +178,7 @@
 .camp-controls .inheritance-selection, .camp-controls :is(.departure-kit,.vow-selection) { margin: 0; padding: 0; border: 0; }
 .camp-controls .companion-detail { display: block; margin: 18px 0 0; padding: 0; }
 .companion-detail summary { width: 100%; }
-.camp-controls .companion-detail strong { display: block; color: var(--ui-ink); font-family: var(--display); font-size: 16px; }
+.camp-controls .companion-detail strong { display: block; color: var(--ui-ink); font-family: var(--display); font-size: 15px; }
 .camp-controls .camp-objective { margin: 0 0 20px; padding: 13px 15px; border-left: 3px solid #a99359; background: #a8986110; margin-top: 16px; }
 .camp-mission { border-radius: 0; }
 .camp-mission > span { flex-shrink: 0; }
@@ -285,7 +285,7 @@
 }
 .is-camp:has(.camp-journal:not([hidden])) .camp-stage :is(.camp-night,.companion-roster,.camp-mastery-link,.camp-stage-note) { display: none; }
 .is-camp:has(.camp-journal:not([hidden])) .camp-stage-caption { align-items: center; }
-.is-camp:has(.camp-journal:not([hidden])) .camp-stage-caption strong { font-size: 25px; }
+.is-camp:has(.camp-journal:not([hidden])) .camp-stage-caption strong { font-size: 24px; }
 .is-camp:has(.camp-journal:not([hidden])) .camp-stage-caption :is(small,span,.departure-stats) { display: none; }
 .is-camp .storage-note { position: absolute; top: 64px; left: 0; right: 0; z-index: 5; padding: 8px 12px; color: #ffe0c2; background: #593d2cf0; }
 @media (max-width: 1050px) and (min-width: 681px) and (min-height: 571px) {
@@ -361,7 +361,7 @@
 /* Tonight's forest is written in the open sky beside the moon. */
 .is-camp .camp-night { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; z-index: 1; display: grid; gap: 2px; margin: 34px 0 0; max-width: 288px; text-align: right; text-wrap: balance; text-shadow: var(--night-shade); }
 .is-camp .camp-night small { color: var(--ui-cold); font: 700 12px/1.4 var(--ui-font); }
-.is-camp .camp-night strong { color: var(--ui-ink); font: 850 26px/1.3 var(--ui-font); letter-spacing: -.04em; }
+.is-camp .camp-night strong { color: var(--ui-ink); font: 850 24px/1.3 var(--ui-font); letter-spacing: -.04em; }
 .is-camp .camp-night span { color: var(--ui-muted); font: 500 13px/1.55 var(--ui-font); }
 /* On a short window the companion list reaches that sky, so the note moves across. */
 @media (max-height: 820px) {
@@ -593,7 +593,7 @@
 .is-camp .camp-departure .primary:active { transform: scale(.98); box-shadow: 0 0 20px #f1bf714d; }
 .is-camp .camp-departure .primary .depart-label { position: relative; display: inline; }
 /* While the forest is still arriving, the button itself fills up. */
-.is-camp .camp-departure .primary[data-waiting] { background: #2c3c49; color: var(--ui-ink); box-shadow: none; font-size: 16px; font-weight: 750; }
+.is-camp .camp-departure .primary[data-waiting] { background: #2c3c49; color: var(--ui-ink); box-shadow: none; font-size: 15px; font-weight: 750; }
 .is-camp .camp-departure .primary[data-waiting]::before {
   content: '';
   position: absolute;
@@ -606,22 +606,22 @@
 .is-camp .camp-departure .primary[data-waiting] > span[aria-hidden] { display: none; }
 @media (max-width: 1050px) and (min-width: 681px) and (min-height: 571px) {
   .is-camp .camp-stage { grid-template-columns: 220px minmax(0, 1fr) 232px; }
-  .is-camp .camp-stage-caption strong { font-size: 38px; }
+  .is-camp .camp-stage-caption strong { font-size: 34px; }
   .is-camp .camp-departure .primary { font-size: 17px; padding-inline: 16px; }
 }
 @media (max-width: 680px) {
   .is-camp .camp-stage { grid-column: 1; grid-row: 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
   .is-camp .camp-scene { grid-column: 1; grid-row: 1; justify-content: flex-end; }
   .is-camp .camp-night { grid-column: 1; justify-self: start; margin-top: 10px; max-width: 124px; text-align: left; }
-  .is-camp .camp-night strong { font-size: 18px; }
+  .is-camp .camp-night strong { font-size: 17px; }
   .is-camp .camp-night span { font-size: 12px; }
   .is-camp .camp-stage-caption { gap: 3px; width: auto; justify-self: start; padding-bottom: 4px; }
   .is-camp .camp-stage-caption > small { font-size: 12px; }
-  .is-camp .camp-stage-caption strong { font-size: 36px; }
+  .is-camp .camp-stage-caption strong { font-size: 34px; }
   .is-camp .camp-stage-caption > span { font-size: 13px; }
   .is-camp .departure-stats { gap: 18px; margin-top: 6px; }
   .is-camp .departure-stats dt { font-size: 11px; }
-  .is-camp .departure-stats dd { font-size: 16px; }
+  .is-camp .departure-stats dd { font-size: 17px; }
   .is-camp .companion-roster { grid-row: 2; align-self: stretch; grid-column: 1; }
   .is-camp .companion-roster .companion-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .is-camp .companion-roster .companion-card { min-height: 56px; padding: 6px 8px; gap: 8px; }
@@ -662,7 +662,7 @@
   .is-camp .camp-night { margin-top: 6px; max-width: 190px; }
   .is-camp .camp-night strong { font-size: 17px; }
   .is-camp .camp-night span { font-size: 12px; }
-  .is-camp .camp-stage-caption strong { font-size: 26px; }
+  .is-camp .camp-stage-caption strong { font-size: 24px; }
   .is-camp .companion-roster .companion-card { min-height: 48px; justify-content: center; gap: 8px; }
   .is-camp .companion-copy strong { font-size: 12px; }
   .is-camp .preparation-links { gap: 0; padding-inline: 4px; }
@@ -677,17 +677,17 @@
   .is-camp .camp-departure .primary { justify-content: center; min-height: 50px; padding: 8px 14px; font-size: 15px; }
 }
 .is-camp .camp-journal { overflow-y: auto; color: var(--ui-muted); padding: 24px; }
-.is-camp .camp-journal h2 { font: 850 26px/1.3 var(--ui-font); letter-spacing: -.04em; }
+.is-camp .camp-journal h2 { font: 850 24px/1.3 var(--ui-font); letter-spacing: -.04em; }
 .is-camp .camp-journal :is(p, small, li, .record-line) { font: 500 13px/1.65 var(--ui-font); }
 .is-camp .camp-journal summary, .is-camp .camp-journal summary * { font: 750 15px/1.5 var(--ui-font); }
 .is-camp .camp-journal summary > span { font: 500 13px/1.5 var(--ui-font); }
 @media (max-width: 680px) {
   .is-camp .camp-journal { padding: 18px; }
-  .is-camp .camp-journal h2 { font-size: 22px; }
+  .is-camp .camp-journal h2 { font-size: 20px; }
 }
 @media (max-height: 570px) and (orientation: landscape) {
   .is-camp .camp-journal { padding: 16px; }
-  .is-camp .camp-journal h2 { font-size: 18px; }
+  .is-camp .camp-journal h2 { font-size: 17px; }
   .camp-journal :is(.mastery-board, .journey-board, .camp-records) summary span { display: block; margin: 4px 0 0 16px; }
 }
 @media (max-width: 359px) {
