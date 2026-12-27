@@ -1976,7 +1976,9 @@ for(const viewport of [{width:1280,height:720},{width:320,height:568},{width:740
   await page.getByRole('button',{name:'보상 보기'}).click();
   await expect(page.getByRole('heading',{name:'봉인 제단의 보상'})).toBeVisible();
   await expect(page.locator('[data-preview-relic]')).toHaveCount(3);
-  await expect(page.locator('.relic-context.is-future')).toContainText('무기 필요');
+  // Something to endure, something to bait with, something for the weapon in hand.
+  await expect(page.locator('.relic-context.is-future')).toHaveCount(0);
+  await expect(page.locator('[data-preview-relic]').filter({hasText:/유인|빈틈/})).not.toHaveCount(0);
   const before=await snapshot(page);await page.waitForTimeout(150);
   expect((await snapshot(page)).time).toBe(before.time);
   expect((await snapshot(page)).encounters).toEqual(before.encounters);
@@ -2062,7 +2064,7 @@ test('all illustrated companions load, follow selection and keep motion optional
 
 test('original collection art reveals real discoveries and the result links to the recorded page', async ({page}) => {
   await page.locator('[data-open-codex]').click();
-  await expect(page.locator('.collection-illustration.is-silhouette')).toHaveCount(19);
+  await expect(page.locator('.collection-illustration.is-silhouette')).toHaveCount(22);
   await page.locator('[data-codex-entry="relic:bell"]').click();
   await expect(page.locator('.codex-detail .collection-illustration')).toHaveClass(/is-silhouette/);
   await page.screenshot({path:'test-results/captures/polish-codex-locked.png',animations:'disabled'});
@@ -2602,7 +2604,7 @@ for (const viewport of [{width:1280,height:720},{width:320,height:568},{width:74
 for (const viewport of [{width:1280,height:720},{width:390,height:844},{width:740,height:360}]) {
   test(`codex explains an inheritance change before goal selection at ${viewport.width}px`, async ({page}) => {
     await page.setViewportSize(viewport);
-    await page.evaluate(()=>localStorage.setItem('ash-profile-v1',JSON.stringify({version:1,selected:'grove',bestTime:300,totalKills:500,wins:1,altarRuns:1,buildDiscoveries:['sweep','duelist','wildfire','detonation','bulwark'],discoveries:['dawn','comet','lunar'],relicDiscoveries:['coal','fang','bell','sail','dew','briar'],inheritances:{grove:'bulwark'}})));
+    await page.evaluate(()=>localStorage.setItem('ash-profile-v1',JSON.stringify({version:1,depth:4,characters:{grove:{runs:9,wins:5,vowWins:4,deepest:4}},selected:'grove',bestTime:300,totalKills:500,wins:1,altarRuns:1,buildDiscoveries:['sweep','duelist','wildfire','detonation','bulwark'],discoveries:['dawn','comet','lunar'],relicDiscoveries:['coal','fang','bell','sail','dew','briar'],inheritances:{grove:'bulwark'}})));
     await reload(page);
     await expect(page.locator('.camp-mission')).toContainText('도감 추천');
     await page.locator('.camp-mission').click();
