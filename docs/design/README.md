@@ -10,6 +10,7 @@
 | `src/survivor/` | `src/` 아래 역할별 폴더 |
 | `scripts/survivor-*.test.mjs`, `survivor-smoke.spec.mjs` | `tests/`, `tests/browser/` |
 | `docs/design/survivor-restart/` | `docs/design/`, 측정 자료(JSON)는 `docs/design/records/` |
+| `scripts/`의 `balance`, `expansion-balance`, `flow-balance`, `journey-balance`, `pacing-balance` | `scripts/depth-balance.mjs` 하나로 대신해요 |
 | `public/art/survivor/` | 그림은 `public/art/`, 제작 기록은 `docs/art/` |
 | `npm run qa:survivor` | `npm test` |
 
