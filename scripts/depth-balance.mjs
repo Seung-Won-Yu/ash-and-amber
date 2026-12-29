@@ -4,7 +4,7 @@
 // late and miss some warnings. They compare rules with each other; they do not
 // tell how hard or how much fun a run is for a person.
 import { availableParallelism } from 'node:os';
-import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { createGame, startGame, updateGame, chooseUpgrade } from '../src/rules/game.js';
 import { chooseRelic, chooseCurse, nearbyChest, openChest } from '../src/rules/encounters.js';
 import { openLeft } from '../src/rules/openings.js';

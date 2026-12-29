@@ -1,12 +1,17 @@
-# Ash & Amber prototype art
+# Ash & Amber art
+
+Who made what is listed in the [credits](./CREDITS.md).
 
 ## Active files
 
-The game loads nine battle images: `forest-ground-v1`, `forest-props-v1`, `mushroom-v1`, `hound-motion-v1`, `giant-motion-v1`, `ash-sovereign-motion-v1` and the three `hero-*-motion-v1` sheets (all WebP). A run leaves as soon as the ground, props, mushroom, hound, giant and the chosen companion have arrived; the other two companions and the sovereign follow one at a time. The outpost adds `forest-outpost-v1`, one `portrait-*-v1` and the small `companion-*-v1` figures.
+The game loads nine battle images: `forest-ground-v1`, `forest-props-v1`, `mushroom-v1`, `hound-motion-v1`, `giant-motion-v1`, `ash-sovereign-motion-v1` and the three `hero-*-motion-v1` sheets (all WebP). A run leaves as soon as the ground, props, mushroom, hound, giant and the chosen companion have arrived; the other two companions and the sovereign follow one at a time. The outpost adds `forest-outpost-v1` (upright phones fetch `forest-outpost-narrow-v1` instead), one `portrait-*-v1` and the small `companion-*-v1` figures.
 
 - `companion-ash-v1.webp`, `companion-ember-v1.webp`, `companion-grove-v1.webp`: one standing pose each, cut from the existing `hero-*.png` atlases for the companion list, codex and rewards.
+- `forest-outpost-narrow-v1.webp`: source columns 465-1207 of `forest-outpost-v1.webp` at full height, WebP quality 90. It is all an upright screen can show, at half the bytes. Recut it whenever the outpost changes.
 - `mushroom-v1.webp`: the mushroom row of the existing `enemies.png`, re-encoded.
 - `forest-props-v1.webp`: a stone ring, pillar, rocks, a lantern and flowers cut from the repository's own `forest-camp-v1.webp` painting. No new image was generated.
+
+On 2026-12-29 every transparent picture went through `scripts/clean-alpha.py`: alpha 1-8 became 0 and 247-254 became 255. The colour data stayed byte for byte, so sizes quoted further down are the ones from before.
 
 The six PNG atlases named below (`hero-ash`, `hero-ember`, `hero-grove`, `player`, `enemies`, `ash-sovereign`) were the sources for those cuts. Nothing loads them any more, so they were removed from the tree on 2026-12-24, together with about 8.5 MB of every deployment. To cut from them again, restore one from history: `git checkout 5a2aed9 -- public/art/survivor/hero-ash.png`.
 

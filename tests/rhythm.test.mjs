@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createGame, startGame, updateGame, spawnEnemy, spawnBoss, spawnChampion, draftUpgrades, chooseUpgrade, stats, orbitPositions, upgradeChange, LIMITS} from '../src/rules/game.js';
 import {advanceOrbitShape, orbitOffset, ORBIT_IDENTITY} from '../src/rules/orbit-shape.js';
 import {weaponPresentation} from '../src/screens/weapon-presentation.js';
-import {advanceSignature, chargeBlade, chargeRune, signatureState} from '../src/rules/signature.js';
+import {advanceSignature, chargeRune, signatureState} from '../src/rules/signature.js';
 import {CHAMPIONS, CHAMPION_HUNT, CHAMPION_SPORE, updateChampionBloom, championStatus} from '../src/rules/champions.js';
 import {updateHound, updateSpores, huntRule, sporeRule, SPORE} from '../src/rules/enemies.js';
 import {combatPacing} from '../src/rules/pacing.js';

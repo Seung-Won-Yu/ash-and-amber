@@ -245,15 +245,21 @@ button, select, input { font-family: var(--ui-font); }
 :is(.panel, .app-settings, .branch-preview) p { text-wrap: pretty; }
 :is(.panel, .app-settings, .branch-preview) :is(h1, h2) { text-wrap: balance; }
 [data-quiet-focus]:focus-visible { outline: none !important; }
+/* An upright screen shows only the middle of the outpost, so it fetches only that:
+   source columns 465-1207. The shift puts an off-centre view back on the same spot. */
+:root { --outpost: url('/art/forest-outpost-v1.webp'); --outpost-shift: 0px; }
+@media (max-aspect-ratio: 3/5) {
+  :root { --outpost: url('/art/forest-outpost-narrow-v1.webp'); --outpost-shift: 7.906dvh; }
+}
 /* The same outpost, seen after the run: night when you fell, first light when you won. */
 .overlay[data-screen='ended'] {
   padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
-  background: linear-gradient(90deg, #07111be0, #07111b40 60%, #07111b99), linear-gradient(0deg, #07111bf2, #07111b00 60%), url('/art/forest-outpost-v1.webp') 42% 52% / cover;
+  background: linear-gradient(90deg, #07111be0, #07111b40 60%, #07111b99), linear-gradient(0deg, #07111bf2, #07111b00 60%), var(--outpost) calc(42% + var(--outpost-shift)) 52% / cover;
   backdrop-filter: none;
 }
 .overlay[data-screen='ended']:has([data-outcome='defeat']) { background-blend-mode: normal, normal, luminosity; background-color: #14283a; }
 .overlay[data-screen='ended']:is(:has([data-outcome='victory']), :has([data-outcome='survived'])) {
-  background: linear-gradient(90deg, #0b1420d9, #2a1c1a33 55%, #0b142099), linear-gradient(0deg, #0b1420f2, #0b142000 58%), radial-gradient(ellipse 70% 60% at 48% 34%, #ffbf73a6, #e8795a4d 45%, #0000 75%), url('/art/forest-outpost-v1.webp') 42% 52% / cover;
+  background: linear-gradient(90deg, #0b1420d9, #2a1c1a33 55%, #0b142099), linear-gradient(0deg, #0b1420f2, #0b142000 58%), radial-gradient(ellipse 70% 60% at 48% 34%, #ffbf73a6, #e8795a4d 45%, #0000 75%), var(--outpost) calc(42% + var(--outpost-shift)) 52% / cover;
 }
 @media (max-height: 570px) and (orientation: landscape) {
   .overlay[data-screen='ended'] { padding-block: 12px; }

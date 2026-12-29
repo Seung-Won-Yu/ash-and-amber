@@ -47,7 +47,6 @@ jobs:
       - name: Test the Pages build
         run: npm run test:production
         env:
-          CI: 'true'
           GITHUB_PAGES: 'true'
 
       - name: Configure Pages
@@ -83,8 +82,6 @@ jobs:
 
       - name: Test the game
         run: npm run test:browser -- --shard=${{ matrix.shard }}/4
-        env:
-          CI: 'true'
 
       - name: Upload failed QA diagnostics
         if: failure()

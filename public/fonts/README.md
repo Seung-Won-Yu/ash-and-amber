@@ -21,6 +21,13 @@ files cover and a unit test fails when new copy uses anything else.
 python3 scripts/build-font-extra.py /folder/with/NotoSansKR-static-ttf
 ```
 
+The folder needs `NotoSansKR-Regular.ttf`, `-Bold.ttf` and `-Black.ttf`. Cut them from the
+upstream variable source above, once each for weights 400, 700 and 900:
+
+```sh
+python3 -m fontTools.varLib.instancer 'NotoSansKR[wght].ttf' wght=700 -o NotoSansKR-Bold.ttf
+```
+
 Asset authoring requires Python `fonttools[woff]`; normal builds/play do not.
 To recut the main face from the licensed upstream source:
 

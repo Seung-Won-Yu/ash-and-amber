@@ -5,7 +5,7 @@ import { SLAM, stats } from '../rules/game.js';
 import { BOSS } from '../rules/boss.js';
 import { goalProgress, goalRelevant } from '../rules/goals.js';
 import { canReleaseSignature } from '../rules/signature.js';
-export const routes = {
+const routes = {
   blade: ['sweep', 'horizon', 'detonation', 'dawn', 'sword', 'orbit', 'vitality', 'fleet', 'magnet', 'comet', 'lunar', 'ember', 'heal'],
   comet: ['wildfire', 'duelist', 'horizon', 'comet', 'ember', 'fleet', 'magnet', 'vitality', 'orbit', 'sword', 'lunar', 'dawn', 'heal'],
   lunar: ['bulwark', 'sweep', 'detonation', 'lunar', 'orbit', 'vitality', 'magnet', 'fleet', 'sword', 'ember', 'dawn', 'comet', 'heal']

@@ -64,7 +64,7 @@
 
 ## 내 컴퓨터에서 실행하기
 
-Node.js 22가 필요해요.
+Node.js 22만 있으면 돼요. 비밀 키나 따로 받을 파일은 없어요.
 
 ```sh
 git clone https://github.com/Seung-Won-Yu/ash-and-amber.git
@@ -73,7 +73,14 @@ npm ci
 npm run dev
 ```
 
-`http://127.0.0.1:5173/`을 열면 돼요. 고친 뒤에는 `npm test`로 확인하고, `main`에 올리면 GitHub Actions가 같은 검사를 통과한 뒤 배포해요.
+`http://127.0.0.1:5173/`을 열면 돼요. 고친 뒤에는 이렇게 확인해요.
+
+```sh
+npx playwright install chromium   # 컴퓨터마다 처음 한 번
+npm test
+```
+
+`main`에 올리면 GitHub Actions가 같은 검사를 통과한 뒤 배포해요.
 
 Canvas 2D와 Vite로 만들었고, 실행할 때 쓰는 외부 라이브러리는 없어요.
 

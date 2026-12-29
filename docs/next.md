@@ -1,6 +1,6 @@
 # 이어서 개발하기
 
-2026년 12월 27일 기준이에요. 오랜만에 돌아왔을 때 이 문서부터 읽으면 돼요.
+2026년 12월 29일 기준이에요. 오랜만에 돌아왔을 때 이 문서부터 읽으면 돼요.
 
 ## 지금 상태
 
@@ -10,7 +10,7 @@
 
 ## 내려받아 시작하기
 
-Node.js 22와 Chrome이 필요해요.
+Node.js 22와 git이 필요해요.
 
 ```sh
 git clone https://github.com/Seung-Won-Yu/ash-and-amber.git
@@ -18,6 +18,14 @@ cd ash-and-amber
 npm ci
 npm run dev
 ```
+
+게임을 만들고 올리는 데 필요한 것은 저장소에 다 있어요. 비밀 키, 환경 변수, 따로 받을 큰 파일은 없어요. 아래 일을 할 때만 도구가 더 필요해요.
+
+| 할 일 | 더 필요한 것 |
+| --- | --- |
+| 검사 돌리기 | `npx playwright install chromium` (처음 한 번) |
+| 새 글자를 글꼴에 넣기 | Python 3, `pip install 'fonttools[woff]'`, [Noto Sans KR 원본](../public/fonts/README.md) |
+| 새 그림 넣기 | Python 3, `pip install pillow`, `cwebp`(Mac은 `brew install webp`) |
 
 지난 기록까지 받으면 약 90MB예요. 인터넷이 느리면 `git clone --depth 1`로 지금 파일만 받아도 개발하고 올릴 수 있어요.
 
@@ -27,6 +35,7 @@ npm run dev
 
 1. 새 브랜치에서 고쳐요.
 2. 규칙만 바꿨다면 `npm run test:unit`으로 바로 확인하고, 올리기 전에는 `npm test`로 전부 돌려요. 돌리는 동안에는 소스를 바꾸지 않아요.
+   배포판도 확인하려면 `GITHUB_PAGES=true npm run build` 다음에 `npm run test:production`을 돌려요. `npm test`에는 들어 있지 않아요.
 3. `main`에 합쳐 올리면 GitHub이 같은 검사를 하고 공개 사이트에 배포해요. 8분쯤 걸려요.
 4. [Actions](https://github.com/Seung-Won-Yu/ash-and-amber/actions)에서 초록색이 되면 공개 주소를 열어 확인해요.
 
@@ -38,6 +47,7 @@ npm run dev
 - **규칙과 화면 나누기:** `src/rules/`는 화면과 소리를 부르지 않아요. 어기면 규칙 검사가 실패해요.
 - **검사 기준:** 실패한 검사는 시간을 늘려서 통과시키지 않아요. 지금까지 느린 컴퓨터에서만 실패한 검사가 실제 결함을 찾아낸 적이 있어요.
 - **새 글자:** 용량을 줄이려고 글꼴에는 게임에 나오는 글자만 들어 있어요. 새 문장에 없는 글자를 쓰면 규칙 검사가 알려 줘요. 그때 [글꼴 문서](../public/fonts/README.md)대로 글꼴을 다시 만들어요.
+- **그림:** 새 그림은 `python3 scripts/clean-alpha.py 그림.webp`로 정리해서 넣어요. 첫 방문에 받는 그림이 2.2MB를 넘으면 규칙 검사가 알려 줘요. 이유와 측정값은 [빠른 첫 화면](./design/70-FAST-ARRIVAL.md)에 있어요.
 - **화면:** 큰 그림 하나에 짧은 해요체 문장을 써요. 글자 크기는 정해 둔 열두 단계만 쓰고, 여백은 PC 28px과 휴대폰 16px이에요. 다른 크기를 쓰면 규칙 검사가 알려 줘요. 이유는 [화면 기준](./design/69-ONE-LADDER.md#화면-기준)에 있어요.
 
 ## 다음에 만든다면

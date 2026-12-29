@@ -12,9 +12,11 @@
 | `docs/design/survivor-restart/` | `docs/design/`, 측정 자료(JSON)는 `docs/design/records/` |
 | `scripts/`의 `balance`, `expansion-balance`, `flow-balance`, `journey-balance`, `pacing-balance` | `scripts/depth-balance.mjs` 하나로 대신해요 |
 | `public/art/survivor/` | 그림은 `public/art/`, 제작 기록은 `docs/art/` |
+| `seung-won-yu.github.io/rune-drift-survivors/survivor/` (이제 열리지 않아요) | `seung-won-yu.github.io/ash-and-amber/` |
 | `npm run qa:survivor` | `npm test` |
 
 - [66. 마무리 점검](./66-FINISHING-PASS.md)
+- [70. 빠른 첫 화면](./70-FAST-ARRIVAL.md)
 - [69. 글자는 열두 단계, 줄은 한 선](./69-ONE-LADDER.md)
 - [68. 이길수록 깊어지는 밤](./68-DEEPER-NIGHTS.md)
 - [67. 마지막 정리](./67-LAST-TIDY.md)

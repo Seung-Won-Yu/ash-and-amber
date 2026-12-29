@@ -14,7 +14,7 @@ try{
   let ready=false;
   for(let i=0;i<50;i++){try{if((await fetch(`${origin}${base}`)).ok){ready=true;break;}}catch{}await delay(100);}
   assert.ok(ready,'Pages preview must become ready');
-  browser=await chromium.launch({...(process.env.CI==='true'?{}:{channel:'chrome'}),headless:true});
+  browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1280,height:720}});
   const failures=[],errors=[],assets=[];
   page.on('pageerror',error=>errors.push(error.message));

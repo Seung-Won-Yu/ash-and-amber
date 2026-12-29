@@ -1,5 +1,5 @@
 // Leaving while paintings still arrive, and when they never do.
-import { test, expect, snapshot, artReady, reload, scenario } from './stage.mjs';
+import { test, expect, snapshot, artReady, reload } from './stage.mjs';
 
 test('failed art loading offers a recoverable reload instead of broken play',async({page})=>{
   await page.route('**/art/mushroom-v1.webp',route=>route.abort());

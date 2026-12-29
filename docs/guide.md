@@ -99,12 +99,13 @@ npm test
 node scripts/depth-balance.mjs
 ```
 
-로컬 브라우저 검사는 설치된 Chrome을 헤드리스로 사용한다. Chromium을 설치해 CI 모드로도 실행할 수 있다.
+브라우저 검사는 GitHub Actions와 똑같이 Playwright가 받아 둔 Chromium을 쓴다. 컴퓨터마다 처음 한 번만 받는다.
 
 ```sh
 npx playwright install chromium
-CI=true npm test
 ```
+
+검사하는 동안 컴퓨터가 잠들면 뒤쪽 검사가 무더기로 실패한다. Mac에서는 `caffeinate -i npm test`로 돌리면 된다. 화면 색을 세는 검사는 Actions에서 다르게 나올 수 있어, 새 검사는 그리기 호출을 세는 방식으로 쓴다.
 
 GitHub에서는 브라우저 검사를 네 대로 나눠 동시에 돌린다. 한 묶음이라도 실패하면 배포하지 않는다. 3번 묶음만 다시 보려면 `npm run test:browser -- --shard=3/4`를 쓴다.
 

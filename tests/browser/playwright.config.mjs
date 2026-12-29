@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+// Every machine tests with Playwright's own Chromium: npx playwright install chromium
 // ASH_QA_URL points the run at a server that is already up; ASH_QA_WORKERS splits it.
 const baseURL = process.env.ASH_QA_URL ?? 'http://127.0.0.1:5173';
 const workers = Number(process.env.ASH_QA_WORKERS ?? 1);
@@ -13,7 +14,6 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL,
-    ...(process.env.CI === 'true' ? {} : { channel: 'chrome' }),
     ...(process.env.ASH_QA_SOFTWARE === '1' ? {
       launchOptions: { args: ['--disable-gpu', '--disable-accelerated-2d-canvas'] }
     } : {}),

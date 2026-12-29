@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, startGame, updateGame, chooseUpgrade, spawnEnemy, spawnChampion, pauseGame, resumeGame, LIMITS, draftUpgrades, rerollUpgrades } from '../src/rules/game.js';
 import { combatPacing, spawnPlan, PACING } from '../src/rules/pacing.js';
-import { SWARMS, SWARM_WINDOW, CHAMPION_STAGE, createSwarms } from '../src/rules/swarms.js';
+import { SWARMS, SWARM_WINDOW, createSwarms } from '../src/rules/swarms.js';
 
 const swarmGame = () => {
   const g = createGame(42); startGame(g);

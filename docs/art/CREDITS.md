@@ -15,9 +15,9 @@ The [initial motion prompts](./MOTION-PROMPTS.md) and [companion/sovereign promp
 
 ## Environment, portraits and interface
 
-The current companion and enemy sheets, forest paintings and lobby portraits are documented in the [survivor art provenance](./README.md). `src/screens/collection-art.js` contains project-authored SVG collection illustrations; Canvas/CSS supplies terrain details, shadows, projectiles, warning shapes and interface feedback.
+The current companion and enemy sheets, forest paintings and lobby portraits are documented in the [art notes](./README.md). `src/screens/collection-art.js` contains project-authored SVG collection illustrations; Canvas/CSS supplies terrain details, shadows, projectiles, warning shapes and interface feedback.
 
-The active lobby uses `forest-outpost-v1.webp`, generated with the built-in OpenAI ImageGen tool and encoded as a same-size WebP. The [complete prompt and provenance](./OUTPOST-PROMPT.md) accompany the asset. It contains no baked-in interface or characters.
+The active lobby uses `forest-outpost-v1.webp` and its upright cut `forest-outpost-narrow-v1.webp`, generated with the built-in OpenAI ImageGen tool and encoded as a same-size WebP. The [complete prompt and provenance](./OUTPOST-PROMPT.md) accompany the asset. It contains no baked-in interface or characters.
 
 ## Font
 

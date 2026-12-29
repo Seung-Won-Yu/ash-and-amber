@@ -84,7 +84,7 @@
   .codex-detail-art .collection-illustration { width: 50px; height: 50px; }
 }
 .overlay:is([data-screen='prepare'],[data-screen='codex'],[data-screen='loading']) {
-  background: linear-gradient(90deg,#0813217a,transparent 45%,#08132161),linear-gradient(0deg,#07101ae6,transparent 60%),url('/art/forest-outpost-v1.webp') center 52% / cover;
+  background: linear-gradient(90deg,#0813217a,transparent 45%,#08132161),linear-gradient(0deg,#07101ae6,transparent 60%),var(--outpost) center 52% / cover;
   backdrop-filter: none;
 }
 .panel:is(.is-camp,.is-codex) {
